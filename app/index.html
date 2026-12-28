@@ -133,6 +133,20 @@ footer a{color:#D5DEE8;margin-right:1.1rem;display:inline-block;padding:.45rem 0
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:1.15rem;text-align:center;font-size:.8rem;color:#A9B8C7}
 .week i{display:block;height:12px;border-radius:4px;background:#24405C;margin-bottom:4px}
 .week .on i{background:var(--gold)}.week .now{color:var(--ivory);font-weight:700}
+/* a small drawing of the sign people look for on their phone */
+.sign{width:1.3em;height:1.3em;flex:none;vertical-align:-.28em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bell{margin-top:1.25rem;border-color:rgba(232,182,63,.65)}.bell .sign{color:var(--gold)}
+.keep{display:flex;flex-wrap:wrap;gap:.8rem 1rem}.keep>div:first-of-type{flex:1 1 11rem}
+.keep img{width:60px;height:60px;object-fit:contain;padding:8px;border-radius:16px;background:var(--ivory);border:1px solid var(--line)}
+.keep .row{flex:1 0 100%;margin-top:.1rem}
+.steps{list-style:none;counter-reset:n;margin:1.1rem 0 1rem;padding:0;display:grid;gap:.95rem}
+.steps li{counter-increment:n;position:relative;padding-left:3rem;min-height:2.2rem;display:block}
+.steps li::before{content:counter(n);position:absolute;left:0;top:-.15rem;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font:800 1.02rem/1 var(--head);background:var(--navy);color:var(--gold)}
+.steps .sign{width:1.75em;height:1.75em;padding:.2em;vertical-align:-.55em;border-radius:7px;background:var(--mist);color:var(--royal)}
+.when{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.9rem,1fr));gap:.5rem;margin:1.1rem 0 .5rem}
+.when button{border:1.5px solid #B9B09C;background:var(--white);border-radius:14px;padding:.7rem .2rem;min-height:3.7rem;font-size:.96rem;line-height:1.35}
+.when b{display:block;font:800 1rem/1.3 var(--head)}
+.when [aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--ivory)}.when [aria-pressed=true] b{color:var(--gold)}
 .boat{display:block;width:100%;height:auto}
 .res{padding-top:.6rem;padding-bottom:calc(3rem + var(--safe-b))}
 .res h1{font-size:clamp(1.8rem,7vw,2.5rem);margin:.4rem 0 .6rem}
@@ -208,7 +222,7 @@ dialog::backdrop{background:rgba(7,21,37,.66)}
 dialog h2{font-size:1.42rem;margin-bottom:.4rem}
 dialog ul{padding-left:1.15rem;margin:.8rem 0 1rem;display:grid;gap:.4rem}
 dialog .btn{margin-top:.6rem}
-.toast{position:fixed;z-index:60;left:50%;bottom:calc(6.4rem + var(--safe-b));transform:translateX(-50%);background:var(--navy);color:var(--ivory);border:1px solid var(--gold);border-radius:14px;padding:.75rem 1.2rem;font-weight:600;max-width:calc(100% - 40px);text-align:center}
+.toast{position:fixed;z-index:60;left:50%;bottom:calc(6.4rem + var(--safe-b));transform:translateX(-50%);background:var(--navy);color:var(--ivory);border:1px solid var(--gold);border-radius:14px;padding:.75rem 1.2rem;font-weight:600;width:max-content;max-width:calc(100% - 40px);text-align:center}
 .film{background:#000;border-radius:16px;width:100%;display:block;aspect-ratio:16/9}
 .in{animation:in .32s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
@@ -516,6 +530,39 @@ window.FPL = {
     { k: 'status', b: 'For my status', m: 'We future-proof our phones. Who is future-proofing our lives? Ten questions, two minutes, free.' }
   ],
 
+  /* ---------- on the home screen ----------
+     [share], [dots], [menu] and [install] become small drawings of the signs people look for.
+     Checked on 28 Dec 2026: Chrome on Android says "Install" today and "Add to Home screen" on older phones. Safari hides the Share sign behind three dots since iOS 26. */
+  home: {
+    phone: ['Keep FPL on your home screen', 'One touch opens it, like every other app on your phone. It is free.', 'Put it on my phone'],
+    computer: ['Keep FPL on this computer', 'One click opens it, in a window of its own. It is free.', 'Put it on my computer'],
+    iphone: { t: 'Three touches, and it is there', l: ['Touch the Share sign [share]. You do not see it? Then touch the three dots [dots] first.', 'Go down a little, and touch “Add to Home Screen”.', 'Touch “Add”.'], n: 'There it starts fresh. Log in once more, and answer the ten questions again.' },
+    android: { t: 'Three touches, and it is there', l: ['Open the menu [menu] of your browser.', 'Touch the line with “Install” or “Add to Home screen”.', 'Touch “Install” or “Add” once more.'] },
+    desk: { t: 'Two clicks, and it is there', l: ['At the right end of the address line, Chrome and Edge show a small sign [install]. Click it.', 'Click “Install”.'], n: 'On your phone, open the same page and touch the same button there.' },
+    inside: { t: 'First open this page in your browser', p: 'You are reading it inside another app. Touch the three dots in the corner, then the line with the word “browser”. There it starts fresh. Log in, answer the ten questions again, and touch the same button.' },
+    yes: 'It is there now', done: 'Good. One touch opens it.'
+  },
+
+  /* ---------- the daily reminder, in the person's own calendar ---------- */
+  remind: {
+    ask: 'Remind me every day', t: 'A small reminder, every day', p: 'Your own calendar reminds you of your small step. It is free, and we never see your calendar.',
+    had: h => `You already have one, at ${h}. To change it, first delete the old one in your calendar.`,
+    times: [[7, 'Morning', 'morning'], [13, 'Midday', 'midday'], [20, 'Evening', 'evening']], go: 'Put it in my calendar', close: 'Close',
+    other: { google: 'I use Google Calendar', iphone: 'I use the iPhone calendar', file: 'I use another calendar', desk: 'I use Outlook or Apple Calendar' },
+    after: {
+      google: ['Now save it there', ['Your calendar opens, with everything filled in.', 'Does it say “Daily” or “Every day”? If not, choose it there.', 'Touch “Save”.']],
+      iphone: ['Now save it there', ['Your iPhone shows you the reminder. You only see a download? Then touch it.', 'Touch “Add to Calendar”.']],
+      file: ['Now save it there', ['A small file has been saved. Open it.', 'Your calendar asks you once. Say yes.']]
+    },
+    yes: 'It is saved', no: 'It did not work', done: 'Good. Your reminder is set.',
+    clock: h => ['Then take your alarm clock', `Open the clock on your phone, and set an alarm for ${h}, every day. Call it “My small step”. That works just as well.`], set: 'It is set', again: 'Try it again',
+    event: 'My small step for today', note: 'Open the FPL app: https://www.futureproofinglifestyle.com/app/', stop: 'To stop this reminder, delete it here, and choose all events.'
+  },
+  /* One event, every day, as a calendar file. start: 20261229T070000, in the time of the place where the person is. The files for the iPhone are made from this too (tools/reminder-files.js). */
+  ics: (start, id) => { const e = FPL.remind, text = t => t.replace(/([,;])/g, '\\$1'); return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Future Proofing Lifestyle//FPL app//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${id}@futureproofinglifestyle.com`, `DTSTAMP:${start}Z`, `DTSTART:${start}`, `DTEND:${start.slice(0, 11)}1000`, 'RRULE:FREQ=DAILY', 'SUMMARY:' + e.event, `DESCRIPTION:${e.note}\\n\\n${text(e.stop)}`, 'TRANSP:TRANSPARENT',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', 'DESCRIPTION:' + e.event, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].map(l => l.replace(/.{72}(?=.)/g, '$&\r\n ')).join('\r\n'); },
+
   faq: [
     ['Is it really free?', 'Yes. Joining, the lessons, the daily steps and the books to read or hear are free.'],
     ['Will you try to sell me something?', 'There are paid memberships for people who want to go further. We tell you about the next one, and it is always optional.'],
@@ -536,7 +583,9 @@ const C = window.FPL_CONFIG, F = window.FPL, T = F.treasures, EMBLEM = document.
 const $ = (s, r) => (r || document).querySelector(s), root = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const android = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-const phone = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+const UA = window.FPL_AS || navigator.userAgent, apple = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), phone = apple || /Mobi|Android/i.test(UA);      // FPL_AS: only the practice copy, to see the app as another phone sees it
+/* A page opened inside Instagram, Facebook and the like: no home screen and no calendar from there. */
+const inside = !android && /FBAN|FBAV|Instagram|Line\/|LinkedInApp|Snapchat|Twitter|Pinterest|Bytedance|musical_ly|TikTok|Telegram|GSA\/|; wv\)/i.test(UA), device = apple ? 'iphone' : phone ? 'android' : 'desk';
 const native = (method, data) => window.Capacitor.nativePromise('FplNative', method, data || {});
 
 /* Android's web view cannot speak by itself. This gives it the phone's own voice, so every speaker button works there too. */
@@ -706,8 +755,9 @@ async function sharePicture(canvas, name, text) {
   if (android) return native('sharePicture', { data: canvas.toDataURL('image/png').split(',')[1], name, text }).catch(() => toast('The picture could not be shared.'));
   const blob = await new Promise(r => canvas.toBlob(r, 'image/png')), file = new File([blob], name, { type: 'image/png' });
   if (phone && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], text }).catch(() => {});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('The picture is saved in your downloads.');
+  save(blob, name); toast('The picture is saved in your downloads.');
 }
+function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 const picture = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 const base64 = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="786" '));
 
@@ -876,6 +926,56 @@ async function open(id) {
   return { err: { invalid: 'Please check it. We need an email, or a mobile number.', many: 'More than one member uses this number. Please type your email.', later: 'You have asked for many codes. Please wait an hour, and try again.', busy: 'We have sent all of today’s emails. Please try again tomorrow morning.', nomail: 'We have no email for this number. Please type your email.' }[r.result] || net };
 }
 
+/* ---------- on the home screen ---------- */
+const draws = { share: '<path d="M12 15.200V3.200M8.200 6.900 12 3.100l3.800 3.800M8.200 10H5.400v11h13.200V10h-2.800"/>', dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.600"/>', menu: '<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.600"/>', install: '<path d="M12.500 4.500H3V17h18v-3.500M8.500 20.500h7M17.500 3v7.500M14.300 7.500l3.200 3.200 3.200-3.200"/>', bell: '<path d="M6 10.500a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4s2-1.500 2-6.500zM10 20.300a2.200 2.200 0 0 0 4 0"/>' };
+const sign = k => `<svg class="sign" viewBox="0 0 24 24" aria-hidden="true">${draws[k]}</svg>`, list = l => `<ol class="steps">${l.map(t => `<li>${t.replace(/ \[(\w+)\]/g, (x, k) => '&nbsp;' + sign(k))}</li>`).join('')}</ol>`;
+const alone = () => android || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;      // opened from the home screen already
+let install = null;                                         // Chrome and its relatives hand over their own window: one touch instead of three
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; homeCard(); });
+window.addEventListener('appinstalled', () => atHome());
+const atHome = () => { S.home = { n: 9 }; keep(); homeCard(); };
+/* The card on Today. "Not now" gives two weeks of peace, a second "Not now" is for good. The button under Me always stays. */
+function homeCard() {
+  const e = $('#home'); if (!e) return; const h = S.home || { n: 0, t: 0 }, show = lastCheck() && !alone() && (phone || install || window.FPL_TRY) && h.n < 2 && !(h.t > Date.now()), [t, p, b] = F.home[phone ? 'phone' : 'computer'];
+  e.hidden = !show; if (!show) return e.replaceChildren(); if (e.firstChild) return;
+  e.innerHTML = `<div class="card keep"><img src="${EMBLEM}" alt=""><div data-read><h2>${t}<i hidden>. </i></h2><p class="muted">${p}</p></div><div class="row"><button class="btn navy" id="put">${b}</button><button class="text" id="nohome">Not now</button></div></div>`;
+  $('#put').onclick = toHome; $('#nohome').onclick = () => { S.home = { n: h.n + 1, t: Date.now() + 14 * 864e5 }; keep(); homeCard(); };
+}
+function toHome() {
+  if (install) { const i = install; install = null; quiet(Promise.resolve(i.prompt())); return quiet(i.userChoice.then(r => { if (r.outcome === 'accepted') atHome(); })); }
+  const w = F.home[inside ? 'inside' : device];
+  sheet(`<div data-read><h2>${w.t}<i hidden>. </i></h2>${w.p ? `<p>${w.p}</p>` : list(w.l)}${w.n ? `<p class="muted">${w.n}</p>` : ''}</div>${inside ? '' : `<button class="btn wide" id="yes">${F.home.yes}</button>`}<button class="btn line wide" data-x>Close</button>`, d => { const y = $('#yes', d); if (y) y.onclick = () => { d.close(); atHome(); toast(F.home.done); }; });
+}
+
+/* ---------- the daily reminder ----------
+   It lives in the person's own calendar. The app sends nothing and sees nothing. S.remind = the hour the person has saved. */
+const hour = h => new Date(2027, 0, 5, h).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const bell = () => S.remind ? '' : `<button class="btn line wide bell" id="rem">${sign('bell')}${F.remind.ask}</button>`;
+const starts = h => { const d = new Date(); d.setHours(h, 0, 0, 0); if (d - Date.now() < 3e5 || S.done[today()]) d.setDate(d.getDate() + 1); return d; };      // today, when there is still time and today's step is not done
+const stamp = h => iso(starts(h)).replace(/-/g, '') + 'T' + String(h).padStart(2, '0') + '0000';
+const google = h => 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: F.remind.event, details: F.remind.note + '\n\n' + F.remind.stop, dates: stamp(h) + '/' + stamp(h).slice(0, 11) + '1000', recur: 'RRULE:FREQ=DAILY', crm: 'AVAILABLE' }).toString().replace(/\+/g, '%20');
+/* The iPhone gets a real file from the website, because Safari hands only that to the calendar. It lies outside the folder of the app: from the home screen it then opens in a window of its own, and never gets stuck. */
+const forIphone = h => `${C.site}/five/reminder-${F.remind.times.find(t => t[0] === h)[2]}.ics`;
+function remind() {
+  if (inside) return toHome();                              // first out of the window of the other app
+  const R = F.remind; let h = S.remind || 7, other = false;
+  const d = sheet('<div></div>'), box = d.firstChild, say = ([t, p], more) => { box.innerHTML = `<div data-read><h2 tabindex="-1">${t}<i hidden>. </i></h2>${p.map ? list(p) : `<p>${p}</p>`}</div>` + more; $('h2', box).focus({ preventScroll: true }); };
+  const saved = () => { S.remind = h; keep(); d.close(); draw(); toast(R.done); }, two = (yes, no) => { $('#yes', box).onclick = yes; $('#no', box).onclick = no; };
+  const way = () => apple ? (other ? 'google' : 'iphone') : other ? 'file' : 'google';
+  function ask() {
+    say([R.t, S.remind ? R.had(hour(S.remind)) : R.p], `<div class="when" role="group" aria-label="Time of day">${R.times.map(([n, t]) => `<button data-h="${n}"><b>${t}</b>${hour(n)}</button>`).join('')}</div><a class="btn wide" id="cal" rel="noopener">${R.go}</a>${android ? '' : '<button class="text" id="oc"></button>' /* no files inside the Android app */}<button class="btn line wide" data-x>${R.close}</button>`);
+    const a = $('#cal', box), oc = $('#oc', box), set = () => {
+      box.querySelectorAll('[data-h]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.h === h)); const w = way(); a.href = w === 'iphone' ? forIphone(h) : google(h); if (w === 'iphone') a.removeAttribute('target'); else a.target = '_blank';
+      if (oc) oc.textContent = apple ? (other ? R.other.iphone : R.other.google) : other ? R.other.google : phone ? R.other.file : R.other.desk; };
+    box.querySelectorAll('[data-h]').forEach(b => { b.onclick = () => { h = +b.dataset.h; set(); }; }); if (oc) oc.onclick = () => { other = !other; set(); }; set();
+    a.onclick = e => { const w = way();
+      if (w === 'file' || (w === 'iphone' && window.FPL_TRY)) { e.preventDefault(); save(new Blob([F.ics(stamp(h), 'fpl-' + Date.now().toString(36))], { type: 'text/calendar;charset=utf-8' }), 'FPL daily reminder.ics'); }
+      setTimeout(() => { say(R.after[w], `<button class="btn wide" id="yes">${R.yes}</button><button class="btn line wide" id="no">${R.no}</button>`); two(saved, clock); }, 300); };
+  }
+  const clock = () => { say(R.clock(hour(h)), `<button class="btn wide" id="yes">${R.set}</button><button class="btn line wide" id="no">${R.again}</button>`); two(saved, ask); };
+  ask();
+}
+
 /* ---------- the member's pages ---------- */
 const tabs = on => `<nav class="tabs" aria-label="Pages">${[['today', 'Today'], ['learn', 'Learn'], ['share', 'Share'], ['me', 'Me']].map(([k, n]) => `<a href="#/${k}" class="${k === on ? 'on' : ''}"${k === on ? ' aria-current="page"' : ''}>${icon[k]}${n}</a>`).join('')}</nav>`;
 const member = (tab, head, body) => { root.innerHTML = `<div class="mem">${tabs(tab)}<div class="hello ${tab === 'today' ? '' : 'short'}"><div class="wrap">${topbar()}${head}</div></div><div class="wrap ${tab === 'today' ? 'up' : ''}" style="${tab === 'today' ? '' : 'padding-top:18px'}">${body}</div></div>`; };
@@ -893,16 +993,16 @@ function todayPage() {
   const m = S.member, lv = F.levels[m.level] || F.levels.volunteer, c = lastCheck(), nl = F.lessons.findIndex((_, i) => !S.lessons.includes(i)), d = today();
   const due = c && (Date.now() - new Date(c.d + 'T12:00').getTime()) / 864e5 >= 28;
   let step = `<div class="card step"><h2>Start with the ten questions</h2><p>They take two minutes. Then we know which small step to give you first.</p><a class="btn" href="#/five">Start</a></div>`;
-  if (c) { const s = stepOf(d), ok = S.done[d]; step = `<div class="card step"><div data-read><span class="tag">Today’s small step, for ${s.name.toLowerCase()}<i hidden>. </i></span><h2>${s.text}</h2><p>${s.why}</p></div>${ok ? `<p class="did" style="margin:0;color:var(--gold)">${cheer[Object.keys(S.done).length % cheer.length]}</p>` : `<div class="row"><button class="btn" id="did">I did it</button><button class="text" id="oth">Show me another</button></div>`}${week()}</div>`; }
+  if (c) { const s = stepOf(d), ok = S.done[d]; step = `<div class="card step"><div data-read><span class="tag">Today’s small step, for ${s.name.toLowerCase()}<i hidden>. </i></span><h2>${s.text}</h2><p>${s.why}</p></div>${ok ? `<p class="did" style="margin:0;color:var(--gold)">${cheer[Object.keys(S.done).length % cheer.length]}</p>` : `<div class="row"><button class="btn" id="did">I did it</button><button class="text" id="oth">Show me another</button></div>`}${week()}${bell()}</div>`; }
   const nx = lv.next && F.next[lv.next], showNext = nx && !(S.later && S.later[lv.next] > Date.now());
-  member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>${S.wait ? '<p class="soon">Your number is on its way.</p>' : ''}`, `<div class="cols"><div class="stack">${known()}${step}
+  member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>${S.wait ? '<p class="soon">Your number is on its way.</p>' : ''}`, `<div class="cols"><div class="stack">${known()}${step}<div id="home" hidden></div>
    ${nl >= 0 ? `<div class="card" data-read><span class="tag">Lesson ${nl + 1} of 9, one minute<i hidden>. </i></span><h2>${F.lessons[nl].t}<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">${F.lessons[nl].s}</p><a class="btn navy" href="#/learn/${nl + 1}">Open the lesson</a></div>` : `<div class="card" data-read><h2>You have finished all nine lessons<i hidden>. </i></h2><p>${m.level === 'volunteer' ? 'The Friends and Family community is open for you, free. ' + (C.community ? '' : 'We will email you the link.') : 'Come to the next Tuesday session, and bring one question.'}</p>${C.community && m.level === 'volunteer' ? `<a class="btn navy" style="margin-top:1rem" href="${C.community}" target="_blank" rel="noopener">Open the community</a>` : ''}</div>`}
   </div><div class="stack">
    ${c ? `<div class="card"><h2>${due ? 'It is time to look again' : 'My five planks'}</h2>${due ? '<p class="muted">Four weeks have passed. See what has changed.</p>' : ''}<div style="margin:.6rem 0">${boat({ a: c.a, w: strong(c) && !(c.w >= 0) ? -1 : first(c) })}</div><div class="row"><a class="${due ? 'btn navy' : 'text'}" href="#/five">Answer the questions again</a><a class="text" href="#/result">See my result</a></div></div>${careCard(c)}` : ''}
    <div class="card" data-read><h2>Ask one person you love<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">The same ten questions, at dinner or in a message. That is how one safe home becomes two.</p><a class="btn navy" href="#/share">Choose what to send</a></div>
    ${showNext ? `<div class="card next"><div data-read><span class="tag">If you wish to go further<i hidden>. </i></span><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p></div><div class="row"><button class="btn line" id="more">Tell me more</button><button class="text" id="later">Not now</button></div></div>` : ''}
   </div></div>`);
-  wireKnown(); if ($('#did')) $('#did').onclick = () => { S.done[d] = 1; keep(); draw(); }; if ($('#oth')) $('#oth').onclick = otherStep;
+  wireKnown(); homeCard(); if ($('#rem')) $('#rem').onclick = remind; if ($('#did')) $('#did').onclick = () => { S.done[d] = 1; keep(); draw(); }; if ($('#oth')) $('#oth').onclick = otherStep;
   if ($('#later')) $('#later').onclick = () => { S.later = S.later || {}; S.later[lv.next] = Date.now() + 30 * 864e5; keep(); draw(); };
   if ($('#more')) $('#more').onclick = () => sheet(`<div data-read><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p><ul>${nx.l.map(x => `<li>${x}<i hidden>. </i></li>`).join('')}</ul><p class="muted">This is a paid membership, and it is optional. Your place as a ${lv.name} stays as it is.</p></div><button class="btn wide" id="int">Email me the details</button><button class="btn line wide" data-x>Close</button>`, dl => {
     const b = $('#int', dl); if (b) b.onclick = async () => { if (!S.token) { S.want = lv.next; keep(); dl.close(); return toast('Thank you. We will write to you.'); } b.disabled = true; try { const r = await send({ action: 'interest', token: S.token, level: lv.next }); if (r.result !== 'ok') throw 0; dl.close(); toast('Thank you. We will write to you.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } };
@@ -943,21 +1043,20 @@ async function idCanvas() {
   g.fillStyle = '#E8B63F'; g.font = '800 58px Manrope, sans-serif'; g.fillText(m.id, 64, 434); g.fillStyle = '#D5DEE8'; g.font = '600 31px "DM Sans", sans-serif'; g.fillText('Happiness, health, wealth, legacy and bliss.', 64, 502); g.fillText('My own life first. Then one more family.', 64, 546); return c;
 }
 async function card(sel) { if (!S.member.id) return; const c = await idCanvas(), e = $(sel); if (e) { const i = new Image(); i.className = 'idc'; i.alt = 'Volunteer card of ' + S.member.name + ', number ' + S.member.id; i.src = c.toDataURL('image/png'); e.replaceChildren(i); } return c; }
-let install = null; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; });
 function me() {
-  const m = S.member, lv = F.levels[m.level] || F.levels.volunteer, days = Object.keys(S.done).length, alone = android || matchMedia('(display-mode: standalone)').matches;
+  const m = S.member, lv = F.levels[m.level] || F.levels.volunteer, days = Object.keys(S.done).length;
   member('me', '<h1 tabindex="-1">Me</h1>', `<div class="cols"><div class="stack">${m.id ? '<div id="idc" style="min-height:120px"></div><button class="btn navy wide" id="sc">Share or save my card</button>' : known() || '<div class="card" data-read><h2>My card<i hidden>. </i></h2><p>Your number is on its way. Your card appears here by itself, as soon as it arrives.</p></div>'}
    <div class="card"><h2>So far</h2><p>${days || S.lessons.length ? `${days} small ${days === 1 ? 'step' : 'steps'} taken. ${S.lessons.length} of 9 lessons finished.` : 'Your first small step is waiting on the Today page.'}</p></div></div>
    <div class="card"><h2>My account</h2><div class="set"><span>Membership</span><b>${lv.name}</b></div><div class="set"><span>Email</span><b>${esc(m.mail || '')}</b></div>
    <div class="set"><span>Larger letters</span><button id="big" aria-pressed="${!!S.big}">${S.big ? 'Switch off' : 'Switch on'}</button></div><div class="set"><span>My pledge</span><button id="pl">Read</button></div>
-   ${alone ? '' : '<div class="set"><span>On my home screen</span><button id="ins">Add</button></div>'}
+   <div class="set"><span>Daily reminder${S.remind ? ', ' + hour(S.remind) : ''}</span><button id="rem">${S.remind ? 'Change' : 'Set'}</button></div>${alone() ? '' : '<div class="set"><span>On my home screen</span><button id="ins">Add</button></div>'}
    <div class="set"><span>Privacy</span><a class="mini" href="${C.privacy}" target="_blank" rel="noopener">Open</a></div><div class="set"><span>Log out of this device</span><button id="out">Log out</button></div><div class="set"><span class="danger">Delete my account</span><button class="danger" id="del">Delete</button></div></div></div>`);
   card('#idc'); wireKnown(); if ($('#sc')) $('#sc').onclick = async () => sharePicture(await idCanvas(), m.id + '.png', 'I have joined Future Proofing Lifestyle as a volunteer. My own life first, then one more family. ' + link());
   $('#big').onclick = () => { S.big = !S.big; keep(); document.documentElement.classList.toggle('big', S.big); me(); }; $('#del').onclick = del;
   $('#pl').onclick = () => sheet(`<div data-read><h2>My pledge<i hidden>. </i></h2><ul>${F.pledge.map(p => `<li>${p}</li>`).join('')}</ul></div><button class="btn wide" data-x>Close</button>`);
   const out = () => { if (S.token) quiet(send({ action: 'logout', token: S.token })); letOut(); go('#/'); toast('You are logged out.'); };
   $('#out').onclick = () => S.wait ? sheet('<div data-read><h2>One moment, please<i hidden>. </i></h2><p>Your name has not reached our register yet. If you log out now, you do not get a number. Please stay logged in for some minutes.</p></div><button class="btn wide" data-x>Stay logged in</button><button class="btn line wide" id="yes">Log out</button>', d => { $('#yes', d).onclick = () => { d.close(); out(); }; }) : out();
-  if ($('#ins')) $('#ins').onclick = async () => { if (install) { install.prompt(); install = null; } else sheet('<div data-read><h2>Put it on your home screen</h2><ul><li>On an iPhone, touch the Share sign in Safari, then “Add to Home Screen”.</li><li>On an Android phone, open the menu in Chrome, then “Add to Home screen”.</li></ul></div><button class="btn wide" data-x>Close</button>'); };
+  $('#rem').onclick = remind; if ($('#ins')) $('#ins').onclick = toHome;
 }
 function del() {
   if (!S.member) return go('#/delete');

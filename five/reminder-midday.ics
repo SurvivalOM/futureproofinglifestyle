@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Future Proofing Lifestyle//FPL app//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fpl-daily-13@futureproofinglifestyle.com
+DTSTAMP:20261229T130000Z
+DTSTART:20261229T130000
+DTEND:20261229T131000
+RRULE:FREQ=DAILY
+SUMMARY:My small step for today
+DESCRIPTION:Open the FPL app: https://www.futureproofinglifestyle.com/ap
+ p/\n\nTo stop this reminder\, delete it here\, and choose all events.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:My small step for today
+END:VALARM
+END:VEVENT
+END:VCALENDAR
