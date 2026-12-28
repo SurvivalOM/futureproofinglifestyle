@@ -251,6 +251,8 @@ window.FPL_CONFIG = {
   spare: 'https://fpl-register.futureproofing.workers.dev/',  /* the same register under a second address, asked when the first one is blocked. Empty = none (needed for the way back) */
   site: 'https://www.futureproofinglifestyle.com',
   five: 'https://www.futureproofinglifestyle.com/five',      /* the short link people say and share */
+  privacy: 'https://www.futureproofinglifestyle.com/app/privacy.html',      /* what the app keeps, in plain words. Beside it: delete.html, for people without the app */
+  mail: 'connect@futureproofinglifestyle.com',              /* the one address of FPL. It is forwarded to Omjai */
   chapter: 'https://huknomi.com/read.html',                  /* the free chapter */
   film: 'film.mp4',                                          /* the film. Empty = no film button. The Android app plays it from the website */
   community: '',                                             /* Friends and Family community link, when confirmed */
@@ -674,7 +676,7 @@ function boat(o) {
   o = o || {}; const inside = !o.a, P = inside ? hull(12, 348, 74, 35) : hull(98, 350, 62, 32), w = o.w, dark = o.dark, id = 'c' + (++clip);
   const ink = dark ? '#F5F1E8' : '#202A35', base = dark ? '#1C3853' : '#D3DCE6', wood = dark ? '#2B618F' : '#17416A', m = inside ? 178 : 222;
   const say = o.a ? T.map((t, i) => t.name + ': ' + F.words[mark(o.a[i])].toLowerCase()).join('. ') : 'A boat with five planks: happiness, health, wealth, legacy and bliss';
-  let s = `<svg class="boat" viewBox="0 0 360 ${inside ? 262 : 232}" role="img" aria-label="${esc(say)}"><path d="M${m} 4V66" stroke="${dark ? '#D9C18A' : '#6B5426'}" stroke-width="5" stroke-linecap="round"/><path d="M${m + 7} 8C${m + 40} 18 ${m + 62} 36 ${m + 66} 54H${m + 7}Z" fill="${dark ? '#F5F1E8' : '#fff'}" stroke="#D9C18A" stroke-width="1.5"/><path d="M${m - 7} 18C${m - 26} 28 ${m - 40} 42 ${m - 43} 54H${m - 7}Z" fill="${dark ? '#D9C18A' : '#F0E3C2'}"/>`;
+  let s = `<svg class="boat" viewBox="0 0 360 ${inside ? 262 : 232}" role="img" aria-label="${esc(say)}"><path d="M${m} 4V${inside ? 78 : 68}" stroke="${dark ? '#D9C18A' : '#6B5426'}" stroke-width="5" stroke-linecap="round"/><path d="M${m + 7} 8C${m + 40} 18 ${m + 62} 36 ${m + 66} 54H${m + 7}Z" fill="${dark ? '#F5F1E8' : '#fff'}" stroke="#D9C18A" stroke-width="1.5"/><path d="M${m - 7} 18C${m - 26} 28 ${m - 40} 42 ${m - 43} 54H${m - 7}Z" fill="${dark ? '#D9C18A' : '#F0E3C2'}"/>`;
   P.forEach((p, i) => {
     const d = 'M' + p.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z', first = i === w, full = !o.a, k = full ? 1 : o.a[i] / 5;
     s += `<path d="${d}" fill="${full ? (first ? '#E8B63F' : wood) : base}"/>`;
@@ -746,7 +748,7 @@ function home() {
 <section class="dark close"><div class="wrap narrow"><div data-read><h2>Start with yourself. Then help one more family.</h2><p style="color:#D5DEE8;margin:0 auto 1.4rem;max-width:30rem">Answer the ten questions honestly. Tonight, ask someone you love the same ten.</p></div>${start}</div></section>
 ${foot()}`;
 }
-const foot = () => `<footer><div class="wrap"><p style="margin-bottom:.7rem">${F.line}</p><a href="${C.site}/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="${C.site}/terms.html" target="_blank" rel="noopener">Terms</a><a href="${C.site}/contact.html" target="_blank" rel="noopener">Contact</a><a href="#/delete">Delete my account</a></div></footer>`;
+const foot = () => `<footer><div class="wrap"><p style="margin-bottom:.7rem">${F.line}</p><a href="${C.privacy}" target="_blank" rel="noopener">Privacy</a><a href="${C.site}/terms.html" target="_blank" rel="noopener">Terms</a><a href="${C.site}/contact.html" target="_blank" rel="noopener">Contact</a><a href="#/delete">Delete my account</a></div></footer>`;
 
 /* ---------- the ten questions, two for each plank ---------- */
 function five(n) {
@@ -784,7 +786,7 @@ function result() {
    <div class="card rest">${c.q && !low(c) ? `<h2>${rest.length > 4 ? 'What you told us' : 'Your other four planks'}</h2>${rest.map(i => `<div data-read><p class="h"><b>${T[i].name}<i hidden>. </i></b><span class="w${mark(c.a[i])}">${F.words[mark(c.a[i])]}<i hidden>. </i></span></p><p>${said(i, c.q)}</p></div>`).join('')}` : ''}
     ${same.length ? `<p class="same">${same.length > 1 ? 'More than one plank is this weak. You may begin with any of them.' : `${T[same[0]].name} is just as weak. You may also begin there.`}</p>` : ''}<button class="text" id="pick">Begin with another plank</button></div>
    <button class="btn line wide" id="sp">Share my boat as a picture</button><p class="muted" style="text-align:center">The picture shows which plank you are mending first. It does not show your answers.</p>
-  </div><p class="muted" style="margin-top:1.6rem;font-size:.93rem">This is a mirror for your own thinking. It is not a medical or a financial test.</p></div></div>`;
+  </div><p class="muted" style="margin-top:1.6rem;font-size:.93rem">This is a mirror for your own thinking. It is not a medical or a financial test. For a question about your health, please ask a doctor.</p></div></div>`;
   $('#sp').onclick = async () => sharePicture(await boatPicture(!own && all ? -1 : w), 'my-five-planks.png', F.share[0].m + ' ' + link());
   $('#pick').onclick = () => sheet(`<h2>Where do you want to begin?</h2><p>You know your own life best. Choose the plank that needs you first.</p><div class="pick">${T.map((t, i) => `<button class="btn ${i === w ? '' : 'line'} wide" data-w="${i}">${t.name}</button>`).join('')}</div><button class="text" data-x>Close</button>`, dl => dl.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
     const i = +b.dataset.w; dl.close(); if (i === w) return; if (i === order(c)[0] && !all) delete c.w; else c.w = i; newPlan(); draw(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }));
@@ -811,12 +813,14 @@ function login() {
   if (v === 'id') {
     comeNear();
     const it = phone ? 'phone' : 'computer', [title, lead] = { again: ['Please log in once more', `We send a code to your email, once. Everything you did on this ${it} is still here.`],
-      gone: ['One more step', `This ${it} is empty now. But your login had ended, so your account may still be in our register. Log in once more, open Me, and choose Delete. If we say that you are new here, it is deleted already.`] }[L.why] || ['Your email or mobile number', `New or not, everyone uses this one box. We ask once on this ${it}, and then we remember you.`];
+      gone: ['One more step', `This ${it} is empty now. But your login had ended, so your account may still be in our register. Log in once more, and then choose Delete. If we find no account, it is deleted already.`],
+      del: ['Log in once more', 'Then we know it is you. We send a code to your email, and after that we ask whether you really want to delete your account.'] }[L.why] || ['Your email or mobile number', `New or not, everyone uses this one box. We ask once on this ${it}, and then we remember you.`];
     page(`<h1 tabindex="-1">${title}</h1><p class="lead">${lead}</p>
      <form id="f" novalidate><label for="id" class="hp">Email or mobile number</label><input type="text" id="id" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Email or mobile number" value="${esc(L.id)}">${bad}<button class="btn wide">Continue</button></form>`);
     act(async () => {
       const id = $('#id').value.trim(); L.id = id; if (!isMail(id) && !isMobile(id)) throw 'Please check it. We need an email like name@example.com, or a mobile number.';
       const q = open(id), r = await inTime(q, 8).catch(() => null); L.rush = 0;
+      if (L.then && (!r || r.at === 'new')) throw r ? 'We have no account with this. It is deleted already, or you joined with another email.' : net;      // somebody who wants to delete is never asked to join
       if (r && r.at) { Object.assign(L, r); return login(); } if (r && r.err !== net) throw r.err; if (navigator.onLine === false) throw net;
       Object.assign(L, { at: 'new', rush: 1 }); login();       // the register is too busy to look: a new person does not wait for it
       quiet(q.then(a => { if (a.at === 'code' && L.rush && L.at === 'new' && L.id === id && !S.wait && !S.member) { Object.assign(L, a, { rush: 0 }); login(); } }));
@@ -864,7 +868,7 @@ function login() {
   }
 }
 const net = 'We could not reach our register. Please check your internet, and try again.';
-function enter(member, token, to) { letIn(member, token); L = { at: 'id', id: '' }; location.replace(to); }
+function enter(member, token, to) { const then = L.then; letIn(member, token); L = { at: 'id', id: '' }; location.replace(then || to); }
 function act(fn) { $('#f').onsubmit = async e => { e.preventDefault(); const b = $('#f button.btn'), t = b.textContent; if (b.disabled) return; b.disabled = true; b.textContent = 'One moment…'; write($('#err'), ''); try { await fn(); } catch (x) { const m = $('#err'); if (m) write(m, typeof x === 'string' ? x : net); } if (b.isConnected) { b.disabled = false; b.textContent = t; } }; }
 async function open(id) {
   const r = await send({ action: 'start', id });
@@ -947,7 +951,7 @@ function me() {
    <div class="card"><h2>My account</h2><div class="set"><span>Membership</span><b>${lv.name}</b></div><div class="set"><span>Email</span><b>${esc(m.mail || '')}</b></div>
    <div class="set"><span>Larger letters</span><button id="big" aria-pressed="${!!S.big}">${S.big ? 'Switch off' : 'Switch on'}</button></div><div class="set"><span>My pledge</span><button id="pl">Read</button></div>
    ${alone ? '' : '<div class="set"><span>On my home screen</span><button id="ins">Add</button></div>'}
-   <div class="set"><span>Privacy</span><a class="mini" href="${C.site}/privacy.html" target="_blank" rel="noopener">Open</a></div><div class="set"><span>Log out of this device</span><button id="out">Log out</button></div><div class="set"><span class="danger">Delete my account</span><button class="danger" id="del">Delete</button></div></div></div>`);
+   <div class="set"><span>Privacy</span><a class="mini" href="${C.privacy}" target="_blank" rel="noopener">Open</a></div><div class="set"><span>Log out of this device</span><button id="out">Log out</button></div><div class="set"><span class="danger">Delete my account</span><button class="danger" id="del">Delete</button></div></div></div>`);
   card('#idc'); wireKnown(); if ($('#sc')) $('#sc').onclick = async () => sharePicture(await idCanvas(), m.id + '.png', 'I have joined Future Proofing Lifestyle as a volunteer. My own life first, then one more family. ' + link());
   $('#big').onclick = () => { S.big = !S.big; keep(); document.documentElement.classList.toggle('big', S.big); me(); }; $('#del').onclick = del;
   $('#pl').onclick = () => sheet(`<div data-read><h2>My pledge<i hidden>. </i></h2><ul>${F.pledge.map(p => `<li>${p}</li>`).join('')}</ul></div><button class="btn wide" data-x>Close</button>`);
@@ -962,15 +966,16 @@ function del() {
     if (hand) await hand; if (S.wait && S.wait.lost) { await handIn(); if (S.wait) throw 0; }      // on its way at this very moment, or a try without an answer: it may have arrived. First hear the answer, then delete it there too
     const never = !!S.wait; clearTimeout(handT); delete S.wait; if (S.known) { d.close(); return del(); }
     if (!S.token && !never) throw 0; let ended = false; if (S.token) { const r = await send({ action: 'remove', token: S.token }); ended = r.result === 'out'; if (r.result !== 'ok' && !ended) throw 0; }
-    localStorage.removeItem(KEY); empty(); safe(''); d.close(); if (ended) { L = { at: 'id', id: '', why: 'gone' }; go('#/login'); } else { go('#/'); toast('Your account is deleted.'); } } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } }; });
+    localStorage.removeItem(KEY); empty(); safe(''); d.close(); if (ended) { L = { at: 'id', id: '', why: 'gone', then: '#/delete' }; go('#/login'); } else { go('#/'); toast('Your account is deleted.'); } } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } }; });
 }
-function deletePage() { if (S.member) { me(); return del(); } root.innerHTML = `<div class="full"><div class="door">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">Delete my account</h1><p class="lead">Log in once more, so that we know it is you. Then open Me, and choose Delete. Your name, email, mobile number and progress are removed from our register at once.</p><a class="btn wide" href="#/login">Log in</a></div></div>`; }
+function deletePage() { if (S.member) { me(); return del(); } root.innerHTML = `<div class="full"><div class="door">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">Delete my account</h1><p class="lead">Log in once more, so that we know it is you. Then we ask you once whether you are sure. Your name, email, mobile number and progress are removed from our register at once.</p><a class="btn wide" id="in" href="#/login">Log in</a><p class="muted" style="margin-top:1rem">You cannot open your email any more? Write to <a href="mailto:${C.mail}">${C.mail}</a>, and we delete your account for you.</p></div></div>`; $('#in').onclick = () => { L = { at: 'id', id: '', why: 'del', then: '#/delete' }; }; }
 function film() { if (!C.film) return go('#/'); root.innerHTML = `<div class="full dark"><div class="wrap" style="max-width:900px">${topbar(`<button data-go="${S.member ? '#/today' : '#/'}">Back</button>`)}<h1 tabindex="-1" style="font-size:1.6rem;margin:.6rem 0 1rem">The bridge nobody talked about</h1><video class="film" src="${android ? C.site + '/app/' : ''}${C.film}" poster="film.jpg" controls playsinline preload="metadata"></video><div class="row" style="margin:1.4rem 0 2rem"><a class="btn" href="#/five">Start the ten questions</a></div></div></div>`; }
 
 /* ---------- which page ---------- */
 const EMBLEM_BIG = window.FPL_EMBLEM || EMBLEM, MEMBERS = { today: todayPage, learn: n => n ? lesson(n) : learn(), share, me, hello };
 function draw() {
   const [, p, n] = location.hash.split('/'); try { speechSynthesis.cancel(); } catch (e) {}
+  if (L.then && p !== 'login' && p !== 'delete') L = { at: 'id', id: '' };      // went somewhere else instead of deleting
   if (MEMBERS[p]) { if (!S.member) return location.replace('#/login'); MEMBERS[p](n); }
   else ({ five: () => five(n), result, login, film, delete: deletePage }[p] || home)();
 }
