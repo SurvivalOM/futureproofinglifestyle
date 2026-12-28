@@ -160,6 +160,7 @@ input.code{font:800 2rem/1 var(--head);letter-spacing:.42em;text-align:center;pa
 .hello{background:radial-gradient(120% 120% at 90% 0%,#123252 0%,var(--navy) 62%);color:var(--ivory);padding-bottom:1.6rem}
 .hello h1{font-size:clamp(1.65rem,6.7vw,2.5rem);margin-top:.7rem}
 .hello .who{color:var(--gold);font:700 1.08rem/1.3 var(--head);margin-top:.35rem}
+.hello .soon{color:#D5DEE8;font-size:.98rem;margin-top:.3rem}
 .hello.short{padding-bottom:1.5rem}.hello.short h1{font-size:clamp(1.5rem,6vw,2.1rem)}
 .up{padding-top:18px}
 nobr{white-space:nowrap}
@@ -527,8 +528,8 @@ async function call(url, opt) {
   try { const r = await fetch(url, Object.assign({ signal: stop.signal }, opt)); return await r.json(); } finally { clearTimeout(t); }
 }
 const ask = q => call(C.api + '?' + new URLSearchParams(q));
-const send = async d => {                                   // only to version 2: an older register would write every such request down as a new person
-  if (await version() !== 2) throw Error('older register'); return call(C.api, { method: 'POST', body: JSON.stringify(d) });
+const send = async (d, stay) => {                           // only to version 2: an older register would write every such request down as a new person
+  if (await version() !== 2) throw Error('older register'); return call(C.api, { method: 'POST', body: JSON.stringify(d), keepalive: !!stay && 'userAgentData' in navigator });   // stay: it travels on even when the page is closed (Chrome and its relatives; other browsers send it the ordinary way)
 };
 async function version() {
   if (V) return V;
@@ -540,11 +541,51 @@ const isMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), isMobile = v => /^[
 const hide = m => m.slice(0, 1) + '•••@' + m.split('@')[1];
 const quiet = p => p.catch(() => {});
 
-function letIn(member, token) { S.member = member; S.token = token || ''; if (member.lessons === 9 && S.lessons.length < 9) S.lessons = [0, 1, 2, 3, 4, 5, 6, 7, 8]; keep(); tell(); }
-function letOut() { delete S.member; delete S.token; keep(); }
-function tell() { if (S.token && V === 2) { const c = lastCheck(); quiet(send({ action: 'save', token: S.token, lessons: S.lessons.length, treasure: c ? T[weakest(c.a)].id : '' })); } }
+function letIn(member, token) { S.member = member; S.token = token || ''; delete S.wait; delete S.known; if (member.lessons === 9 && S.lessons.length < 9) S.lessons = [0, 1, 2, 3, 4, 5, 6, 7, 8]; keep(); tell(); }
+function letOut() { clearTimeout(handT); delete S.member; delete S.token; delete S.wait; delete S.known; keep(); }
+function tell() {
+  if (!S.token || V !== 2) return; const c = lastCheck(); quiet(send({ action: 'save', token: S.token, lessons: S.lessons.length, treasure: c ? T[weakest(c.a)].id : '' }));
+  if (S.want) quiet(send({ action: 'interest', token: S.token, level: S.want }).then(r => { if (r.result === 'ok') { delete S.want; keep(); } }));
+}
+
+/* ---------- nobody waits at the door ----------
+   A new person is let in at once. The phone keeps the form, and hands it in as soon as the register has room.
+   S.wait = the form, and how often it was tried. S.member.id stays empty until the number is here.
+   S.known = the email of somebody who already had a number: one code brings it back. */
+const inTime = (p, s) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Error('slow')), s * 1000))]);
+const waiting = f => ({ id: '', name: f.name, since: '', level: 'volunteer', mail: hide(f.email), lessons: 0 });
+const redraw = () => { if (/^#\/(today|me|share|hello)?$/.test(location.hash)) draw(); };
+let hand = null, handT = 0, handAt = 0;
+function handIn() {
+  clearTimeout(handT); if (!S.wait) return Promise.resolve(null); handAt = Date.now();
+  return hand = hand || send(S.wait.form, true).catch(() => null).then(r => {
+    hand = null; const a = r && r.result, w = S.wait, here = S.member && !S.member.id;
+    if (a === 'ok') { delete S.wait; if (here) { letIn(r.member, r.token); redraw(); toast('Your number is here: ' + r.member.id); } else keep(); }
+    else if (!w) return r;
+    else if (a === 'exists') { delete S.wait; if (here) S.known = w.form.email; keep(); if (here) redraw(); }
+    else if (a === 'name' || a === 'email') { delete S.wait; if (here) { delete S.member; L = { at: 'new', id: w.form.email, nm: w.form.name, em: w.form.email, mb: w.form.mobile, err: check[a] }; } keep(); if (here) go('#/login'); }
+    else { w.n++; keep(); handT = setTimeout(handIn, Math.min(6 * 2 ** (w.n - 1), 120) * (700 + Math.random() * 700)); }   // 6 seconds, 12, 24 … at most two minutes, and never all phones in the same moment
+    return r;
+  });
+}
+const check = { name: 'Please type your name.', email: 'Please check your email.' };
+/* the phone wakes up, or the internet is back: try now. Somebody leaves the page: one more try, which travels on without the page */
+const nudge = () => { if (S.wait && !hand && Date.now() - handAt > 4000) handIn(); };
+document.addEventListener('visibilitychange', nudge); window.addEventListener('online', nudge);
+window.addEventListener('storage', e => {                   // the same app in a second window: the number, or the login, has already arrived there
+  let n; try { n = e.key === KEY && JSON.parse(e.newValue); } catch (x) {} if (!n || !n.member || !n.member.id || (S.member || {}).id) return;
+  clearTimeout(handT); delete S.wait; delete S.known; Object.assign(S, n); draw();
+});
+async function codeForKnown(b) {
+  b.disabled = true; let r = {}; try { r = await open(S.known); } catch (e) {}
+  if (r.at === 'code') { L = Object.assign({ id: S.known }, r); const d = $('dialog[open]'); if (d) d.close(); return go('#/login'); }
+  b.disabled = false; toast(r.err || net);
+}
+const known = () => S.known ? `<div class="card" data-read><h2>You already have a number<i hidden>. </i></h2><p style="margin-bottom:1rem">Your email is in our register. Type the code we send you, once, and your number and your membership are back.</p><button class="btn navy" id="back">Send me the code</button></div>` : '';
+const wireKnown = () => { const b = $('#back'); if (b) b.onclick = () => codeForKnown(b); };
+
 async function refresh() {                                   // once each time the app opens: is the membership still the same?
-  if (!S.member) return;
+  if (S.wait) return handIn(); if (!S.member || S.known) return;
   try {
     if (await version() < 2) return;
     const r = S.token ? await send({ action: 'me', token: S.token }) : { result: 'out' };
@@ -603,7 +644,7 @@ const go = h => { if (location.hash === h) draw(); else location.hash = h; };
 let toastT; function toast(t) { let e = $('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); document.body.append(e); } e.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => e.remove(), 3200); }
 function sheet(html, on) { const d = document.createElement('dialog'); d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); if (on) on(d); d.showModal(); return d; }
 const topbar = right => `<div class="top"><img src="${EMBLEM}" alt=""><b>Future Proofing<br>Lifestyle</b><span class="sp"></span>${right || ''}</div>`;
-const link = () => C.five + (S.member ? '?ref=' + S.member.id : '');
+const link = () => C.five + (S.member && S.member.id ? '?ref=' + S.member.id : '');
 async function copy(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast('Copied. Paste it anywhere.'); }
 function shareText(t) { if (android) return native('share', { text: t }).catch(() => copy(t)); if (phone && navigator.share) return navigator.share({ text: t }).catch(() => {}); return copy(t); }
 async function sharePicture(canvas, name, text) {
@@ -699,7 +740,7 @@ async function boatPicture(w) {
 /* ---------- one login ---------- */
 let L = { at: 'id', id: '' };
 function login() {
-  if (S.member) return go('#/today');
+  if (S.member && !S.known) return go('#/today');
   const v = L.at, bad = `<p class="err" id="err" role="alert">${esc(L.err || '')}</p>`; L.err = '';
   const page = html => { root.innerHTML = `<div class="full"><div class="door in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}${html}</div></div>`; };
   if (v === 'id') {
@@ -708,7 +749,10 @@ function login() {
      <form id="f" novalidate><label for="id" class="hp">Email or mobile number</label><input type="text" id="id" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Email or mobile number" value="${esc(L.id)}">${bad}<button class="btn wide">Continue</button></form>`);
     act(async () => {
       const id = $('#id').value.trim(); L.id = id; if (!isMail(id) && !isMobile(id)) throw 'Please check it. We need an email like name@example.com, or a mobile number.';
-      const r = await open(id); if (r.at) { Object.assign(L, r); login(); } else throw r.err;
+      const q = open(id), r = await inTime(q, 8).catch(() => null); L.rush = 0;
+      if (r && r.at) { Object.assign(L, r); return login(); } if (r && r.err !== net) throw r.err; if (navigator.onLine === false) throw net;
+      Object.assign(L, { at: 'new', rush: 1 }); login();       // the register is too busy to look: a new person does not wait for it
+      quiet(q.then(a => { if (a.at === 'code' && L.rush && L.at === 'new' && L.id === id && !S.wait && !S.member) { Object.assign(L, a, { rush: 0 }); login(); } }));
     });
   }
   if (v === 'code') {
@@ -730,29 +774,31 @@ function login() {
     });
   }
   if (v === 'new') {
-    page(`<h1 tabindex="-1">Nice to meet you</h1><p class="lead">You are new here. One short form, once, and your place is ready.</p>
+    page(`<h1 tabindex="-1">Nice to meet you</h1><p class="lead">${L.rush ? 'Our register is very busy at this moment, and cannot look you up. If you are new, fill in this short form, and you are in at once.' : 'You are new here. One short form, once, and your place is ready.'}</p>
      <form id="f" novalidate><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name" value="${esc(L.nm || '')}">
      <label for="em">Your email</label><input type="email" id="em" autocomplete="email" autocapitalize="none" value="${esc(L.em || (isMail(L.id) ? L.id : ''))}">
      <label for="mb">Your mobile number <small>(optional)</small></label><input type="tel" id="mb" autocomplete="tel" value="${esc(L.mb || (isMail(L.id) ? '' : L.id))}"><input class="hp" tabindex="-1" autocomplete="off" id="website" aria-hidden="true">
      <div class="pledge" data-read><h2>The volunteer’s pledge<i hidden>. </i></h2><ol>${F.pledge.map(p => `<li>${p}</li>`).join('')}</ol></div>
      <label class="tick" data-noread><input type="checkbox" id="pl"><span>I take this pledge.</span></label>${bad}<button class="btn wide">Take my place, free</button></form>
      <p class="muted" style="margin-top:.9rem;font-size:.93rem">We use your details to log you in and to write to you. We never sell them. Paid memberships exist, and they are always optional.</p>
-     <button class="text" id="chg">I have used another email before</button>`);
+     <button class="text" id="chg">${L.rush ? 'I already have a number. Try again' : 'I have used another email before'}</button>`);
     $('#chg').onclick = () => { L.at = 'id'; login(); };
     act(async () => {
       const name = L.nm = $('#nm').value.trim(), email = L.em = $('#em').value.trim(), mobile = L.mb = $('#mb').value.trim(), c = lastCheck(), treasure = c ? T[weakest(c.a)].id : '';
       if (name.replace(/[^\p{L}]/gu, '').length < 2) throw 'Please type your name.'; if (!isMail(email)) throw 'Please check your email. Your welcome letter goes there.';
       if (mobile && !isMobile(mobile)) throw 'Please check the mobile number, or leave it empty.'; if (!$('#pl').checked) throw 'Please read the five lines, and tick the box if you agree.';
-      const from = S.from || (document.referrer ? document.referrer.slice(0, 80) : 'direct');
-      if (await version() === 1) {
+      const from = S.from || (document.referrer ? document.referrer.slice(0, 80) : 'direct'); if ($('#website').value) throw net;   // a hidden box that only robots fill
+      if (await inTime(version(), 4).catch(() => 0) === 1) {
         const k = await ask({ action: 'requestCode', email: email.toLowerCase() }); if (k.result === 'sent') { Object.assign(L, { at: 'code', id: email, to: hide(email), wait: 45 }); return login(); }
         const r = await call(C.api, { method: 'POST', body: new URLSearchParams({ name, email, mobile, country: '', vote: c ? T[weakest(c.a)].name : '', pledge: 'Yes', source: (S.ref ? S.ref + ' ' : '') + from, page: android ? 'Android app' : 'Web app', timestamp: new Date().toISOString() }) });
         if (r.result !== 'success') throw net; return enter({ id: r.id, name, since: '', level: 'volunteer', mail: hide(email), lessons: 0 }, '', '#/hello');
       }
-      const r = await send({ action: 'join', name, email, mobile, pledge: true, ref: S.ref || '', treasure, source: from, page: android ? 'Android app' : 'Web app', website: $('#website').value });
-      if (r.result === 'ok') return enter(r.member, r.token, '#/hello');
-      if (r.result === 'exists') { const q = await open(email); if (q.at) { L.id = email; Object.assign(L, q); return login(); } throw q.err; }
-      throw { name: 'Please type your name.', email: 'Please check your email.', busy: 'Many people are joining right now. Please try again in a minute.' }[r.result] || net;
+      const form = { action: 'join', name, email, mobile, pledge: true, ref: S.ref || '', treasure, source: from, page: android ? 'Android app' : 'Web app' };
+      S.wait = { form, n: 0 }; keep(); const r = await inTime(handIn(), 7).catch(() => null), a = r && r.result;
+      if (a === 'ok') return enter(r.member, r.token, '#/hello');
+      if (a === 'exists') { const q = await open(email); if (q.at) { L.id = email; Object.assign(L, q); return login(); } throw q.err; }
+      if (check[a]) throw check[a];
+      S.member = waiting(form); keep(); L = { at: 'id', id: '' }; location.replace('#/hello');       // busy, slow or no internet: in at once, and the number follows by itself
     });
   }
 }
@@ -774,8 +820,8 @@ async function open(id) {
 const tabs = on => `<nav class="tabs" aria-label="Pages">${[['today', 'Today'], ['learn', 'Learn'], ['share', 'Share'], ['me', 'Me']].map(([k, n]) => `<a href="#/${k}" class="${k === on ? 'on' : ''}"${k === on ? ' aria-current="page"' : ''}>${icon[k]}${n}</a>`).join('')}</nav>`;
 const member = (tab, head, body) => { root.innerHTML = `<div class="mem">${tabs(tab)}<div class="hello ${tab === 'today' ? '' : 'short'}"><div class="wrap">${topbar()}${head}</div></div><div class="wrap ${tab === 'today' ? 'up' : ''}" style="${tab === 'today' ? '' : 'padding-top:18px'}">${body}</div></div>`; };
 function hello() {
-  root.innerHTML = `<div class="full"><div class="wrap narrow res in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">You are in, ${esc(S.member.name.split(' ')[0])}.</h1><p style="font-size:1.1rem;margin-bottom:1.2rem">Your number is ${esc(S.member.id)}. It is yours for life. We have also sent it to your email.</p><div id="idc"></div>
-  <div class="stack" style="margin-top:1.3rem"><a class="btn wide" href="#/${lastCheck() ? 'today' : 'five'}">${lastCheck() ? 'Take my first small step' : 'Start with the five questions'}</a></div></div></div>`; card('#idc');
+  root.innerHTML = `<div class="full"><div class="wrap narrow res in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">You are in, ${esc(S.member.name.split(' ')[0])}.</h1>${known() || `<p style="font-size:1.1rem;margin-bottom:1.2rem">${S.member.id ? `Your number is ${esc(S.member.id)}. It is yours for life. It also comes to your email.` : 'Many people are joining at this moment. Your number is on its way, and it appears here by itself. You can already begin.'}</p>`}<div id="idc"></div>
+  <div class="stack" style="margin-top:1.3rem"><a class="btn wide" href="#/${lastCheck() ? 'today' : 'five'}">${lastCheck() ? 'Take my first small step' : 'Start with the five questions'}</a></div></div></div>`; card('#idc'); wireKnown();
 }
 function week() {
   const n = new Date(), m = new Date(n); m.setDate(n.getDate() - (n.getDay() + 6) % 7); let done = 0;
@@ -789,17 +835,17 @@ function todayPage() {
   let step = `<div class="card step"><h2>Start with the five questions</h2><p>They take two minutes. Then we know which small step to give you first.</p><a class="btn" href="#/five">Start</a></div>`;
   if (c) { const s = stepOf(d), ok = S.done[d]; step = `<div class="card step"><div data-read><span class="tag">Today’s small step, for ${s.name.toLowerCase()}<i hidden>. </i></span><h2>${s.text}</h2><p>${s.why}</p></div>${ok ? `<p class="did" style="margin:0;color:var(--gold)">${cheer[Object.keys(S.done).length % cheer.length]}</p>` : `<div class="row"><button class="btn" id="did">I did it</button><button class="text" id="oth">Show me another</button></div>`}${week()}</div>`; }
   const nx = lv.next && F.next[lv.next], showNext = nx && !(S.later && S.later[lv.next] > Date.now());
-  member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>`, `<div class="cols"><div class="stack">${step}
+  member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>${S.wait ? '<p class="soon">Your number is on its way.</p>' : ''}`, `<div class="cols"><div class="stack">${known()}${step}
    ${nl >= 0 ? `<div class="card" data-read><span class="tag">Lesson ${nl + 1} of 9, one minute<i hidden>. </i></span><h2>${F.lessons[nl].t}<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">${F.lessons[nl].s}</p><a class="btn navy" href="#/learn/${nl + 1}">Open the lesson</a></div>` : `<div class="card" data-read><h2>You have finished all nine lessons<i hidden>. </i></h2><p>${m.level === 'volunteer' ? 'The Friends and Family community is open for you, free. ' + (C.community ? '' : 'We will email you the link.') : 'Come to the next Tuesday session, and bring one question.'}</p>${C.community && m.level === 'volunteer' ? `<a class="btn navy" style="margin-top:1rem" href="${C.community}" target="_blank" rel="noopener">Open the community</a>` : ''}</div>`}
   </div><div class="stack">
    ${c ? `<div class="card"><h2>${due ? 'It is time to look again' : 'My five planks'}</h2>${due ? '<p class="muted">Four weeks have passed. See what has changed.</p>' : ''}<div style="margin:.6rem 0">${boat({ a: c.a, w: Math.min(...c.a) === 5 ? -1 : weakest(c.a) })}</div><a class="${due ? 'btn navy' : 'text'}" style="display:inline-flex;align-items:center" href="#/five">Answer the questions again</a></div>${careCard(c.a)}` : ''}
    <div class="card" data-read><h2>Ask one person you love<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">The same five questions, at dinner or in a message. That is how one safe home becomes two.</p><a class="btn navy" href="#/share">Choose what to send</a></div>
    ${showNext ? `<div class="card next"><div data-read><span class="tag">If you wish to go further<i hidden>. </i></span><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p></div><div class="row"><button class="btn line" id="more">Tell me more</button><button class="text" id="later">Not now</button></div></div>` : ''}
   </div></div>`);
-  if ($('#did')) $('#did').onclick = () => { S.done[d] = 1; keep(); draw(); }; if ($('#oth')) $('#oth').onclick = otherStep;
+  wireKnown(); if ($('#did')) $('#did').onclick = () => { S.done[d] = 1; keep(); draw(); }; if ($('#oth')) $('#oth').onclick = otherStep;
   if ($('#later')) $('#later').onclick = () => { S.later = S.later || {}; S.later[lv.next] = Date.now() + 30 * 864e5; keep(); draw(); };
   if ($('#more')) $('#more').onclick = () => sheet(`<div data-read><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p><ul>${nx.l.map(x => `<li>${x}<i hidden>. </i></li>`).join('')}</ul><p class="muted">This is a paid membership, and it is optional. Your place as a ${lv.name} stays as it is.</p></div>${V === 2 ? '<button class="btn wide" id="int">Email me the details</button>' : `<a class="btn wide" href="${C.site}/contact.html" target="_blank" rel="noopener">Write to us</a>`}<button class="btn line wide" data-x>Close</button>`, dl => {
-    const b = $('#int', dl); if (b) b.onclick = async () => { b.disabled = true; try { const r = await send({ action: 'interest', token: S.token, level: lv.next }); if (r.result !== 'ok') throw 0; dl.close(); toast('Thank you. We will write to you.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } };
+    const b = $('#int', dl); if (b) b.onclick = async () => { if (!S.token) { S.want = lv.next; keep(); dl.close(); return toast('Thank you. We will write to you.'); } b.disabled = true; try { const r = await send({ action: 'interest', token: S.token, level: lv.next }); if (r.result !== 'ok') throw 0; dl.close(); toast('Thank you. We will write to you.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } };
   });
 }
 function learn() {
@@ -836,26 +882,30 @@ async function idCanvas() {
   let z = 74; const nm = m.name; do { g.font = `800 ${z}px Manrope, sans-serif`; z -= 3; } while (g.measureText(nm).width > 940 && z > 26); g.fillStyle = '#F5F1E8'; g.fillText(nm, 64, 346);
   g.fillStyle = '#E8B63F'; g.font = '800 58px Manrope, sans-serif'; g.fillText(m.id, 64, 434); g.fillStyle = '#D5DEE8'; g.font = '600 31px "DM Sans", sans-serif'; g.fillText('Happiness, health, wealth, legacy and bliss.', 64, 502); g.fillText('My own life first. Then one more family.', 64, 546); return c;
 }
-async function card(sel) { const c = await idCanvas(), e = $(sel); if (e) { const i = new Image(); i.className = 'idc'; i.alt = 'Volunteer card of ' + S.member.name + ', number ' + S.member.id; i.src = c.toDataURL('image/png'); e.replaceChildren(i); } return c; }
+async function card(sel) { if (!S.member.id) return; const c = await idCanvas(), e = $(sel); if (e) { const i = new Image(); i.className = 'idc'; i.alt = 'Volunteer card of ' + S.member.name + ', number ' + S.member.id; i.src = c.toDataURL('image/png'); e.replaceChildren(i); } return c; }
 let install = null; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; });
 function me() {
   const m = S.member, lv = F.levels[m.level] || F.levels.volunteer, days = Object.keys(S.done).length, alone = android || matchMedia('(display-mode: standalone)').matches;
-  member('me', '<h1 tabindex="-1">Me</h1>', `<div class="cols"><div class="stack"><div id="idc" style="min-height:120px"></div><button class="btn navy wide" id="sc">Share or save my card</button>
+  member('me', '<h1 tabindex="-1">Me</h1>', `<div class="cols"><div class="stack">${m.id ? '<div id="idc" style="min-height:120px"></div><button class="btn navy wide" id="sc">Share or save my card</button>' : known() || '<div class="card" data-read><h2>My card<i hidden>. </i></h2><p>Your number is on its way. Your card appears here by itself, as soon as it arrives.</p></div>'}
    <div class="card"><h2>So far</h2><p>${days || S.lessons.length ? `${days} small ${days === 1 ? 'step' : 'steps'} taken. ${S.lessons.length} of 9 lessons finished.` : 'Your first small step is waiting on the Today page.'}</p></div></div>
    <div class="card"><h2>My account</h2><div class="set"><span>Membership</span><b>${lv.name}</b></div><div class="set"><span>Email</span><b>${esc(m.mail || '')}</b></div>
    <div class="set"><span>Larger letters</span><button id="big" aria-pressed="${!!S.big}">${S.big ? 'Switch off' : 'Switch on'}</button></div><div class="set"><span>My pledge</span><button id="pl">Read</button></div>
    ${alone ? '' : '<div class="set"><span>On my home screen</span><button id="ins">Add</button></div>'}
    <div class="set"><span>Privacy</span><a class="mini" href="${C.site}/privacy.html" target="_blank" rel="noopener">Open</a></div><div class="set"><span>Log out of this device</span><button id="out">Log out</button></div><div class="set"><span class="danger">Delete my account</span><button class="danger" id="del">Delete</button></div></div></div>`);
-  card('#idc'); $('#sc').onclick = async () => sharePicture(await idCanvas(), m.id + '.png', 'I have joined Future Proofing Lifestyle as a volunteer. My own life first, then one more family. ' + link());
+  card('#idc'); wireKnown(); if ($('#sc')) $('#sc').onclick = async () => sharePicture(await idCanvas(), m.id + '.png', 'I have joined Future Proofing Lifestyle as a volunteer. My own life first, then one more family. ' + link());
   $('#big').onclick = () => { S.big = !S.big; keep(); document.documentElement.classList.toggle('big', S.big); me(); }; $('#del').onclick = del;
   $('#pl').onclick = () => sheet(`<div data-read><h2>My pledge<i hidden>. </i></h2><ul>${F.pledge.map(p => `<li>${p}</li>`).join('')}</ul></div><button class="btn wide" data-x>Close</button>`);
-  $('#out').onclick = () => { if (S.token && V === 2) quiet(send({ action: 'logout', token: S.token })); letOut(); go('#/'); toast('You are logged out.'); };
+  const out = () => { if (S.token && V === 2) quiet(send({ action: 'logout', token: S.token })); letOut(); go('#/'); toast('You are logged out.'); };
+  $('#out').onclick = () => S.wait ? sheet('<div data-read><h2>One moment, please<i hidden>. </i></h2><p>Your name has not reached our register yet. If you log out now, you do not get a number. Please stay logged in for some minutes.</p></div><button class="btn wide" data-x>Stay logged in</button><button class="btn line wide" id="yes">Log out</button>', d => { $('#yes', d).onclick = () => { d.close(); out(); }; }) : out();
   if ($('#ins')) $('#ins').onclick = async () => { if (install) { install.prompt(); install = null; } else sheet('<div data-read><h2>Put it on your home screen</h2><ul><li>On an iPhone, touch the Share sign in Safari, then “Add to Home Screen”.</li><li>On an Android phone, open the menu in Chrome, then “Add to Home screen”.</li></ul></div><button class="btn wide" data-x>Close</button>'); };
 }
 function del() {
   if (!S.member) return go('#/delete');
-  if (V !== 2) return sheet(`<div data-read><h2>Delete my account</h2><p>Write to us from your registered email, and we will delete your details.</p></div><a class="btn wide" href="${C.site}/contact.html" target="_blank" rel="noopener">Write to us</a><button class="btn line wide" data-x>Close</button>`);
-  sheet('<div data-read><h2>Delete my account?</h2><p>Your name, email, mobile number and progress are removed from our register at once. This cannot be undone.</p></div><button class="btn navy wide" data-x>Keep my account</button><button class="btn line wide danger" id="yes">Delete it for good</button>', d => { const b = $('#yes', d); b.onclick = async () => { b.disabled = true; try { const r = await send({ action: 'remove', token: S.token }); if (r.result !== 'ok') throw 0; localStorage.removeItem(KEY); for (const k in S) delete S[k]; Object.assign(S, { checks: [], done: {}, plan: {}, pos: {}, lessons: [], draft: [] }); d.close(); go('#/'); toast('Your account is deleted.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } }; });
+  if (S.known) return sheet('<div data-read><h2>Delete my account<i hidden>. </i></h2><p>First type the code from your email, so that we know it is you. Then choose Delete once more.</p></div><button class="btn wide" id="yes">Send me the code</button><button class="btn line wide" data-x>Close</button>', d => { const b = $('#yes', d); b.onclick = () => codeForKnown(b); });
+  if (V !== 2 && !S.wait) return sheet(`<div data-read><h2>Delete my account</h2><p>Write to us from your registered email, and we will delete your details.</p></div><a class="btn wide" href="${C.site}/contact.html" target="_blank" rel="noopener">Write to us</a><button class="btn line wide" data-x>Close</button>`);
+  sheet('<div data-read><h2>Delete my account?</h2><p>' + (S.wait ? 'Everything you typed is deleted, here and in our register.' : 'Your name, email, mobile number and progress are removed from our register at once.') + ' This cannot be undone.</p></div><button class="btn navy wide" data-x>Keep my account</button><button class="btn line wide danger" id="yes">Delete it for good</button>', d => { const b = $('#yes', d); b.onclick = async () => { b.disabled = true; try {
+    if (hand) await hand; clearTimeout(handT); delete S.wait; if (S.known) { d.close(); return del(); }             // on its way at this very moment: first hear the answer
+    if (S.token) { const r = await send({ action: 'remove', token: S.token }); if (r.result !== 'ok') throw 0; } localStorage.removeItem(KEY); for (const k in S) delete S[k]; Object.assign(S, { checks: [], done: {}, plan: {}, pos: {}, lessons: [], draft: [] }); d.close(); go('#/'); toast('Your account is deleted.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } }; });
 }
 function deletePage() { if (S.member) { me(); return del(); } root.innerHTML = `<div class="full"><div class="door">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">Delete my account</h1><p class="lead">Log in once more, so that we know it is you. Then open Me, and choose Delete. Your name, email, mobile number and progress are removed from our register at once.</p><a class="btn wide" href="#/login">Log in</a></div></div>`; }
 function film() { if (!C.film) return go('#/'); root.innerHTML = `<div class="full dark"><div class="wrap" style="max-width:900px">${topbar(`<button data-go="${S.member ? '#/today' : '#/'}">Back</button>`)}<h1 tabindex="-1" style="font-size:1.6rem;margin:.6rem 0 1rem">The bridge nobody talked about</h1><video class="film" src="${android ? C.site + '/app/' : ''}${C.film}" poster="film.jpg" controls playsinline preload="metadata"></video><div class="row" style="margin:1.4rem 0 2rem"><a class="btn" href="#/five">Start the five questions</a></div></div></div>`; }
@@ -878,6 +928,7 @@ window.fplBack = () => {
   go(p === 'learn' && n ? '#/learn' : p === 'five' && +n > 1 ? '#/five/' + (n - 1) : p === 'login' && lastCheck() ? '#/result' : first); return true;
 };
 if (Q.get('start') === 'five' && !location.hash) history.replaceState(null, '', location.pathname + location.search + '#/five');
+if (S.wait && !S.member) { S.member = waiting(S.wait.form); keep(); }          // the page was closed in the very moment of joining: still let in
 turn(); refresh();
 /* Android app: the opening logo stays until these first words, in their own letters, are drawn. */
 if (android) Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => native('ready').catch(() => {}))));
