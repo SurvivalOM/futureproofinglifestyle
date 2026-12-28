@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Future Proofing Lifestyle: five questions for your life</title>
-<meta name="description" content="Five honest questions show you which part of your own life needs you first. Two minutes, free. Then one small step a day, and one more family helped.">
+<title>Future Proofing Lifestyle: ten questions for your life</title>
+<meta name="description" content="Ten simple questions show you which part of your own life needs you first. Two minutes, free. Then one small step a day, and one more family helped.">
 <meta name="theme-color" content="#071525">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Five honest questions. Which one is yours?">
+<meta property="og:title" content="Ten simple questions. Which plank is yours?">
 <meta property="og:description" content="Happiness, health, wealth, legacy and bliss. Two minutes, free. See which part of your life needs you first.">
 <meta property="og:image" content="https://www.futureproofinglifestyle.com/app/share.jpg">
 <meta property="og:url" content="https://www.futureproofinglifestyle.com/five">
@@ -105,12 +105,13 @@ section h2{font-size:clamp(1.62rem,5.6vw,2.35rem);margin-bottom:.9rem}
 footer{background:var(--navy);color:#A9B8C7;padding:1.6rem 0 calc(1.8rem + var(--safe-b));font-size:.92rem}
 footer a{color:#D5DEE8;margin-right:1.1rem;display:inline-block;padding:.45rem 0}
 
-/* ---------- the five questions ---------- */
+/* ---------- the ten questions ---------- */
 .full{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .full .wrap{width:100%}
-.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:.7rem 0 1.7rem}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:.7rem 0 1.7rem}.dots i:nth-child(2n):not(:last-child){margin-right:7px}
 .dots i{height:7px;border-radius:4px;background:#24405C}.dots i.on{background:var(--gold)}
-.ask .name{font:800 1rem/1.2 var(--head);color:var(--gold);margin-bottom:.6rem}
+.ask .name{display:flex;align-items:baseline;gap:.55rem;font:800 1.08rem/1.2 var(--head);color:var(--gold);margin-bottom:.7rem}
+.ask .name span{font-weight:600;color:#D5DEE8}.ask .name small{margin-left:auto;font:600 .92rem/1.2 var(--body);color:#AFC0D0}
 .ask h1{font-size:clamp(1.55rem,6.4vw,2.2rem);line-height:1.28;margin-bottom:1.6rem}
 .ans{display:grid;gap:.65rem;padding-bottom:2rem}
 .ans button{display:flex;align-items:center;gap:.9rem;min-height:3.5rem;text-align:left;background:rgba(255,255,255,.05);border:1.5px solid #38536E;color:var(--ivory);border-radius:14px;padding:.55rem 1.05rem;font:700 1.05rem/1.2 var(--head)}
@@ -136,6 +137,11 @@ footer a{color:#D5DEE8;margin-right:1.1rem;display:inline-block;padding:.45rem 0
 .res{padding-top:.6rem;padding-bottom:calc(3rem + var(--safe-b))}
 .res h1{font-size:clamp(1.8rem,7vw,2.5rem);margin:.4rem 0 .6rem}
 .care{border-left:6px solid var(--good)}
+.why p{font-size:1.1rem}.why .said{font-weight:600;color:var(--navy);margin-bottom:.55rem}
+.rest>div{padding:.85rem 0;border-top:1px solid var(--line)}.rest h2+div{border-top:0;padding-top:.3rem}.rest .h{display:flex;align-items:center;gap:.6rem;margin-bottom:.2rem}.rest .h b{font:700 1.06rem/1.3 var(--head);color:var(--navy)}
+.rest .h span{font:700 .82rem/1.2 var(--head);padding:.24rem .6rem;border-radius:999px;background:#E7EDF3;color:#17416A}.rest .h .w0,.rest .h .w1{background:#F7EBCF;color:#6B4B10}
+.rest .same{border-top:1px solid var(--line);padding-top:.85rem;font-weight:600}
+.pick{display:grid;gap:.55rem;margin-top:1rem}.pick .btn{margin:0}
 
 /* ---------- log in ---------- */
 .door{max-width:480px;margin:0 auto;padding:.6rem 20px calc(3rem + var(--safe-b));width:100%}
@@ -240,8 +246,9 @@ body.android::before{top:0;height:var(--safe-t)}body.android::after{bottom:0;hei
 <script>
 /* The few things that may change. Everything else is in content.js and app.js. */
 window.FPL_CONFIG = {
-  /* the member register. The app asks it which version it is, and uses mobile login and memberships as soon as version 2 is live. */
+  /* the member register, at Cloudflare (folder cloud). The way back: the address of the Google Sheet's own part, it stands in cloud/wrangler.toml */
   api: 'https://script.google.com/macros/s/AKfycbyPlIEiGJnmF8HhMJ475pT708-eFWureJcvQbRZ20aZVW1-2RGv4Zs4tvLlI6D3Mz6h/exec',
+  spare: '',  /* the same register under a second address, asked when the first one is blocked. Empty = none (needed for the way back) */
   site: 'https://www.futureproofinglifestyle.com',
   five: 'https://www.futureproofinglifestyle.com/five',      /* the short link people say and share */
   chapter: 'https://huknomi.com/read.html',                  /* the free chapter */
@@ -261,45 +268,79 @@ window.FPL = {
   line: 'Live informed. Live with purpose. Leave the world better.',
   definition: 'Future proofing lifestyle is a way of living today that creates happiness, health, wealth, legacy and bliss, protects them from what is coming, and passes them on, so that our family, our society and our planet are safer because we lived.',
 
-  /* ---------- the five treasures ---------- */
+  /* ---------- the five treasures ----------
+     Two questions for each. The first asks how it feels, the second asks how it is. Every question has its own four answers, the weakest first.
+     say: the same answer as the person would hear it back, so that they recognise themselves in the result. The star becomes "only" after a "but".
+     why: what we add. [0] when both answers agree, [1] when it feels better than it is, [2] when it is better than it feels. begin: the daily step that fits best in each of the three cases. */
+  kinds: ['how it feels', 'how it is'],
   treasures: [
     { id: 'happiness', name: 'Happiness',
-      q: 'When I am with the people I love, my mind is with them too.',
+      ask: [
+        { q: 'On a normal day, how happy do you feel?',
+          a: ['Not happy', 'A little happy', 'Happy', 'Very happy'],
+          say: ['you do not feel happy on a normal day', 'you feel only a little happy on a normal day', 'you feel happy on a normal day', 'you feel very happy on a normal day'] },
+        { q: 'How often do you sit with someone you love, without your phone?',
+          a: ['Almost never', 'Once or twice a week', 'Most days', 'Every day'],
+          say: ['you almost never have quiet time with someone you love', 'you sit with someone you love, without your phone, *once or twice a week', 'you sit with someone you love, without your phone, on most days', 'you sit with someone you love, without your phone, every day'] }],
+      why: ['Ten quiet minutes a day with someone you love can change a home. If they live far away, a call counts too.', 'Happiness stays longer when it is shared. Ten quiet minutes with someone you love are a good beginning.', 'You give your time to the people you love. Now give your own mind some rest too.'],
+      begin: [0, 0, 7],
       feel: 'I am at home with my family, but my mind is somewhere else.',
       build: 'A calmer mind, and time together that is truly together.',
-      others: 'A home where people feel heard.',
-      first: 'Happiness needs you first.',
-      why: 'You are in the room, but your mind is often somewhere else. It happens in the best of homes. Ten minutes a day begins to mend it.' },
+      others: 'A home where people feel heard.' },
     { id: 'health', name: 'Health',
-      q: 'I sleep well, I move every day, and I eat real food.',
+      ask: [
+        { q: 'How do you feel when you wake up?',
+          a: ['Very tired', 'A little tired', 'Fine', 'Fresh'],
+          say: ['you wake up very tired', 'you wake up a little tired', 'you wake up feeling fine', 'you wake up fresh'] },
+        { q: 'How many days a week do you walk or exercise?',
+          a: ['None', 'One or two', 'Three or four', 'Five or more'],
+          say: ['you do not walk or exercise', 'you walk or exercise *one or two days a week', 'you walk or exercise three or four days a week', 'you walk or exercise five days a week or more'] }],
+      why: ['A little care every day does your body good. Begin with one small thing.', 'You feel fine today. Ten minutes of walking a day helps it to stay that way.', 'You already move well. So begin with your sleep.'],
+      begin: [0, 1, 0],
       feel: 'I will look after my body later.',
       build: 'Better sleep, movement and food, one habit at a time.',
-      others: 'You stay strong for the people who lean on you.',
-      first: 'Health needs you first.',
-      why: 'Your body has been forgiving you for years. It answers quickly when you give it a little care.' },
+      others: 'You stay strong for the people who lean on you.' },
     { id: 'wealth', name: 'Wealth',
-      q: 'If our main income stopped tomorrow, we could live calmly for six months.',
+      ask: [
+        { q: 'How often do you worry about money?',
+          a: ['Every day', 'Every week', 'Sometimes', 'Almost never'],
+          say: ['you worry about money every day', 'you worry about money every week', 'you sometimes worry about money', 'you almost never worry about money'] },
+        { q: 'How long can you live on your savings?',
+          a: ['Less than one month', 'One to three months', 'Three to six months', 'More than six months'],
+          say: ['your savings would last less than one month', 'your savings would last *one to three months', 'your savings would last three to six months', 'your savings would last more than six months'] }],
+      why: ['This is not about being rich. It is about not standing on one leg. Begin with one number: what your home costs in a month.', 'Feeling safe and being safe are two different things. Begin with one number: what your home costs in a month.', 'You may be safer than you feel. When you write the numbers down, your mind can rest.'],
+      begin: [0, 0, 0],
       feel: 'If my salary stops, how long can we manage?',
       build: 'You know your numbers, you protect what you have, and you stop depending on one thing alone.',
-      others: 'A family that does not live in fear of the next bill.',
-      first: 'Wealth needs you first.',
-      why: 'This is not about being rich. It is about not standing on one leg. You begin by looking at one number.' },
+      others: 'A family that does not live in fear of the next bill.' },
     { id: 'legacy', name: 'Legacy',
-      q: 'Someone younger than me already knows the best thing life has taught me.',
+      ask: [
+        { q: 'Have you learned something in life that can help others?',
+          a: ['I do not think so', 'A little', 'Yes', 'Yes, a lot'],
+          say: ['you do not think that what you have learned can help others', 'you feel that what you have learned can help others a little', 'you feel that what you have learned can help others', 'you feel that what you have learned can help others a lot'] },
+        { q: 'When did you last teach something to someone younger?',
+          a: ['Long ago, or never', 'Some months ago', 'In the last month', 'In the last week'],
+          say: ['you have not taught anyone younger for a long time', 'you last taught someone younger some months ago', 'you taught someone younger in the last month', 'you taught someone younger in the last week'] }],
+      why: ['Everybody who has lived has learned something. That is the part worth passing on.', 'What you know is worth passing on. Give a little of it away this week.', 'You teach more than you think. Ask someone younger what they have learned from you.'],
+      begin: [0, 0, 3],
       feel: 'My children know what I own. Do they know what I learned?',
       build: 'You pass on your stories, your skills and your values while you are here.',
-      others: 'The next generation starts further ahead than we did.',
-      first: 'Legacy needs you first.',
-      why: 'Your family may know what you own. They may not know what you learned. That is the part worth passing on.' },
+      others: 'The next generation starts further ahead than we did.' },
     { id: 'bliss', name: 'Bliss',
-      q: 'On most nights I go to sleep feeling that my day meant something.',
+      ask: [
+        { q: 'At night, how do you feel about your day?',
+          a: ['Empty', 'Just busy', 'Good', 'Very good'],
+          say: ['at night you feel that your day was empty', 'at night you feel that your day was just busy', 'at night you feel that your day was good', 'at night you feel that your day was very good'] },
+        { q: 'How often do you help someone and ask for nothing?',
+          a: ['Almost never', 'A few times a year', 'Every month', 'Every week'],
+          say: ['you almost never find time to help someone', 'you help someone freely *a few times a year', 'you help someone freely every month', 'you help someone freely every week'] }],
+      why: ['A full day is not always a full life. One small act for someone else begins to fill it.', 'Your days are good. When you share a little of that, it goes deeper.', 'You give to everyone else. Now keep five quiet minutes for yourself.'],
+      begin: [1, 1, 0],
       feel: 'I am busy all day. What is it all for?',
       build: 'The quiet joy of a life that is lived for something.',
-      others: 'One more person who gives more than they take.',
-      first: 'Bliss needs you first.',
-      why: 'A full day is not always a full life. One small act for someone else begins to fill it.' }
+      others: 'One more person who gives more than they take.' }
   ],
-  answers: ['Not yet', 'A little', 'Half way', 'Mostly', 'Yes, truly'],
+  words: ['Weak', 'Needs care', 'Good', 'Strong'],          // how a plank is doing, from both answers
 
   /* ---------- one small step a day: 12 for each treasure ---------- */
   steps: {
@@ -410,7 +451,7 @@ window.FPL = {
       d: 'Take one idea from these lessons, and tell it to one person before tonight.' },
     { t: 'Bring one friend', s: 'A strong house on a weak street is still in danger.',
       p: ['Nobody future-proofs a life alone. So we ask every volunteer to bring one person. Only one. Choose someone you would want beside you on a difficult day.',
-          'Do not sell them anything. Ask them the five questions. Then tell them which of your own planks was the weakest. That takes a little courage, and it opens more doors than any speech.',
+          'Do not sell them anything. Ask them the ten questions. Then tell them which of your own planks was the weakest. That takes a little courage, and it opens more doors than any speech.',
           'Let us be clear about one thing. Nobody here earns money, points or a higher place for bringing people. There is no chain and no target.',
           'You bring a friend because you care about them. That is the only reason that works.'],
       d: 'Write down one name. You do not have to call today. Just write the name.' },
@@ -467,10 +508,10 @@ window.FPL = {
 
   /* ---------- what to send to someone you love ---------- */
   share: [
-    { k: 'one', b: 'To someone I love', m: 'I just answered five honest questions about my own life. It took two minutes. One of the five was weaker than I thought. Which one would be yours?' },
-    { k: 'home', b: 'To my family group', m: 'Let us try something at dinner tonight. Five questions. Everyone answers, nobody judges.' },
-    { k: 'friend', b: 'To a friend', m: 'I have joined a free movement. We look after our own life first, and then we help one more family. I thought of you. Start with the five questions.' },
-    { k: 'status', b: 'For my status', m: 'We future-proof our phones. Who is future-proofing our lives? Five questions, two minutes, free.' }
+    { k: 'one', b: 'To someone I love', m: 'I just answered ten simple questions about my own life. It took two minutes. Now I know which part needs me first. Which part would be yours?' },
+    { k: 'home', b: 'To my family group', m: 'Let us try something at dinner tonight. Ten simple questions. Everyone answers, nobody judges.' },
+    { k: 'friend', b: 'To a friend', m: 'I have joined a free movement. We look after our own life first, and then we help one more family. I thought of you. Start with the ten questions.' },
+    { k: 'status', b: 'For my status', m: 'We future-proof our phones. Who is future-proofing our lives? Ten questions, two minutes, free.' }
   ],
 
   faq: [
@@ -486,7 +527,7 @@ window.FPL = {
 </script>
 <script>
 /* FPL app. One file, no libraries. The same code runs on the website and inside the Android app.
-   Pages: the public page, the five questions, one login, then Today, Learn, Share and Me. */
+   Pages: the public page, the ten questions, one login, then Today, Learn, Share and Me. */
 (function () {
 'use strict';
 const C = window.FPL_CONFIG, F = window.FPL, T = F.treasures, EMBLEM = document.querySelector('link[rel=icon]').href;
@@ -506,37 +547,42 @@ if (android && !window.speechSynthesis) {
 }
 
 /* ---------- what this phone or computer remembers ---------- */
-const KEY = 'fpl.app.1';
-const S = Object.assign({ checks: [], done: {}, plan: {}, pos: {}, lessons: [], draft: [] }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const KEY = 'fpl.app.1', NEW = () => ({ checks: [], done: {}, plan: {}, pos: {}, lessons: [], ten: [] });
+const S = Object.assign(NEW(), (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })()); delete S.draft;      // the unfinished answers to the five questions of the first version
+/* Android's web view writes to disk only some seconds later. So the app saves its own copy at once: whoever joins and closes the app in the same moment is not forgotten. */
+const safe = s => { if (android) native('keep', { s }).catch(() => {}); };
+const keep = () => { const s = JSON.stringify(S); try { localStorage.setItem(KEY, s); } catch (e) {} safe(s); };
+const empty = () => { for (const k in S) delete S[k]; Object.assign(S, NEW()); };
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => iso(new Date());
 const lastCheck = () => S.checks[S.checks.length - 1] || null;
-const weakest = a => a.indexOf(Math.min(...a));
-document.documentElement.classList.toggle('big', !!S.big);
-
+/* A check is { d: the day, q: the ten answers from 1 to 4, a: the five planks from 1 to 5, w: the plank the person chose, from: the day its steps begin }. A check from before the ten questions has only d and a. */
+/* the middle of both answers. But feeling safe is not being safe: a plank that feels better than it is never counts as good */
+const planks = q => [0, 1, 2, 3, 4].map(i => { const v = 1 + (q[2 * i] + q[2 * i + 1] - 2) * 2 / 3; return Math.round((kind(i, q) === 1 ? Math.min(v, 3.33) : v) * 100) / 100; });
+const mark = v => v < 2 ? 0 : v < 3.5 ? 1 : v < 4.2 ? 2 : 3;                      // weak, needs care, good, strong
+const strong = c => c.a.every(v => mark(v) === 3);
+/* The plank to begin with: the one the person chose, otherwise the weakest. Of two that are equally weak, the one that feels worse. */
+const order = c => [0, 1, 2, 3, 4].sort((x, y) => c.a[x] - c.a[y] || (c.q ? c.q[2 * x] - c.q[2 * y] : 0) || x - y);
+const first = c => c.w >= 0 ? c.w : order(c)[0];
+/* 0: both answers agree. 1: it feels better than it is. 2: it is better than it feels. */
+const kind = (i, q) => q[2 * i] - q[2 * i + 1] > 1 ? 1 : q[2 * i + 1] - q[2 * i] > 1 ? 2 : 0;
+/* the two answers of one plank, said back in one plain sentence */
+const said = (i, q) => { const [x, y] = T[i].ask, a = x.say[q[2 * i] - 1], k = kind(i, q), b = y.say[q[2 * i + 1] - 1].replace('*', k === 1 ? 'only ' : ''), t = k === 2 ? b + ', and still ' + a : a + (k ? ', but ' : ', and ') + b; return t[0].toUpperCase() + t.slice(1) + '.'; };
 const Q = new URLSearchParams(location.search);
-if (/^FPL-V-\d{6}$/.test(Q.get('ref') || '')) S.ref = Q.get('ref');
-if (Q.get('from')) S.from = Q.get('from').slice(0, 40);
-keep();
 
-/* ---------- the register: version 1 is live today, version 2 adds mobile numbers and memberships ---------- */
-let V = 0, soon = null;
+/* ---------- the member register ---------- */
 async function call(url, opt) {
   if (window.FPL_TRY) return window.FPL_TRY(url, opt);      // only in the practice copy, never on the website
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
   try { const r = await fetch(url, Object.assign({ signal: stop.signal }, opt)); return await r.json(); } finally { clearTimeout(t); }
 }
-const ask = q => call(C.api + '?' + new URLSearchParams(q));
-const send = async (d, stay) => {                           // only to version 2: an older register would write every such request down as a new person
-  if (await version() !== 2) throw Error('older register'); return call(C.api, { method: 'POST', body: JSON.stringify(d), keepalive: !!stay && 'userAgentData' in navigator });   // stay: it travels on even when the page is closed (Chrome and its relatives; other browsers send it the ordinary way)
+/* stay: it travels on even when the page is closed (Chrome and its relatives; other browsers send it the ordinary way).
+   The second address is asked when the first does not lead to the register: blocked, or a page for robots instead of an answer. A busy register does answer, so it is not asked twice. After a long silence neither: then the line is slow */
+const send = (d, stay) => { const o = { method: 'POST', body: JSON.stringify(d), keepalive: !!stay && 'userAgentData' in navigator };
+  return call(C.api, o).catch(e => { if (!C.spare || window.FPL_TRY || e.name === 'AbortError' || navigator.onLine === false) throw e; return call(C.spare, o); }); };
+let near = 0; const comeNear = () => {                      // the way to the register is open before the person presses Continue
+  if (near++ || window.FPL_TRY) return; const l = document.createElement('link'); l.rel = 'preconnect'; l.crossOrigin = 'anonymous'; l.href = new URL(C.api).origin; document.head.append(l);
 };
-async function version() {
-  if (V) return V;
-  soon = soon || ask({ action: 'version' });                // asked once, even when two parts of the page want to know
-  try { const r = await soon; V = r.v === 2 ? 2 : r.result === 'ok' ? 1 : 0; } finally { soon = null; }
-  if (!V) throw Error('no answer'); return V;
-}
 const isMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), isMobile = v => /^[+\d][\d\s().\-]*$/.test(v) && v.replace(/\D/g, '').length >= 8;
 const hide = m => m.slice(0, 1) + '•••@' + m.split('@')[1];
 const quiet = p => p.catch(() => {});
@@ -544,7 +590,7 @@ const quiet = p => p.catch(() => {});
 function letIn(member, token) { S.member = member; S.token = token || ''; delete S.wait; delete S.known; if (member.lessons === 9 && S.lessons.length < 9) S.lessons = [0, 1, 2, 3, 4, 5, 6, 7, 8]; keep(); tell(); }
 function letOut() { clearTimeout(handT); delete S.member; delete S.token; delete S.wait; delete S.known; keep(); }
 function tell() {
-  if (!S.token || V !== 2) return; const c = lastCheck(); quiet(send({ action: 'save', token: S.token, lessons: S.lessons.length, treasure: c ? T[weakest(c.a)].id : '' }));
+  if (!S.token) return; const c = lastCheck(); quiet(send({ action: 'save', token: S.token, lessons: S.lessons.length, treasure: c ? T[first(c)].id : '' }));
   if (S.want) quiet(send({ action: 'interest', token: S.token, level: S.want }).then(r => { if (r.result === 'ok') { delete S.want; keep(); } }));
 }
 
@@ -564,7 +610,7 @@ function handIn() {
     else if (!w) return r;
     else if (a === 'exists') { delete S.wait; if (here) S.known = w.form.email; keep(); if (here) redraw(); }
     else if (a === 'name' || a === 'email') { delete S.wait; if (here) { delete S.member; L = { at: 'new', id: w.form.email, nm: w.form.name, em: w.form.email, mb: w.form.mobile, err: check[a] }; } keep(); if (here) go('#/login'); }
-    else { w.n++; keep(); handT = setTimeout(handIn, Math.min(6 * 2 ** (w.n - 1), 120) * (700 + Math.random() * 700)); }   // 6 seconds, 12, 24 … at most two minutes, and never all phones in the same moment
+    else { w.n++; if (!r) w.lost = 1; keep(); handT = setTimeout(handIn, Math.min(6 * 2 ** (w.n - 1), 120) * (700 + Math.random() * 700)); }   // 6 seconds, 12, 24 … at most two minutes, and never all phones in the same moment
     return r;
   });
 }
@@ -587,22 +633,28 @@ const wireKnown = () => { const b = $('#back'); if (b) b.onclick = () => codeFor
 async function refresh() {                                   // once each time the app opens: is the membership still the same?
   if (S.wait) return handIn(); if (!S.member || S.known) return;
   try {
-    if (await version() < 2) return;
     const r = S.token ? await send({ action: 'me', token: S.token }) : { result: 'out' };
     if (r.result === 'ok') { const was = JSON.stringify(S.member); S.member = r.member; keep(); if (was !== JSON.stringify(r.member) && /^#\/(today|me)?$/.test(location.hash)) draw(); }
-    else if (r.result === 'out') { letOut(); go('#/login'); }
+    else if (r.result === 'out') { letOut(); L = { at: 'id', id: '', why: 'again' }; go('#/login'); }      // logged in with a code somewhere else, or the email was changed
   } catch (e) { /* no internet: everything on this phone still works */ }
 }
 
 /* ---------- one small step a day: more often for the weakest plank ---------- */
 function stepOf(day) {
   if (!S.plan[day]) {
-    const c = lastCheck(), w = c ? weakest(c.a) : 0, o = [0, 1, 2, 3, 4].filter(i => i !== w), n = Object.keys(S.plan).length;
+    const c = lastCheck(), w = c ? first(c) : 0, o = [0, 1, 2, 3, 4].filter(i => i !== w), from = c ? c.from || c.d : '', n = Object.keys(S.plan).filter(k => k >= from && k < day).length;
     const t = [w, o[0], w, o[1], w, o[2], o[3]][n % 7];
     S.plan[day] = [t, S.pos[t] || 0]; S.pos[t] = ((S.pos[t] || 0) + 1) % 12; keep();
   }
   const [t, i] = S.plan[day], s = F.steps[T[t].id][i];
   return { t, name: T[t].name, text: s[0], why: s[1], min: s[2] };
+}
+/* After a new result the next step is one for this plank, and the first one of all fits the two answers. Is today's step done already? Then it begins tomorrow. */
+function newPlan() {
+  const c = lastCheck(), t = first(c), d = today(), next = new Date(); next.setDate(next.getDate() + 1); c.from = S.done[d] ? iso(next) : d;
+  Object.keys(S.plan).forEach(k => { if (k >= c.from) delete S.plan[k]; });
+  if (c.q && !Object.values(S.plan).some(x => x[0] === t)) S.pos[t] = T[t].begin[kind(t, c.q)];
+  keep(); tell();
 }
 function otherStep() { const d = today(), t = S.plan[d][0]; S.plan[d] = [t, S.pos[t] || 0]; S.pos[t] = ((S.pos[t] || 0) + 1) % 12; keep(); draw(); }
 
@@ -621,7 +673,7 @@ let clip = 0;
 function boat(o) {
   o = o || {}; const inside = !o.a, P = inside ? hull(12, 348, 74, 35) : hull(98, 350, 62, 32), w = o.w, dark = o.dark, id = 'c' + (++clip);
   const ink = dark ? '#F5F1E8' : '#202A35', base = dark ? '#1C3853' : '#D3DCE6', wood = dark ? '#2B618F' : '#17416A', m = inside ? 178 : 222;
-  const say = o.a ? T.map((t, i) => t.name + ': ' + F.answers[o.a[i] - 1]).join('. ') : 'A boat with five planks: happiness, health, wealth, legacy and bliss';
+  const say = o.a ? T.map((t, i) => t.name + ': ' + F.words[mark(o.a[i])].toLowerCase()).join('. ') : 'A boat with five planks: happiness, health, wealth, legacy and bliss';
   let s = `<svg class="boat" viewBox="0 0 360 ${inside ? 262 : 232}" role="img" aria-label="${esc(say)}"><path d="M${m} 4V66" stroke="${dark ? '#D9C18A' : '#6B5426'}" stroke-width="5" stroke-linecap="round"/><path d="M${m + 7} 8C${m + 40} 18 ${m + 62} 36 ${m + 66} 54H${m + 7}Z" fill="${dark ? '#F5F1E8' : '#fff'}" stroke="#D9C18A" stroke-width="1.5"/><path d="M${m - 7} 18C${m - 26} 28 ${m - 40} 42 ${m - 43} 54H${m - 7}Z" fill="${dark ? '#D9C18A' : '#F0E3C2'}"/>`;
   P.forEach((p, i) => {
     const d = 'M' + p.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z', first = i === w, full = !o.a, k = full ? 1 : o.a[i] / 5;
@@ -641,7 +693,8 @@ const icon = { today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/
 
 /* ---------- small helpers ---------- */
 const go = h => { if (location.hash === h) draw(); else location.hash = h; };
-let toastT; function toast(t) { let e = $('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); document.body.append(e); } e.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => e.remove(), 3200); }
+const write = (e, t) => { e.removeAttribute('data-readwired'); e.textContent = t; };       // new words in an old place: they get their own speaker button again
+let toastT; function toast(t) { let e = $('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); document.body.append(e); } write(e, t); clearTimeout(toastT); toastT = setTimeout(() => e.remove(), 3200); }
 function sheet(html, on) { const d = document.createElement('dialog'); d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }); if (on) on(d); d.showModal(); return d; }
 const topbar = right => `<div class="top"><img src="${EMBLEM}" alt=""><b>Future Proofing<br>Lifestyle</b><span class="sp"></span>${right || ''}</div>`;
 const link = () => C.five + (S.member && S.member.id ? '?ref=' + S.member.id : '');
@@ -659,11 +712,11 @@ const base64 = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.r
 /* ---------- the public page ---------- */
 function home() {
   if (S.member) return go('#/today');
-  const start = '<a class="btn" href="#/five">Start the five questions</a>';
+  const start = '<a class="btn" href="#/five">Start the ten questions</a>';
   root.innerHTML = `
 <header class="hero dark"><div class="wrap">${topbar('<button data-go="#/login">Log in</button>')}
  <div class="grid"><div><h1>We <nobr>future-proof</nobr> our phones. <span>Who is<br class="p"> <nobr>future-proofing</nobr><br> our lives?</span></h1>
-  <p class="lead">Five honest questions show you which part of your own life needs you first. Then you mend it, one small step a day.</p>
+  <p class="lead">Ten simple questions show you which part of your own life needs you first. Then you mend it, one small step a day.</p>
   <div class="row">${start}${C.film ? '<a class="btn line" href="#/film">Watch the film</a>' : ''}</div>
   <p class="small">Two minutes. Free. No login needed.</p></div>
   <div>${boat({ dark: true, w: 1 })}</div></div></div>${water}</header>
@@ -680,7 +733,7 @@ function home() {
 
 <section class="dark"><div class="wrap"><h2>We do not ask you to subscribe. We ask you to volunteer.</h2>
  <p style="max-width:40rem;color:#D5DEE8;font-size:1.1rem">A subscriber watches. A volunteer changes something at home, and then helps one more home. You do it for your own life first, and then for others. It takes about five minutes a day.</p>
- <div class="acts"><div><h3>One small step</h3><p>Each day you get one thing to do for your own life. Tonight it may be a phone that sleeps in another room.</p></div><div><h3>One idea</h3><p>A lesson takes one minute to read or hear. There are nine of them, and they build on each other.</p></div><div><h3>One person</h3><p>You ask someone you love the same five questions. That is how one safe home becomes two.</p></div></div></div></section>
+ <div class="acts"><div><h3>One small step</h3><p>Each day you get one thing to do for your own life. Tonight it may be a phone that sleeps in another room.</p></div><div><h3>One idea</h3><p>A lesson takes one minute to read or hear. There are nine of them, and they build on each other.</p></div><div><h3>One person</h3><p>You ask someone you love the same ten questions. That is how one safe home becomes two.</p></div></div></div></section>
 
 <section><div class="wrap split"><div><h2>What you receive, free</h2>
  <ul class="gets" style="grid-template-columns:1fr">${[['Your five planks', 'A clear picture of your own life, and how it changes over the weeks.'], ['A small step for every day', 'Chosen for the plank that needs you most.'], ['Nine one-minute lessons', 'What future proofing means, and how to live it.'], ['Our books', 'To read or to hear. The first chapter is ready today.'], ['A live session every Tuesday evening', 'One idea, real questions, and people who are trying too.'], ['Your volunteer number and card', 'It is yours for life.']].map(x => `<li data-read><b>${x[0]}<i hidden>. </i></b><span>${x[1]}</span></li>`).join('')}</ul></div>
@@ -690,39 +743,51 @@ function home() {
 
 <section style="padding-top:0"><div class="wrap narrow founder"><img src="${C.founder}" alt="Omjai Venkat" width="118" height="118" onerror="this.remove()"><div data-read><blockquote>“I’m not a guru, and I won’t pretend to be. I learned these things the hard way, and I’d give anything to have known them sooner. That’s why this is free.”</blockquote><p>Omjai Venkat, founder of Future Proofing Lifestyle</p></div></div></section>
 
-<section class="dark close"><div class="wrap narrow"><div data-read><h2>Start with yourself. Then help one more family.</h2><p style="color:#D5DEE8;margin:0 auto 1.4rem;max-width:30rem">Answer the five questions honestly. Tonight, ask someone you love the same five.</p></div>${start}</div></section>
+<section class="dark close"><div class="wrap narrow"><div data-read><h2>Start with yourself. Then help one more family.</h2><p style="color:#D5DEE8;margin:0 auto 1.4rem;max-width:30rem">Answer the ten questions honestly. Tonight, ask someone you love the same ten.</p></div>${start}</div></section>
 ${foot()}`;
 }
 const foot = () => `<footer><div class="wrap"><p style="margin-bottom:.7rem">${F.line}</p><a href="${C.site}/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="${C.site}/terms.html" target="_blank" rel="noopener">Terms</a><a href="${C.site}/contact.html" target="_blank" rel="noopener">Contact</a><a href="#/delete">Delete my account</a></div></footer>`;
 
-/* ---------- the five questions ---------- */
+/* ---------- the ten questions, two for each plank ---------- */
 function five(n) {
-  n = Math.max(1, Math.min(5, +n || 1)); if (n > S.draft.length + 1) n = S.draft.length + 1;
-  const t = T[n - 1];
+  n = Math.max(1, Math.min(10, +n || 1)); if (n > S.ten.length + 1) n = S.ten.length + 1;
+  const i = n - 1 >> 1, k = (n - 1) % 2, t = T[i], ask = t.ask[k];
   root.innerHTML = `<div class="full dark"><div class="wrap narrow">${topbar(`<button data-go="${n > 1 ? '#/five/' + (n - 1) : S.member ? '#/today' : '#/'}">Back</button>`)}
-  <div class="dots" role="img" aria-label="Question ${n} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
-  <div class="ask in"><p class="name">${t.name}</p><h1 tabindex="-1">${t.q}</h1>
-  <div class="ans">${F.answers.map((a, i) => `<button data-a="${i + 1}" class="${S.draft[n - 1] === i + 1 ? 'on' : ''}"><i style="--w:${(i + 1) * 20}%"></i>${a}</button>`).join('')}</div></div></div></div>`;
+  <div class="dots" role="img" aria-label="Question ${n} of 10">${Array.from({ length: 10 }, (_, x) => `<i class="${x < n ? 'on' : ''}"></i>`).join('')}</div>
+  <div class="ask in"><p class="name"><b>${t.name}</b><span>${F.kinds[k]}</span><small>${n} of 10</small></p><h1 tabindex="-1">${ask.q}<i hidden> ${ask.a.join('. ')}.</i></h1>
+  <div class="ans">${ask.a.map((a, x) => `<button data-a="${x + 1}" class="${S.ten[n - 1] === x + 1 ? 'on' : ''}"><i style="--w:${(x + 1) * 25}%"></i>${a}</button>`).join('')}</div></div></div></div>`;
   root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     if (b.disabled) return; root.querySelectorAll('[data-a]').forEach(x => { x.classList.toggle('on', x === b); x.disabled = true; });
-    S.draft[n - 1] = +b.dataset.a; keep();
-    setTimeout(() => { if (n < 5) return go('#/five/' + (n + 1)); const a = S.draft.slice(0, 5); S.draft = []; if (S.checks.length && lastCheck().d === today()) S.checks.pop(); S.checks.push({ d: today(), a }); if (S.plan[today()] && !S.done[today()]) delete S.plan[today()]; keep(); tell(); location.replace('#/result'); }, 190);
+    S.ten[n - 1] = +b.dataset.a; keep();
+    setTimeout(() => {
+      if (n < 10) return go('#/five/' + (n + 1)); const q = S.ten.slice(0, 10); S.ten = [];
+      if (S.checks.length && lastCheck().d === today()) S.checks.pop(); S.checks.push({ d: today(), q, a: planks(q) }); newPlan(); location.replace('#/result');
+    }, 190);
   });
 }
-const careCard = a => a[0] === 1 && a[4] === 1 ? `<div class="card care"><h2>Please do not carry it alone</h2><p>If life feels too heavy at the moment, talk to someone you trust today. In India you can call Tele-MANAS on 14416, free, day or night. In other countries, findahelpline.com will show you a number.</p></div>` : '';
+const low = c => c.q ? c.q[0] === 1 && c.q[8] === 1 : c.a[0] === 1 && c.a[4] === 1;      // not happy, and the day feels empty: a kind word instead of a list of weak planks
+const careCard = c => low(c) ? `<div class="card care"><h2>Please do not carry it alone</h2><p>If life feels too heavy at the moment, talk to someone you trust today. In India you can call Tele-MANAS on 14416, free, day or night. In other countries, findahelpline.com will show you a number.</p></div>` : '';
 function result() {
   const c = lastCheck(); if (!c) return go('#/five');
-  const w = weakest(c.a), all = Math.min(...c.a) === 5, s = stepOf(today()), old = S.checks[S.checks.length - 2];
-  const change = old ? T.map((t, i) => c.a[i] > old.a[i] ? `${t.name} has grown from “${F.answers[old.a[i] - 1]}” to “${F.answers[c.a[i] - 1]}”.` : '').filter(Boolean).join(' ') : '';
+  const w = first(c), all = strong(c), own = c.w >= 0, m = mark(c.a[w]), old = S.checks[S.checks.length - 2], day = c.from > today() ? c.from : today(), s = stepOf(day);
+  const same = own || m > 1 ? [] : order(c).slice(1).filter(i => c.a[i] === c.a[w]);
+  const head = own ? `${T[w].name} first. You chose it.` : all ? 'All five planks are strong.' : m > 1 ? `Your planks are good. ${T[w].name} can grow a little more.` : `${T[w].name} needs you first.`;
+  const why = !own && all ? 'That is rare, and it is worth a great deal. Now help one more family.' : m > 1 ? 'That is already good. A little more care will make it stronger.' : T[w].why[c.q ? kind(w, c.q) : 0];
+  const change = old && old.q && c.q ? T.map((t, i) => c.a[i] <= old.a[i] ? '' : mark(c.a[i]) > mark(old.a[i]) ? `${t.name} has grown from “${F.words[mark(old.a[i])]}” to “${F.words[mark(c.a[i])]}”.` : `${t.name} is a little stronger than last time.`).filter(Boolean).join(' ') : '';
+  const tag = day > today() ? 'Your next small step, for tomorrow' : c.d === day ? 'Your first small step' : 'Today’s small step, for ' + s.name.toLowerCase(), rest = [0, 1, 2, 3, 4].filter(i => !own && all || i !== w);
   root.innerHTML = `<div class="full"><div class="wrap narrow res">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}
-  <div class="in"><h1 tabindex="-1">${all ? 'All five planks are strong.' : T[w].first}</h1><p style="font-size:1.1rem">${all ? 'That is rare, and it is worth a great deal. Now help one more family.' : T[w].why}</p>
-  <div style="margin:1.3rem 0">${boat({ a: c.a, w: all ? -1 : w })}</div>${change ? `<p style="margin-bottom:1rem"><b>${change}</b></p>` : ''}</div>
-  <div class="stack">${careCard(c.a)}
-   <div class="card step" data-read><span class="tag">Your first small step<i hidden>. </i></span><h2>${s.text}</h2><p style="margin:0">${s.why}</p></div>
+  <div class="in"><h1 tabindex="-1">${head}</h1><div class="why" data-read>${c.q && (own || !all) ? `<p class="said">${said(w, c.q)}</p>` : ''}<p>${why}</p></div>
+  <div style="margin:1.3rem 0">${boat({ a: c.a, w: !own && all ? -1 : w })}</div>${change ? `<p style="margin-bottom:1rem"><b>${change}</b></p>` : ''}</div>
+  <div class="stack">${careCard(c)}
+   <div class="card step" data-read><span class="tag">${tag}<i hidden>. </i></span><h2>${s.text}</h2><p style="margin:0">${s.why}</p></div>
    ${S.member ? '<a class="btn wide" href="#/today">Go to my page</a>' : '<a class="btn wide" href="#/login">Keep this, free</a><p class="muted" style="text-align:center">You get one small step a day. You log in once, and we remember you.</p>'}
+   <div class="card rest">${c.q && !low(c) ? `<h2>${rest.length > 4 ? 'What you told us' : 'Your other four planks'}</h2>${rest.map(i => `<div data-read><p class="h"><b>${T[i].name}<i hidden>. </i></b><span class="w${mark(c.a[i])}">${F.words[mark(c.a[i])]}<i hidden>. </i></span></p><p>${said(i, c.q)}</p></div>`).join('')}` : ''}
+    ${same.length ? `<p class="same">${same.length > 1 ? 'More than one plank is this weak. You may begin with any of them.' : `${T[same[0]].name} is just as weak. You may also begin there.`}</p>` : ''}<button class="text" id="pick">Begin with another plank</button></div>
    <button class="btn line wide" id="sp">Share my boat as a picture</button><p class="muted" style="text-align:center">The picture shows which plank you are mending first. It does not show your answers.</p>
   </div><p class="muted" style="margin-top:1.6rem;font-size:.93rem">This is a mirror for your own thinking. It is not a medical or a financial test.</p></div></div>`;
-  $('#sp').onclick = async () => sharePicture(await boatPicture(all ? -1 : w), 'my-five-planks.png', F.share[0].m + ' ' + link());
+  $('#sp').onclick = async () => sharePicture(await boatPicture(!own && all ? -1 : w), 'my-five-planks.png', F.share[0].m + ' ' + link());
+  $('#pick').onclick = () => sheet(`<h2>Where do you want to begin?</h2><p>You know your own life best. Choose the plank that needs you first.</p><div class="pick">${T.map((t, i) => `<button class="btn ${i === w ? '' : 'line'} wide" data-w="${i}">${t.name}</button>`).join('')}</div><button class="text" data-x>Close</button>`, dl => dl.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.w; dl.close(); if (i === w) return; if (i === order(c)[0] && !all) delete c.w; else c.w = i; newPlan(); draw(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); }));
 }
 async function boatPicture(w) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d'); try { await document.fonts.ready; } catch (e) {}
@@ -733,7 +798,7 @@ async function boatPicture(w) {
   const b = await picture(base64(boat({ dark: true, w, plain: true }))); if (b) g.drawImage(b, 90, 420, 900, 655);
   g.textAlign = 'center'; g.font = '800 40px Manrope, sans-serif'; hull(12, 348, 74, 35).forEach((p, i) => { g.fillStyle = i === w ? '#071525' : '#F5F1E8'; g.fillText(T[i].name, 90 + p.cx * 2.5, 420 + (p.cy + 5.5) * 2.5); }); g.textAlign = 'left';
   g.fillStyle = '#17416A'; g.beginPath(); g.moveTo(0, 1046); for (let x = 0; x <= 1080; x += 20) g.lineTo(x, 1046 + Math.sin(x / 86) * 11); g.lineTo(1080, 1350); g.lineTo(0, 1350); g.fill();
-  g.fillStyle = '#F5F1E8'; g.font = '800 58px Manrope, sans-serif'; g.fillText('Which one is yours?', 72, 1156); g.fillStyle = '#D5DEE8'; g.font = '600 36px "DM Sans", sans-serif'; g.fillText('Five honest questions. Two minutes. Free.', 72, 1218);
+  g.fillStyle = '#F5F1E8'; g.font = '800 58px Manrope, sans-serif'; g.fillText('Which one is yours?', 72, 1156); g.fillStyle = '#D5DEE8'; g.font = '600 36px "DM Sans", sans-serif'; g.fillText('Ten simple questions. Two minutes. Free.', 72, 1218);
   g.fillStyle = '#E8B63F'; g.font = '700 38px Manrope, sans-serif'; g.fillText('futureproofinglifestyle.com/five', 72, 1286); return c;
 }
 
@@ -744,8 +809,10 @@ function login() {
   const v = L.at, bad = `<p class="err" id="err" role="alert">${esc(L.err || '')}</p>`; L.err = '';
   const page = html => { root.innerHTML = `<div class="full"><div class="door in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}${html}</div></div>`; };
   if (v === 'id') {
-    quiet(version());                                        // ask while the person is still typing, so Continue is quick
-    page(`<h1 tabindex="-1">Your email or mobile number</h1><p class="lead">New or not, everyone uses this one box. We ask once on this ${phone ? 'phone' : 'computer'}, and then we remember you.</p>
+    comeNear();
+    const it = phone ? 'phone' : 'computer', [title, lead] = { again: ['Please log in once more', `We send a code to your email, once. Everything you did on this ${it} is still here.`],
+      gone: ['One more step', `This ${it} is empty now. But your login had ended, so your account may still be in our register. Log in once more, open Me, and choose Delete. If we say that you are new here, it is deleted already.`] }[L.why] || ['Your email or mobile number', `New or not, everyone uses this one box. We ask once on this ${it}, and then we remember you.`];
+    page(`<h1 tabindex="-1">${title}</h1><p class="lead">${lead}</p>
      <form id="f" novalidate><label for="id" class="hp">Email or mobile number</label><input type="text" id="id" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Email or mobile number" value="${esc(L.id)}">${bad}<button class="btn wide">Continue</button></form>`);
     act(async () => {
       const id = $('#id').value.trim(); L.id = id; if (!isMail(id) && !isMobile(id)) throw 'Please check it. We need an email like name@example.com, or a mobile number.';
@@ -765,7 +832,6 @@ function login() {
     $('#code').oninput = e => { if (e.target.value.replace(/\D/g, '').length === 6) $('#f').requestSubmit(); };
     act(async () => {
       const code = $('#code').value.replace(/\D/g, ''); if (code.length !== 6) throw 'The code has six digits.';
-      if (V === 1) { const r = await ask({ action: 'verifyCode', email: L.id.toLowerCase(), code }); if (r.result !== 'ok') throw 'That code is not right. Please try again.'; return enter({ id: r.volunteer.id, name: r.volunteer.name, since: r.volunteer.since, level: 'volunteer', mail: hide(L.id), lessons: 0 }, '', '#/today'); }
       const r = await send({ action: 'verify', id: L.id, code });
       if (r.result === 'ok') return enter(r.member, r.token, '#/today');
       if (r.result === 'bad') { $('#code').value = ''; throw `That code is not right. You can try ${r.left} more ${r.left === 1 ? 'time' : 'times'}.`; }
@@ -784,16 +850,11 @@ function login() {
      <button class="text" id="chg">${L.rush ? 'I already have a number. Try again' : 'I have used another email before'}</button>`);
     $('#chg').onclick = () => { L.at = 'id'; login(); };
     act(async () => {
-      const name = L.nm = $('#nm').value.trim(), email = L.em = $('#em').value.trim(), mobile = L.mb = $('#mb').value.trim(), c = lastCheck(), treasure = c ? T[weakest(c.a)].id : '';
+      const name = L.nm = $('#nm').value.trim(), email = L.em = $('#em').value.trim(), mobile = L.mb = $('#mb').value.trim(), c = lastCheck(), treasure = c ? T[first(c)].id : '';
       if (name.replace(/[^\p{L}]/gu, '').length < 2) throw 'Please type your name.'; if (!isMail(email)) throw 'Please check your email. Your welcome letter goes there.';
       if (mobile && !isMobile(mobile)) throw 'Please check the mobile number, or leave it empty.'; if (!$('#pl').checked) throw 'Please read the five lines, and tick the box if you agree.';
       const from = S.from || (document.referrer ? document.referrer.slice(0, 80) : 'direct'); if ($('#website').value) throw net;   // a hidden box that only robots fill
-      if (await inTime(version(), 4).catch(() => 0) === 1) {
-        const k = await ask({ action: 'requestCode', email: email.toLowerCase() }); if (k.result === 'sent') { Object.assign(L, { at: 'code', id: email, to: hide(email), wait: 45 }); return login(); }
-        const r = await call(C.api, { method: 'POST', body: new URLSearchParams({ name, email, mobile, country: '', vote: c ? T[weakest(c.a)].name : '', pledge: 'Yes', source: (S.ref ? S.ref + ' ' : '') + from, page: android ? 'Android app' : 'Web app', timestamp: new Date().toISOString() }) });
-        if (r.result !== 'success') throw net; return enter({ id: r.id, name, since: '', level: 'volunteer', mail: hide(email), lessons: 0 }, '', '#/hello');
-      }
-      const form = { action: 'join', name, email, mobile, pledge: true, ref: S.ref || '', treasure, source: from, page: android ? 'Android app' : 'Web app' };
+      const form = { action: 'join', form: [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''), name, email, mobile, pledge: true, ref: S.ref || '', treasure, source: from, page: android ? 'Android app' : 'Web app' };
       S.wait = { form, n: 0 }; keep(); const r = await inTime(handIn(), 7).catch(() => null), a = r && r.result;
       if (a === 'ok') return enter(r.member, r.token, '#/hello');
       if (a === 'exists') { const q = await open(email); if (q.at) { L.id = email; Object.assign(L, q); return login(); } throw q.err; }
@@ -804,13 +865,8 @@ function login() {
 }
 const net = 'We could not reach our register. Please check your internet, and try again.';
 function enter(member, token, to) { letIn(member, token); L = { at: 'id', id: '' }; location.replace(to); }
-function act(fn) { $('#f').onsubmit = async e => { e.preventDefault(); const b = $('#f button.btn'), t = b.textContent; if (b.disabled) return; b.disabled = true; b.textContent = 'One moment…'; $('#err').textContent = ''; try { await fn(); } catch (x) { const m = $('#err'); if (m) m.textContent = typeof x === 'string' ? x : net; } if (b.isConnected) { b.disabled = false; b.textContent = t; } }; }
+function act(fn) { $('#f').onsubmit = async e => { e.preventDefault(); const b = $('#f button.btn'), t = b.textContent; if (b.disabled) return; b.disabled = true; b.textContent = 'One moment…'; write($('#err'), ''); try { await fn(); } catch (x) { const m = $('#err'); if (m) write(m, typeof x === 'string' ? x : net); } if (b.isConnected) { b.disabled = false; b.textContent = t; } }; }
 async function open(id) {
-  if (await version() === 1) {
-    if (!isMail(id)) return { err: 'Please use your email today. Login by mobile number opens soon.' };
-    const r = await ask({ action: 'requestCode', email: id.toLowerCase() });
-    return r.result === 'sent' ? { at: 'code', to: hide(id), wait: 45 } : r.result === 'notfound' ? { at: 'new' } : { err: net };
-  }
   const r = await send({ action: 'start', id });
   if (r.result === 'code') return { at: 'code', to: r.to, wait: r.wait }; if (r.result === 'new') return { at: 'new' };
   return { err: { invalid: 'Please check it. We need an email, or a mobile number.', many: 'More than one member uses this number. Please type your email.', later: 'You have asked for many codes. Please wait an hour, and try again.', busy: 'We have sent all of today’s emails. Please try again tomorrow morning.', nomail: 'We have no email for this number. Please type your email.' }[r.result] || net };
@@ -821,7 +877,7 @@ const tabs = on => `<nav class="tabs" aria-label="Pages">${[['today', 'Today'], 
 const member = (tab, head, body) => { root.innerHTML = `<div class="mem">${tabs(tab)}<div class="hello ${tab === 'today' ? '' : 'short'}"><div class="wrap">${topbar()}${head}</div></div><div class="wrap ${tab === 'today' ? 'up' : ''}" style="${tab === 'today' ? '' : 'padding-top:18px'}">${body}</div></div>`; };
 function hello() {
   root.innerHTML = `<div class="full"><div class="wrap narrow res in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">You are in, ${esc(S.member.name.split(' ')[0])}.</h1>${known() || `<p style="font-size:1.1rem;margin-bottom:1.2rem">${S.member.id ? `Your number is ${esc(S.member.id)}. It is yours for life. It also comes to your email.` : 'Many people are joining at this moment. Your number is on its way, and it appears here by itself. You can already begin.'}</p>`}<div id="idc"></div>
-  <div class="stack" style="margin-top:1.3rem"><a class="btn wide" href="#/${lastCheck() ? 'today' : 'five'}">${lastCheck() ? 'Take my first small step' : 'Start with the five questions'}</a></div></div></div>`; card('#idc'); wireKnown();
+  <div class="stack" style="margin-top:1.3rem"><a class="btn wide" href="#/${lastCheck() ? 'today' : 'five'}">${lastCheck() ? 'Take my first small step' : 'Start with the ten questions'}</a></div></div></div>`; card('#idc'); wireKnown();
 }
 function week() {
   const n = new Date(), m = new Date(n); m.setDate(n.getDate() - (n.getDay() + 6) % 7); let done = 0;
@@ -832,19 +888,19 @@ const cheer = ['Good. One plank is a little stronger.', 'Done. Nobody saw it, an
 function todayPage() {
   const m = S.member, lv = F.levels[m.level] || F.levels.volunteer, c = lastCheck(), nl = F.lessons.findIndex((_, i) => !S.lessons.includes(i)), d = today();
   const due = c && (Date.now() - new Date(c.d + 'T12:00').getTime()) / 864e5 >= 28;
-  let step = `<div class="card step"><h2>Start with the five questions</h2><p>They take two minutes. Then we know which small step to give you first.</p><a class="btn" href="#/five">Start</a></div>`;
+  let step = `<div class="card step"><h2>Start with the ten questions</h2><p>They take two minutes. Then we know which small step to give you first.</p><a class="btn" href="#/five">Start</a></div>`;
   if (c) { const s = stepOf(d), ok = S.done[d]; step = `<div class="card step"><div data-read><span class="tag">Today’s small step, for ${s.name.toLowerCase()}<i hidden>. </i></span><h2>${s.text}</h2><p>${s.why}</p></div>${ok ? `<p class="did" style="margin:0;color:var(--gold)">${cheer[Object.keys(S.done).length % cheer.length]}</p>` : `<div class="row"><button class="btn" id="did">I did it</button><button class="text" id="oth">Show me another</button></div>`}${week()}</div>`; }
   const nx = lv.next && F.next[lv.next], showNext = nx && !(S.later && S.later[lv.next] > Date.now());
   member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>${S.wait ? '<p class="soon">Your number is on its way.</p>' : ''}`, `<div class="cols"><div class="stack">${known()}${step}
    ${nl >= 0 ? `<div class="card" data-read><span class="tag">Lesson ${nl + 1} of 9, one minute<i hidden>. </i></span><h2>${F.lessons[nl].t}<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">${F.lessons[nl].s}</p><a class="btn navy" href="#/learn/${nl + 1}">Open the lesson</a></div>` : `<div class="card" data-read><h2>You have finished all nine lessons<i hidden>. </i></h2><p>${m.level === 'volunteer' ? 'The Friends and Family community is open for you, free. ' + (C.community ? '' : 'We will email you the link.') : 'Come to the next Tuesday session, and bring one question.'}</p>${C.community && m.level === 'volunteer' ? `<a class="btn navy" style="margin-top:1rem" href="${C.community}" target="_blank" rel="noopener">Open the community</a>` : ''}</div>`}
   </div><div class="stack">
-   ${c ? `<div class="card"><h2>${due ? 'It is time to look again' : 'My five planks'}</h2>${due ? '<p class="muted">Four weeks have passed. See what has changed.</p>' : ''}<div style="margin:.6rem 0">${boat({ a: c.a, w: Math.min(...c.a) === 5 ? -1 : weakest(c.a) })}</div><a class="${due ? 'btn navy' : 'text'}" style="display:inline-flex;align-items:center" href="#/five">Answer the questions again</a></div>${careCard(c.a)}` : ''}
-   <div class="card" data-read><h2>Ask one person you love<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">The same five questions, at dinner or in a message. That is how one safe home becomes two.</p><a class="btn navy" href="#/share">Choose what to send</a></div>
+   ${c ? `<div class="card"><h2>${due ? 'It is time to look again' : 'My five planks'}</h2>${due ? '<p class="muted">Four weeks have passed. See what has changed.</p>' : ''}<div style="margin:.6rem 0">${boat({ a: c.a, w: strong(c) && !(c.w >= 0) ? -1 : first(c) })}</div><div class="row"><a class="${due ? 'btn navy' : 'text'}" href="#/five">Answer the questions again</a><a class="text" href="#/result">See my result</a></div></div>${careCard(c)}` : ''}
+   <div class="card" data-read><h2>Ask one person you love<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">The same ten questions, at dinner or in a message. That is how one safe home becomes two.</p><a class="btn navy" href="#/share">Choose what to send</a></div>
    ${showNext ? `<div class="card next"><div data-read><span class="tag">If you wish to go further<i hidden>. </i></span><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p></div><div class="row"><button class="btn line" id="more">Tell me more</button><button class="text" id="later">Not now</button></div></div>` : ''}
   </div></div>`);
   wireKnown(); if ($('#did')) $('#did').onclick = () => { S.done[d] = 1; keep(); draw(); }; if ($('#oth')) $('#oth').onclick = otherStep;
   if ($('#later')) $('#later').onclick = () => { S.later = S.later || {}; S.later[lv.next] = Date.now() + 30 * 864e5; keep(); draw(); };
-  if ($('#more')) $('#more').onclick = () => sheet(`<div data-read><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p><ul>${nx.l.map(x => `<li>${x}<i hidden>. </i></li>`).join('')}</ul><p class="muted">This is a paid membership, and it is optional. Your place as a ${lv.name} stays as it is.</p></div>${V === 2 ? '<button class="btn wide" id="int">Email me the details</button>' : `<a class="btn wide" href="${C.site}/contact.html" target="_blank" rel="noopener">Write to us</a>`}<button class="btn line wide" data-x>Close</button>`, dl => {
+  if ($('#more')) $('#more').onclick = () => sheet(`<div data-read><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p><ul>${nx.l.map(x => `<li>${x}<i hidden>. </i></li>`).join('')}</ul><p class="muted">This is a paid membership, and it is optional. Your place as a ${lv.name} stays as it is.</p></div><button class="btn wide" id="int">Email me the details</button><button class="btn line wide" data-x>Close</button>`, dl => {
     const b = $('#int', dl); if (b) b.onclick = async () => { if (!S.token) { S.want = lv.next; keep(); dl.close(); return toast('Thank you. We will write to you.'); } b.disabled = true; try { const r = await send({ action: 'interest', token: S.token, level: lv.next }); if (r.result !== 'ok') throw 0; dl.close(); toast('Thank you. We will write to you.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } };
   });
 }
@@ -866,7 +922,7 @@ function share() {
   let k = 0; const txt = () => F.share[k].m + ' ' + link();
   member('share', '<h1 tabindex="-1">Ask one person you love</h1>', `<div class="cols"><div class="card"><h2>What would you like to send?</h2><div class="say">${F.share.map((s, i) => `<button data-k="${i}" class="${i ? '' : 'on'}">${s.b}</button>`).join('')}</div><div class="msg" id="msg"></div>
    <div class="stack" style="gap:10px"><button class="btn wide" id="wa">Send on WhatsApp</button><button class="btn line wide" id="oth">Send another way</button><button class="btn line wide" id="cp">Copy the message</button></div></div>
-   <div class="stack"><div class="card" data-read><h2>At dinner tonight<i hidden>. </i></h2><p>Read the five questions aloud. Everyone answers for themselves. Nobody explains, and nobody judges.</p><ol style="padding-left:1.2rem;display:grid;gap:.5rem;margin:.9rem 0 0">${T.map(t => `<li>${t.q}</li>`).join('')}</ol></div>
+   <div class="stack"><div class="card" data-read><h2>At dinner tonight<i hidden>. </i></h2><p>Read the ten questions aloud. Everyone answers for themselves. Nobody explains, and nobody judges.</p><ol style="padding-left:1.2rem;display:grid;gap:.5rem;margin:.9rem 0 0">${T.map(t => t.ask.map(x => `<li>${x.q}<i hidden> </i></li>`).join('')).join('')}</ol></div>
    <div class="card" data-read><h2>Why we ask this of you<i hidden>. </i></h2><p>Nobody earns money, points or a higher place for bringing a friend. There is no chain and no target. You send it because you care about someone.</p></div></div></div>`);
   const show = () => { $('#msg').innerHTML = `<p>${esc(F.share[k].m)}</p><p data-noread><a href="${esc(link())}" target="_blank" rel="noopener">${esc(link().replace('https://www.', ''))}</a></p>`; root.querySelectorAll('[data-k]').forEach(b => { b.classList.toggle('on', +b.dataset.k === k); b.setAttribute('aria-pressed', +b.dataset.k === k); }); };
   root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { k = +b.dataset.k; show(); }); show();
@@ -895,20 +951,21 @@ function me() {
   card('#idc'); wireKnown(); if ($('#sc')) $('#sc').onclick = async () => sharePicture(await idCanvas(), m.id + '.png', 'I have joined Future Proofing Lifestyle as a volunteer. My own life first, then one more family. ' + link());
   $('#big').onclick = () => { S.big = !S.big; keep(); document.documentElement.classList.toggle('big', S.big); me(); }; $('#del').onclick = del;
   $('#pl').onclick = () => sheet(`<div data-read><h2>My pledge<i hidden>. </i></h2><ul>${F.pledge.map(p => `<li>${p}</li>`).join('')}</ul></div><button class="btn wide" data-x>Close</button>`);
-  const out = () => { if (S.token && V === 2) quiet(send({ action: 'logout', token: S.token })); letOut(); go('#/'); toast('You are logged out.'); };
+  const out = () => { if (S.token) quiet(send({ action: 'logout', token: S.token })); letOut(); go('#/'); toast('You are logged out.'); };
   $('#out').onclick = () => S.wait ? sheet('<div data-read><h2>One moment, please<i hidden>. </i></h2><p>Your name has not reached our register yet. If you log out now, you do not get a number. Please stay logged in for some minutes.</p></div><button class="btn wide" data-x>Stay logged in</button><button class="btn line wide" id="yes">Log out</button>', d => { $('#yes', d).onclick = () => { d.close(); out(); }; }) : out();
   if ($('#ins')) $('#ins').onclick = async () => { if (install) { install.prompt(); install = null; } else sheet('<div data-read><h2>Put it on your home screen</h2><ul><li>On an iPhone, touch the Share sign in Safari, then “Add to Home Screen”.</li><li>On an Android phone, open the menu in Chrome, then “Add to Home screen”.</li></ul></div><button class="btn wide" data-x>Close</button>'); };
 }
 function del() {
   if (!S.member) return go('#/delete');
   if (S.known) return sheet('<div data-read><h2>Delete my account<i hidden>. </i></h2><p>First type the code from your email, so that we know it is you. Then choose Delete once more.</p></div><button class="btn wide" id="yes">Send me the code</button><button class="btn line wide" data-x>Close</button>', d => { const b = $('#yes', d); b.onclick = () => codeForKnown(b); });
-  if (V !== 2 && !S.wait) return sheet(`<div data-read><h2>Delete my account</h2><p>Write to us from your registered email, and we will delete your details.</p></div><a class="btn wide" href="${C.site}/contact.html" target="_blank" rel="noopener">Write to us</a><button class="btn line wide" data-x>Close</button>`);
   sheet('<div data-read><h2>Delete my account?</h2><p>' + (S.wait ? 'Everything you typed is deleted, here and in our register.' : 'Your name, email, mobile number and progress are removed from our register at once.') + ' This cannot be undone.</p></div><button class="btn navy wide" data-x>Keep my account</button><button class="btn line wide danger" id="yes">Delete it for good</button>', d => { const b = $('#yes', d); b.onclick = async () => { b.disabled = true; try {
-    if (hand) await hand; clearTimeout(handT); delete S.wait; if (S.known) { d.close(); return del(); }             // on its way at this very moment: first hear the answer
-    if (S.token) { const r = await send({ action: 'remove', token: S.token }); if (r.result !== 'ok') throw 0; } localStorage.removeItem(KEY); for (const k in S) delete S[k]; Object.assign(S, { checks: [], done: {}, plan: {}, pos: {}, lessons: [], draft: [] }); d.close(); go('#/'); toast('Your account is deleted.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } }; });
+    if (hand) await hand; if (S.wait && S.wait.lost) { await handIn(); if (S.wait) throw 0; }      // on its way at this very moment, or a try without an answer: it may have arrived. First hear the answer, then delete it there too
+    const never = !!S.wait; clearTimeout(handT); delete S.wait; if (S.known) { d.close(); return del(); }
+    if (!S.token && !never) throw 0; let ended = false; if (S.token) { const r = await send({ action: 'remove', token: S.token }); ended = r.result === 'out'; if (r.result !== 'ok' && !ended) throw 0; }
+    localStorage.removeItem(KEY); empty(); safe(''); d.close(); if (ended) { L = { at: 'id', id: '', why: 'gone' }; go('#/login'); } else { go('#/'); toast('Your account is deleted.'); } } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } }; });
 }
 function deletePage() { if (S.member) { me(); return del(); } root.innerHTML = `<div class="full"><div class="door">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">Delete my account</h1><p class="lead">Log in once more, so that we know it is you. Then open Me, and choose Delete. Your name, email, mobile number and progress are removed from our register at once.</p><a class="btn wide" href="#/login">Log in</a></div></div>`; }
-function film() { if (!C.film) return go('#/'); root.innerHTML = `<div class="full dark"><div class="wrap" style="max-width:900px">${topbar(`<button data-go="${S.member ? '#/today' : '#/'}">Back</button>`)}<h1 tabindex="-1" style="font-size:1.6rem;margin:.6rem 0 1rem">The bridge nobody talked about</h1><video class="film" src="${android ? C.site + '/app/' : ''}${C.film}" poster="film.jpg" controls playsinline preload="metadata"></video><div class="row" style="margin:1.4rem 0 2rem"><a class="btn" href="#/five">Start the five questions</a></div></div></div>`; }
+function film() { if (!C.film) return go('#/'); root.innerHTML = `<div class="full dark"><div class="wrap" style="max-width:900px">${topbar(`<button data-go="${S.member ? '#/today' : '#/'}">Back</button>`)}<h1 tabindex="-1" style="font-size:1.6rem;margin:.6rem 0 1rem">The bridge nobody talked about</h1><video class="film" src="${android ? C.site + '/app/' : ''}${C.film}" poster="film.jpg" controls playsinline preload="metadata"></video><div class="row" style="margin:1.4rem 0 2rem"><a class="btn" href="#/five">Start the ten questions</a></div></div></div>`; }
 
 /* ---------- which page ---------- */
 const EMBLEM_BIG = window.FPL_EMBLEM || EMBLEM, MEMBERS = { today: todayPage, learn: n => n ? lesson(n) : learn(), share, me, hello };
@@ -928,10 +985,16 @@ window.fplBack = () => {
   go(p === 'learn' && n ? '#/learn' : p === 'five' && +n > 1 ? '#/five/' + (n - 1) : p === 'login' && lastCheck() ? '#/result' : first); return true;
 };
 if (Q.get('start') === 'five' && !location.hash) history.replaceState(null, '', location.pathname + location.search + '#/five');
-if (S.wait && !S.member) { S.member = waiting(S.wait.form); keep(); }          // the page was closed in the very moment of joining: still let in
-turn(); refresh();
-/* Android app: the opening logo stays until these first words, in their own letters, are drawn. */
-if (android) Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => native('ready').catch(() => {}))));
+function begin() {
+  if (/^FPL-V-\d{6}$/.test(Q.get('ref') || '')) S.ref = Q.get('ref');
+  if (Q.get('from')) S.from = Q.get('from').slice(0, 40);
+  if (S.wait && !S.member) S.member = waiting(S.wait.form);                      // the page was closed in the very moment of joining: still let in
+  document.documentElement.classList.toggle('big', !!S.big); keep(); turn(); refresh();
+  /* Android app: the opening logo stays until these first words, in their own letters, are drawn. */
+  if (android) Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => native('ready').catch(() => {}))));
+}
+if (android) inTime(native('kept'), 3).then(r => { if (typeof r.s !== 'string') return; const o = r.s ? JSON.parse(r.s) : {}; empty(); Object.assign(S, o); }).catch(() => {}).then(begin);   // the app's own copy is the newest one
+else begin();
 })();
 
 </script>
