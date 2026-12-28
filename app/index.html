@@ -520,7 +520,7 @@ if (Q.get('from')) S.from = Q.get('from').slice(0, 40);
 keep();
 
 /* ---------- the register: version 1 is live today, version 2 adds mobile numbers and memberships ---------- */
-let V = 0;
+let V = 0, soon = null;
 async function call(url, opt) {
   if (window.FPL_TRY) return window.FPL_TRY(url, opt);      // only in the practice copy, never on the website
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
@@ -528,7 +528,12 @@ async function call(url, opt) {
 }
 const ask = q => call(C.api + '?' + new URLSearchParams(q));
 const send = d => call(C.api, { method: 'POST', body: JSON.stringify(d) });
-async function version() { if (!V) { const r = await ask({ action: 'version' }); V = r.v === 2 ? 2 : r.result === 'ok' ? 1 : 0; if (!V) throw Error('no answer'); } return V; }
+async function version() {
+  if (V) return V;
+  soon = soon || ask({ action: 'version' });                // asked once, even when two parts of the page want to know
+  try { const r = await soon; V = r.v === 2 ? 2 : r.result === 'ok' ? 1 : 0; } finally { soon = null; }
+  if (!V) throw Error('no answer'); return V;
+}
 const isMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), isMobile = v => /^[+\d][\d\s().\-]*$/.test(v) && v.replace(/\D/g, '').length >= 8;
 const hide = m => m.slice(0, 1) + '•••@' + m.split('@')[1];
 const quiet = p => p.catch(() => {});
@@ -696,6 +701,7 @@ function login() {
   const v = L.at, bad = `<p class="err" id="err" role="alert">${esc(L.err || '')}</p>`; L.err = '';
   const page = html => { root.innerHTML = `<div class="full"><div class="door in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}${html}</div></div>`; };
   if (v === 'id') {
+    quiet(version());                                        // ask while the person is still typing, so Continue is quick
     page(`<h1 tabindex="-1">Your email or mobile number</h1><p class="lead">New or not, everyone uses this one box. We ask once on this ${phone ? 'phone' : 'computer'}, and then we remember you.</p>
      <form id="f" novalidate><label for="id" class="hp">Email or mobile number</label><input type="text" id="id" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Email or mobile number" value="${esc(L.id)}">${bad}<button class="btn wide">Continue</button></form>`);
     act(async () => {
