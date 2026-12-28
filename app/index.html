@@ -527,7 +527,9 @@ async function call(url, opt) {
   try { const r = await fetch(url, Object.assign({ signal: stop.signal }, opt)); return await r.json(); } finally { clearTimeout(t); }
 }
 const ask = q => call(C.api + '?' + new URLSearchParams(q));
-const send = d => call(C.api, { method: 'POST', body: JSON.stringify(d) });
+const send = async d => {                                   // only to version 2: an older register would write every such request down as a new person
+  if (await version() !== 2) throw Error('older register'); return call(C.api, { method: 'POST', body: JSON.stringify(d) });
+};
 async function version() {
   if (V) return V;
   soon = soon || ask({ action: 'version' });                // asked once, even when two parts of the page want to know
