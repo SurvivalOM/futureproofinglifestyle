@@ -269,7 +269,7 @@ window.FPL_CONFIG = {
   mail: 'connect@futureproofinglifestyle.com',              /* the one address of FPL. It is forwarded to Omjai */
   chapter: 'https://huknomi.com/read.html',                  /* the free chapter */
   film: 'film.mp4',                                          /* the film. Empty = no film button. The Android app plays it from the website */
-  community: '',                                             /* Friends and Family community link, when confirmed */
+  community: 'https://vibe.fplfamilynetwork.com/l/a47c51ca47',                                             /* Friends and Family community link, when confirmed */
   founder: 'founder.jpg'
 };
 
@@ -485,7 +485,7 @@ window.FPL = {
       d: 'Put Tuesday at seven in your calendar, and tell one person at home that the hour is yours.' },
     { t: 'How you can grow', s: 'The paid steps are optional. They always will be.',
       p: ['You are a volunteer. That is not the bottom of a ladder. It is the ground that everything else stands on.',
-          'If you wish, there is more. After these nine lessons, the Friends and Family community opens for you, free. And there are paid memberships for people who want a full guided course, or who want to build and lead.',
+          'If you wish, there is more. You are welcome to try the Friends and Family membership for free. No one will push you to go further. And there are paid memberships for people who want a full guided course, or who want to build and lead.',
           'We say this openly now, so that nobody is surprised later. A volunteer who never pays anything is as welcome here as anyone.',
           'So take your time. Mend your weakest plank. Help one person. If you want to go further one day, the door is there.'],
       d: 'Take today’s small step. Then smile. You have finished all nine lessons.' }
@@ -996,7 +996,7 @@ function todayPage() {
   if (c) { const s = stepOf(d), ok = S.done[d]; step = `<div class="card step"><div data-read><span class="tag">Today’s small step, for ${s.name.toLowerCase()}<i hidden>. </i></span><h2>${s.text}</h2><p>${s.why}</p></div>${ok ? `<p class="did" style="margin:0;color:var(--gold)">${cheer[Object.keys(S.done).length % cheer.length]}</p>` : `<div class="row"><button class="btn" id="did">I did it</button><button class="text" id="oth">Show me another</button></div>`}${week()}${bell()}</div>`; }
   const nx = lv.next && F.next[lv.next], showNext = nx && !(S.later && S.later[lv.next] > Date.now());
   member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>${S.wait ? '<p class="soon">Your number is on its way.</p>' : ''}`, `<div class="cols"><div class="stack">${known()}${step}<div id="home" hidden></div>
-   ${nl >= 0 ? `<div class="card" data-read><span class="tag">Lesson ${nl + 1} of 9, one minute<i hidden>. </i></span><h2>${F.lessons[nl].t}<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">${F.lessons[nl].s}</p><a class="btn navy" href="#/learn/${nl + 1}">Open the lesson</a></div>` : `<div class="card" data-read><h2>You have finished all nine lessons<i hidden>. </i></h2><p>${m.level === 'volunteer' ? 'The Friends and Family community is open for you, free. ' + (C.community ? '' : 'We will email you the link.') : 'Come to the next Tuesday session, and bring one question.'}</p>${C.community && m.level === 'volunteer' ? `<a class="btn navy" style="margin-top:1rem" href="${C.community}" target="_blank" rel="noopener">Open the community</a>` : ''}</div>`}
+   ${nl >= 0 ? `<div class="card" data-read><span class="tag">Lesson ${nl + 1} of 9, one minute<i hidden>. </i></span><h2>${F.lessons[nl].t}<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">${F.lessons[nl].s}</p><a class="btn navy" href="#/learn/${nl + 1}">Open the lesson</a></div>` : `<div class="card" data-read><h2>You have finished all nine lessons<i hidden>. </i></h2><p>${m.level === 'volunteer' ? 'You are welcome to try the Friends and Family membership for free.' + (C.community && !android ? '' : ' Write to us, and we will send you the link.') : 'Come to the next Tuesday session, and bring one question.'}</p>${C.community && !android && m.level === 'volunteer' ? `<a class="btn navy" style="margin-top:1rem" href="${C.community}" target="_blank" rel="noopener">Try it for free</a>` : ''}</div>`}
   </div><div class="stack">
    ${c ? `<div class="card"><h2>${due ? 'It is time to look again' : 'My five planks'}</h2>${due ? '<p class="muted">Four weeks have passed. See what has changed.</p>' : ''}<div style="margin:.6rem 0">${boat({ a: c.a, w: strong(c) && !(c.w >= 0) ? -1 : first(c) })}</div><div class="row"><a class="${due ? 'btn navy' : 'text'}" href="#/five">Answer the questions again</a><a class="text" href="#/result">See my result</a></div></div>${careCard(c)}` : ''}
    <div class="card" data-read><h2>Ask one person you love<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">The same ten questions, at dinner or in a message. That is how one safe home becomes two.</p><a class="btn navy" href="#/share">Choose what to send</a></div>
@@ -1004,7 +1004,7 @@ function todayPage() {
   </div></div>`);
   wireKnown(); homeCard(); if ($('#rem')) $('#rem').onclick = remind; if ($('#did')) $('#did').onclick = () => { S.done[d] = 1; keep(); draw(); }; if ($('#oth')) $('#oth').onclick = otherStep;
   if ($('#later')) $('#later').onclick = () => { S.later = S.later || {}; S.later[lv.next] = Date.now() + 30 * 864e5; keep(); draw(); };
-  if ($('#more')) $('#more').onclick = () => sheet(`<div data-read><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p><ul>${nx.l.map(x => `<li>${x}<i hidden>. </i></li>`).join('')}</ul><p class="muted">This is a paid membership, and it is optional. Your place as a ${lv.name} stays as it is.</p></div><button class="btn wide" id="int">Email me the details</button><button class="btn line wide" data-x>Close</button>`, dl => {
+  if ($('#more')) $('#more').onclick = () => sheet(`<div data-read><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p><ul>${nx.l.map(x => `<li>${x}<i hidden>. </i></li>`).join('')}</ul>${lv.next === 'ff' ? '<p>As a volunteer, you are welcome to try it for free. No one will push you to go further.</p>' : `<p class="muted">This is a paid membership, and it is optional. Your place as a ${lv.name} stays as it is.</p>`}</div>${lv.next === 'ff' && C.community && !android ? `<a class="btn wide" href="${C.community}" target="_blank" rel="noopener">Try it for free</a>` : '<button class="btn wide" id="int">Email me the details</button>'}<button class="btn line wide" data-x>Close</button>`, dl => {
     const b = $('#int', dl); if (b) b.onclick = async () => { if (!S.token) { S.want = lv.next; keep(); dl.close(); return toast('Thank you. We will write to you.'); } b.disabled = true; try { const r = await send({ action: 'interest', token: S.token, level: lv.next }); if (r.result !== 'ok') throw 0; dl.close(); toast('Thank you. We will write to you.'); } catch (e) { b.disabled = false; toast('That did not go through. Please try again.'); } };
   });
 }
