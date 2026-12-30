@@ -66,6 +66,34 @@ a{color:var(--royal);text-underline-offset:3px}
 .hero .grid{display:grid;gap:1.4rem;padding-bottom:1rem}
 .hero .boat{max-width:460px;width:100%;margin:0 auto;animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px) rotate(-.6deg)}}
+.hero .lead p+p{margin-top:.55rem}
+/* the short film: a wide cover first, then the whole upright film */
+.clip{border-radius:18px;overflow:hidden;background:#000;max-width:460px;margin:0 auto 1.2rem}
+.clip .cover{position:relative;display:grid;align-content:end;justify-items:start;width:100%;aspect-ratio:3/2;border:0;padding:1rem 1.1rem;text-align:left;color:var(--ivory);background:#0C2036 center/cover}
+.clip .cover::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,21,37,.05) 40%,rgba(7,21,37,.86))}
+.clip .cover b,.clip .cover span{position:relative;font:800 1.12rem/1.3 var(--head)}.clip .cover span{font:400 .95rem/1.35 var(--body);color:#D5DEE8}
+.clip .cover i{position:absolute;left:50%;top:44%;width:70px;height:70px;margin:-35px;border-radius:50%;background:var(--gold)}
+.clip .cover i::after{content:'';position:absolute;left:27px;top:21px;border:14px solid transparent;border-left:22px solid var(--navy);border-right:0}
+.clip video{display:block;width:100%;aspect-ratio:9/16;max-height:82vh;background:#000}.clip.on{max-width:min(400px,46vh)}
+.card .clip{margin:1rem 0 0;max-width:none}.card .clip.on{margin-inline:auto;max-width:min(400px,46vh)}
+.boat1{max-width:430px;margin:1.2rem 0}
+/* personal solutions: answers to touch */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0 .4rem}
+.chips button{border:1.5px solid #B9B09C;background:var(--white);border-radius:99px;padding:.5rem 1rem;min-height:2.8rem;font:700 .97rem/1.2 var(--head)}
+.chips [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--gold)}
+.chips.one{display:grid;gap:.55rem;margin:1rem 0 .4rem}.chips.one button{border-radius:14px;min-height:3.2rem;text-align:left}
+.far{height:7px;border-radius:4px;background:var(--mist);margin-bottom:1.2rem;overflow:hidden}.far i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .25s}
+#mf{scroll-margin-top:12px}#mf h2{font-size:clamp(1.36rem,5.4vw,1.75rem)}#mf h2:focus{outline:none}#mf textarea{margin-top:.8rem}#mf .btn{margin-top:.9rem}#mf .foot2{display:flex;justify-content:space-between;margin-top:.3rem}#mf [hidden]{display:none}
+textarea{width:100%;padding:.8rem 1rem;border:1.5px solid #B9B09C;border-radius:14px;background:var(--white);font:400 1.05rem/1.5 var(--body);color:inherit;resize:vertical}textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+#mf .tick.yes{align-items:flex-start;font:400 1rem/1.5 var(--body);margin:0}#mf .tick.yes span{flex:1}
+/* the survey */
+.svs{padding-top:1.6rem}.svs h2{margin-bottom:.4rem}.card.svy{margin-top:1.1rem;background:var(--navy);color:var(--ivory);border:0;scroll-margin-top:12px}.stack .card.svy{margin-top:0}
+.svy .dots{grid-template-columns:repeat(8,1fr);margin:.1rem 0 1.1rem}.svy .dots i:nth-child(n):not(:last-child){margin-right:0}
+.svy .sq{min-height:8.4rem}.svy .sq .about{margin:0 0 .15rem;color:var(--gold);font:700 1rem/1.35 var(--head)}.svy h2:focus{outline:none}.card.svy h2{font-size:clamp(1.36rem,5.4vw,1.75rem);line-height:1.28}.svy p{color:#D5DEE8}.svy p{margin-bottom:.9rem}
+.svy .ans{padding-bottom:0}.svy .ans button{justify-content:center;text-align:center}
+.svy .foot2{display:flex;justify-content:space-between;align-items:center;min-height:2.8rem;margin-top:.35rem;color:#D5DEE8}
+.rest .h{flex-wrap:wrap}.rest .h span{white-space:nowrap}
+.pl{color:var(--dgold);font:700 .95rem/1.4 var(--head);margin-top:.25rem}
 .water{display:block;width:100%;height:46px;margin-top:-26px;position:relative}
 section{padding:3.4rem 0}
 .eyebrow{font:700 .84rem/1.3 var(--head);color:var(--dgold);margin-bottom:.5rem}
@@ -185,8 +213,8 @@ input.code{font:800 2rem/1 var(--head);letter-spacing:.42em;text-align:center;pa
 .up{padding-top:18px}
 nobr{white-space:nowrap}
 .cols{display:grid;gap:16px}
-nav.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:.3rem .4rem calc(.3rem + var(--safe-b))}
-nav.tabs a{display:grid;justify-items:center;gap:.18rem;padding:.5rem 0 .42rem;text-decoration:none;color:var(--soft);font:700 .82rem/1 var(--head);border-radius:12px}
+nav.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:.3rem .4rem calc(.3rem + var(--safe-b))}
+nav.tabs a{display:grid;justify-items:center;gap:.18rem;padding:.5rem 0 .42rem;text-decoration:none;color:var(--soft);font:700 min(.82rem,3.65vw)/1 var(--head);border-radius:12px}
 nav.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on{color:var(--navy);background:#F6E9C6}
 .list{list-style:none;margin:0;padding:0}
@@ -218,6 +246,10 @@ nav.tabs a.on{color:var(--navy);background:#F6E9C6}
 .danger{color:#9C2B1B}
 
 dialog{border:0;border-radius:22px;padding:1.5rem;max-width:460px;width:calc(100% - 32px);color:var(--ink);background:var(--white)}
+dialog.check[open]{display:flex;flex-direction:column;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border-radius:0;background:var(--ivory)}
+dialog.check iframe{flex:1;width:100%;border:0}
+dialog.check .btn{margin:0 auto calc(1.4rem + var(--safe-b))}
+.num{white-space:nowrap}
 dialog::backdrop{background:rgba(7,21,37,.66)}
 dialog h2{font-size:1.42rem;margin-bottom:.4rem}
 dialog ul{padding-left:1.15rem;margin:.8rem 0 1rem;display:grid;gap:.4rem}
@@ -260,6 +292,7 @@ body.android::before{top:0;height:var(--safe-t)}body.android::after{bottom:0;hei
 <script>
 /* The few things that may change. Everything else is in content.js and app.js. */
 window.FPL_CONFIG = {
+  version: 'e628b7772c',                                            /* tools/website.py writes the mark of each new version here and into version.txt. The app compares both when it opens */
   /* the member register, at Cloudflare (folder cloud). The way back: the address of the Google Sheet's own part, it stands in cloud/wrangler.toml */
   api: 'https://register.futureproofinglifestyle.com/',
   spare: 'https://fpl-register.futureproofing.workers.dev/',  /* the same register under a second address, asked when the first one is blocked. Empty = none (needed for the way back) */
@@ -269,6 +302,8 @@ window.FPL_CONFIG = {
   mail: 'connect@futureproofinglifestyle.com',              /* the one address of FPL. It is forwarded to Omjai */
   chapter: 'https://huknomi.com/read.html',                  /* the free chapter */
   film: 'film.mp4',                                          /* the film. Empty = no film button. The Android app plays it from the website */
+  short: 'film-short.mp4',                                   /* the one-minute film on the first page. It lies inside the Android app */
+  cover: 'film-short.jpg',
   community: 'https://vibe.fplfamilynetwork.com/l/a47c51ca47',                                             /* Friends and Family community link, when confirmed */
   founder: 'founder.jpg'
 };
@@ -283,6 +318,80 @@ window.FPL = {
 
   line: 'Live informed. Live with purpose. Leave the world better.',
   definition: 'Future proofing lifestyle is a way of living today that creates happiness, health, wealth, legacy and bliss, protects them from what is coming, and passes them on, so that our family, our society and our planet are safer because we lived.',
+
+  /* ---------- the first page: what is it? (Omjai, 30 Dec 2026: nobody knows the word, so it is explained before anything else) ---------- */
+  what: { t: 'What is <span>future proofing?</span>',
+    p: ['You cannot stop the rain. But you can carry a raincoat.', 'Future proofing means getting your life ready today, so that a hard day finds you and your family prepared.'],
+    film: 'Watch the short film', long: 'One minute, with sound' },
+
+  /* ---------- the survey: how safe do you feel? ----------
+     Before the login and after it. The answers stay on the phone, like those of the ten questions. n: the short name. q: the end of the question. s: one line why we ask. w: the plank it belongs to (0 to 4). do: what one person can do. */
+  survey: {
+    t: 'How safe do you feel?', p: 'Eight questions, one touch each. At the end you log in, free, and see your result.', ask: 'How safe do you feel about',
+    a: ['Very worried', 'A little worried', 'I feel safe'],
+    q: [
+      { n: 'Food', q: 'the food your family eats?', s: 'Is it fresh, clean and honest?', w: 1, do: 'You cannot check every farm. You can choose what comes into your own kitchen.' },
+      { n: 'Water', q: 'the water you will have in ten years?', s: 'In many places, lakes and wells are drying up.', w: 4, do: 'You cannot fill a lake. You can save water at home, and care for one small place that is not yours.' },
+      { n: 'Air', q: 'the air you breathe?', s: 'In Delhi and other cities, some months are hard to breathe in.', w: 1, do: 'You cannot clean the sky alone. You can look after the body that breathes it.' },
+      { n: 'Health', q: 'your health in the coming years?', s: 'Sleep, movement, stress and illness.', w: 1, do: 'Not everything is in your hands. Your sleep, your walk and your plate mostly are.' },
+      { n: 'War and unrest', q: 'the wars and troubles in the world?', s: 'The news feels heavier than before.', w: 0, do: 'You cannot stop a war. You can keep one home calm, and the people in it close.' },
+      { n: 'Work and income', q: 'your job, business or profession?', s: 'The way we earn is changing.', w: 2, do: 'You cannot hold the market still. You can know your numbers, and keep learning.' },
+      { n: 'Education', q: 'what children learn at school today?', s: 'Does it prepare them for real life?', w: 3, do: 'You cannot rewrite the school books. You can teach a child what life has taught you.' },
+      { n: 'The children’s future', q: 'the future of the children in your family?', s: 'Your own, or those you love.', w: 3, do: 'You cannot choose their world. You can send them into it with your values and your skills.' }
+    ],
+    ready: ['Your result is ready', 'Log in to see it. It is free, and new people join on the same page.', 'Log in for my result'],
+    mine: ['Your result is ready', 'See what worries you, and what you can do about it.', 'See my result'],
+    stay: 'Your answers stay on this device. We never see them.',
+    why: 'Nobody can remove these worries alone. But each one touches a plank of your own life, and that plank you can make stronger.',
+    calm: 'You feel safe, and that is a gift. But feeling safe and being safe are two different things. So look at your five planks as well.',
+    heavy: 'That is a lot to carry. You are not the only one who feels this way, and you do not have to mend it all.',
+    planks: ['Now look at your five planks', 'This was how safe you feel. Ten more questions show how strong your own life is, and which plank needs you first.', 'Start the ten questions', 'See my five planks']
+  },
+
+  /* ---------- personal solutions, after the login (Omjai, 30 Dec 2026) ----------
+     Unlike the survey, these answers go to the register, and only after a clear yes. Every question may be left out.
+     c: the short sign that is kept (cloud/register.js knows the same ones). many: more than one answer. when: only asked when it fits. An answer with a third part is only offered when it fits (Omjai, 30 Dec 2026: no children question for somebody who is not married).
+     One question after the other. Whoever goes back and changes an answer loses only the later answers that no longer fit.
+     topics: w = the plank, do = the small step that fits (number in steps), alt = another step for some people: [question, answers, step]. */
+  mine: {
+    t: 'Solutions for your life', p: 'One question after the other. You may leave out anything.',
+    card: ['Get solutions that fit you', 'Tell us about your life and your most pressing problem. It takes two minutes.', 'Tell us about you'],
+    next: 'Next', skip: 'Leave this out', back: 'Back', last: 'The last step', topicsQ: 'What needs a solution?',
+    ask: [
+      { k: 'age', q: 'How old are you?', a: [['18', '18 to 24'], ['25', '25 to 34'], ['35', '35 to 44'], ['45', '45 to 54'], ['55', '55 to 64'], ['65', '65 or more']] },
+      { k: 'sex', q: 'You are', a: [['w', 'A woman'], ['m', 'A man'], ['o', 'Other']] },
+      { k: 'work', q: 'What is your work?', a: [['job', 'Employed'], ['biz', 'Own business'], ['self', 'Self-employed'], ['home', 'Homemaker'], ['stud', 'Student'], ['look', 'Looking for work'], ['ret', 'Retired', a => !/^(18|25|35)$/.test(a.age)]] },
+      { k: 'field', q: 'In which field?', when: a => /^(job|biz|self|look)$/.test(a.work), a: [['it', 'IT and computers'], ['edu', 'Education'], ['med', 'Health care'], ['shop', 'Shop or trade'], ['make', 'Factory or building'], ['fin', 'Banking or finance'], ['gov', 'Government'], ['farm', 'Farming'], ['x', 'Something else']] },
+      { k: 'home', q: 'Are you married?', a: [['two', 'Married'], ['one', 'Not married'], ['x', 'Widowed or separated']] },
+      { k: 'kids', q: 'Do you have children?', when: a => a.home !== 'one', a: [['0', 'No'], ['1', 'One'], ['2', 'Two'], ['3', 'Three or more']] },
+      { k: 'kidsage', q: 'How old are they?', many: 1, when: a => a.kids > 0, a: [['0', 'Under 5', a => a.age !== '65'], ['5', '5 to 12', a => a.age !== '65'], ['13', '13 to 17', a => a.age !== '18'], ['18', 'Grown up', a => !/^(18|25)$/.test(a.age)]] },
+      { k: 'elders', q: 'Do you look after your parents?', when: a => a.age !== '65', a: [['y', 'Yes'], ['n', 'No']] },
+      { k: 'place', q: 'Where do you live?', a: [['city', 'Big city'], ['town', 'Town'], ['vill', 'Village']] }
+    ],
+    most: 3, topicsAsk: 'Choose up to three.',
+    topics: [
+      { c: 'body', n: 'My health', w: 1, do: 1, alt: ['age', ['55', '65'], 10] },
+      { c: 'mind', n: 'Stress and sleep', w: 1, do: 0, alt: ['work', ['biz', 'self'], 9] },
+      { c: 'money', n: 'Money and debt', w: 2, do: 0, alt: ['work', ['biz', 'self'], 1] },
+      { c: 'work', n: 'Work or business', when: a => a.work !== 'ret', w: 2, do: 6, alt: ['work', ['biz', 'self', 'look'], 5] },
+      { c: 'kids', n: 'My children', when: a => a.home !== 'one' && a.kids !== '0', w: 3, do: 8, alt: ['kidsage', ['13', '18'], 0] },
+      { c: 'love', n: 'Marriage and family', other: [a => a.home === 'one' || a.home === 'x', 'My family'], w: 0, do: 0, alt: ['kids', ['1', '2', '3'], 3] },
+      { c: 'lone', n: 'Feeling alone', w: 0, do: 5 },
+      { c: 'aim', n: 'Meaning and purpose', w: 4, do: 2, alt: ['work', ['ret'], 6] },
+      { c: 'earth', n: 'Food, water and air', w: 4, do: 4 },
+      { c: 'x', n: 'Something else', w: 4, do: 0 }
+    ],
+    ownAsk: 'What is your most pressing problem?', ownHint: 'Write it as you would tell a friend.',
+    hurtAsk: 'How much does this trouble you?', hurt: ['A little', 'Some', 'Much', 'Very much', 'Almost too much'],
+    soonAsk: 'How soon do you want it solved?', soon: [['week', 'This week'], ['month', 'This month'], ['year', 'This year'], ['any', 'No hurry']],
+    wishAsk: 'What do you expect from us?', wishHint: 'A question, a wish, or the help you hope for.',
+    note: 'Please write no passwords, bank numbers or names of other people.',
+    ok: 'Yes, FPL may keep these answers with my volunteer number, to find solutions for people like me. I can change or delete them here at any time.',
+    send: 'Show my first steps', need: 'Please choose one thing that needs a solution, or write a few words.', tick: 'Please tick the box if you agree. Without it we keep nothing.',
+    done: 'Begin here', doneP: 'One small first step for each thing you chose. What you told us helps us to prepare more for people in your place.',
+    words: 'We have your words. This is not an emergency service, and we may not be able to answer each person.', wait: 'Your answers are safe on this device. They go to us as soon as the internet is back.',
+    change: 'Change my answers', del: 'Delete my answers', gone: 'Your answers are deleted.', delAsk: ['Delete these answers?', 'They are removed here and in our register at once. Your account stays.', 'Delete them', 'Keep them']
+  },
 
   /* ---------- the five treasures ----------
      Two questions for each. The first asks how it feels, the second asks how it is. Every question has its own four answers, the weakest first.
@@ -537,7 +646,9 @@ window.FPL = {
     phone: ['Keep FPL on your home screen', 'One touch opens it, like every other app on your phone. It is free.', 'Put it on my phone'],
     computer: ['Keep FPL on this computer', 'One click opens it, in a window of its own. It is free.', 'Put it on my computer'],
     iphone: { t: 'Three touches, and it is there', l: ['Touch the Share sign [share]. You do not see it? Then touch the three dots [dots] first.', 'Go down a little, and touch “Add to Home Screen”.', 'Touch “Add”.'], n: 'There it starts fresh. Log in once more, and answer the ten questions again.' },
-    android: { t: 'Three touches, and it is there', l: ['Open the menu [menu] of your browser.', 'Touch the line with “Install” or “Add to Home screen”.', 'Touch “Install” or “Add” once more.'] },
+    android: { t: 'Three touches, and it is there', l: ['Open the menu [menu] of your browser.', 'Touch the line with “Install” or “Add to Home screen”.', 'Touch “Install” or “Add” once more.'], no: 'It does not work' },
+    light: { t: 'Not every phone can do it', p: 'Some light phones take no icon from a web page. You did nothing wrong. All of FPL works on your phone all the same.', l: ['Open the menu [menu] and touch the star [star]. Then FPL waits in the bookmarks of your browser.', 'Or let your calendar remind you every day. One touch there opens FPL.'] },
+    after: { t: 'Almost there', l: ['Your phone may ask once more. Then touch “Add to home screen” or “Add”.', 'Go to your home screen, and look for FPL.', 'It is not there? Open the list of all your apps. Hold your finger on FPL, and pull it to your home screen.'], no: 'It is not there' },
     desk: { t: 'Two clicks, and it is there', l: ['At the right end of the address line, Chrome and Edge show a small sign [install]. Click it.', 'Click “Install”.'], n: 'On your phone, open the same page and touch the same button there.' },
     inside: { t: 'First open this page in your browser', p: 'You are reading it inside another app. Touch the three dots in the corner, then the line with the word “browser”. There it starts fresh. Log in, answer the ten questions again, and touch the same button.' },
     yes: 'It is there now', done: 'Good. One touch opens it.'
@@ -639,9 +750,9 @@ const hide = m => m.slice(0, 1) + '•••@' + m.split('@')[1];
 const quiet = p => p.catch(() => {});
 
 function letIn(member, token) { S.member = member; S.token = token || ''; delete S.wait; delete S.known; if (member.lessons === 9 && S.lessons.length < 9) S.lessons = [0, 1, 2, 3, 4, 5, 6, 7, 8]; keep(); tell(); }
-function letOut() { clearTimeout(handT); delete S.member; delete S.token; delete S.wait; delete S.known; keep(); }
+function letOut() { clearTimeout(handT); delete S.mine; delete S.asking; delete S.member; delete S.token; delete S.wait; delete S.known; keep(); }
 function tell() {
-  if (!S.token) return; const c = lastCheck(); quiet(send({ action: 'save', token: S.token, lessons: S.lessons.length, treasure: c ? T[first(c)].id : '' }));
+  if (!S.token) return; sendMine(); const c = lastCheck(); quiet(send({ action: 'save', token: S.token, lessons: S.lessons.length, treasure: c ? T[first(c)].id : '' }));
   if (S.want) quiet(send({ action: 'interest', token: S.token, level: S.want }).then(r => { if (r.result === 'ok') { delete S.want; keep(); } }));
 }
 
@@ -685,7 +796,7 @@ async function refresh() {                                   // once each time t
   if (S.wait) return handIn(); if (!S.member || S.known) return;
   try {
     const r = S.token ? await send({ action: 'me', token: S.token }) : { result: 'out' };
-    if (r.result === 'ok') { const was = JSON.stringify(S.member); S.member = r.member; keep(); if (was !== JSON.stringify(r.member) && /^#\/(today|me)?$/.test(location.hash)) draw(); }
+    if (r.result === 'ok') { sendMine(); const was = JSON.stringify(S.member); S.member = r.member; keep(); if (was !== JSON.stringify(r.member) && /^#\/(today|me)?$/.test(location.hash)) draw(); }
     else if (r.result === 'out') { letOut(); L = { at: 'id', id: '', why: 'again' }; go('#/login'); }      // logged in with a code somewhere else, or the email was changed
   } catch (e) { /* no internet: everything on this phone still works */ }
 }
@@ -740,6 +851,7 @@ const ripple = `<svg class="ripple" viewBox="0 0 360 360" role="img" aria-label=
 const icon = { today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
   learn: '<svg viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 6.900 4 3 4.200v14.300c3.900-.2 7 .4 9 2 2-1.600 5.100-2.200 9-2V4.200c-3.900-.2-7 .4-9 2zM12 6.200v14.300"/></svg>',
   share: '<svg viewBox="0 0 24 24"><circle cx="8" cy="8.200" r="3.200"/><path d="M2.500 19.500c.4-3.600 2.500-5.600 5.500-5.600s5.100 2 5.500 5.600"/><circle cx="17" cy="9.600" r="2.500"/><path d="M15.800 14.600c3-.6 5.300 1.200 5.700 4.400"/></svg>',
+  mine: '<svg viewBox="0 0 24 24"><path d="M9.300 17.800h5.400M10 20.800h4M12 3a6.300 6.300 0 0 0-3.700 11.400c.6.5 1 1.200 1 2v1.400h5.400v-1.400c0-.8.4-1.500 1-2A6.300 6.300 0 0 0 12 3z"/></svg>',
   me: '<svg viewBox="0 0 24 24"><rect x="2.800" y="5" width="18.400" height="14" rx="2.600"/><circle cx="8.400" cy="11" r="2.100"/><path d="M5.400 16c.4-1.600 1.500-2.500 3-2.500s2.600.9 3 2.500M14.500 10h4M14.500 13.500h4"/></svg>' };
 
 /* ---------- small helpers ---------- */
@@ -761,17 +873,55 @@ function save(blob, name) { const a = document.createElement('a'); a.href = URL.
 const picture = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 const base64 = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="786" '));
 
+/* ---------- the short film: a wide cover, and after the touch the whole upright film. It never plays by itself ---------- */
+const filmBox = () => `<div class="clip"><button class="cover" style="background-image:url('${C.cover}')"><i aria-hidden="true"></i><b>${F.what.film}</b><span>${F.what.long}</span></button></div>`;
+const wireFilm = () => { const b = $('.clip .cover'); if (b) b.onclick = () => {
+  const box = b.parentNode, v = document.createElement('video'); try { speechSynthesis.cancel(); } catch (e) {}
+  Object.assign(v, { src: C.short, controls: true, playsInline: true }); v.onended = () => { if (document.fullscreenElement) quiet(document.exitFullscreen()); box.classList.remove('on'); box.replaceChildren(b); };
+  box.classList.add('on'); box.replaceChildren(v); quiet(Promise.resolve(v.play())); v.focus({ preventScroll: true }); box.scrollIntoView({ block: 'center' }); }; };
+
+/* ---------- the survey: how safe do you feel? ----------
+   S.survey = { a: the answers, 1 very worried, 2 a little, 3 safe; seen: the result was opened; later: not now, until this moment }. It never leaves the phone. */
+const V = F.survey, sv = () => S.survey || { a: [] }, ready = () => sv().a.length >= V.q.length;
+function survey(turned) {
+  const e = $('#sv'); if (!e) return; const a = sv().a, n = a.length;
+  if (ready()) { const [t, p, b] = S.member ? V.mine : V.ready; e.innerHTML = `<div data-read><h2 tabindex="-1">${t}<i hidden>. </i></h2><p>${p}</p></div><a class="btn wide" href="${S.member ? '#/safe' : '#/login'}">${b}</a><button class="text" id="svb">Change my last answer</button>`; }
+  else { const q = V.q[n]; e.innerHTML = `<div class="dots" role="img" aria-label="Question ${n + 1} of ${V.q.length}">${V.q.map((_, x) => `<i class="${x <= n ? 'on' : ''}"></i>`).join('')}</div>
+   <div class="sq" data-read><p class="about">${V.ask}</p><h2 tabindex="-1">${q.q}<i hidden> </i></h2><p>${q.s}</p></div>
+   <div class="ans">${V.a.map((t, x) => `<button data-v="${x + 1}">${t}</button>`).join('')}</div><div class="foot2">${n ? '<button class="text" id="svb">Back</button>' : '<span></span>'}<small>${n + 1} of ${V.q.length}</small></div>`; }
+  e.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.disabled) return; e.querySelectorAll('[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.disabled = true; });
+    S.survey = { a: a.concat(+b.dataset.v) }; keep(); setTimeout(() => { if (e.isConnected) survey(1); }, 190); });
+  const b = $('#svb', e); if (b) b.onclick = () => { S.survey = { a: a.slice(0, -1) }; keep(); survey(1); };
+  if (turned) { try { speechSynthesis.cancel(); } catch (x) {} const h = $('h2', e); h.focus({ preventScroll: true }); const r = e.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight && r.top > 90) e.scrollIntoView({ block: 'start' }); }
+}
+const surveyCard = () => ready() ? sv().seen ? '' : '<div class="card svy" id="sv"></div>' : sv().later > Date.now() ? '' : `<div class="stack" style="gap:4px"><div class="card svy" id="sv"></div><button class="text" id="svl">Ask me tomorrow</button></div>`;
+const COUNT = ['', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things', 'Six things', 'Seven things'];
+function safe_() {
+  if (!ready()) return go('#/today'); const a = sv().a; if (!sv().seen) { S.survey.seen = today(); keep(); }
+  const of = v => V.q.map((q, i) => i).filter(i => a[i] === v), very = of(1), some = of(2), fine = of(3), c = lastCheck();
+  const head = very.length === V.q.length ? 'All of this worries you.' : very.length === 1 ? `${V.q[very[0]].n} worries you most.`.replace('Work and income worries', 'Work and income worry') : very.length ? `${COUNT[very.length]} worry you most.` : some.length ? 'You feel quite safe, with some small worries.' : 'You feel safe.';
+  const [t, p, b1, b2] = V.planks, one = i => `<div data-read><p class="h"><b>${V.q[i].n}<i hidden>. </i></b><span class="w${a[i] === 1 ? 0 : 2}">${V.a[a[i] - 1]}<i hidden>. </i></span></p><p>${V.q[i].do}</p><p class="pl">Your plank: ${T[V.q[i].w].name}</p></div>`;
+  root.innerHTML = `<div class="full"><div class="wrap narrow res">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}
+  <div class="in"><h1 tabindex="-1">${head}</h1><div class="why" data-read>${very.length > 5 ? `<p class="said">${V.heavy}</p>` : ''}<p>${very.length + some.length ? V.why : V.calm}</p></div></div>
+  <div class="stack" style="margin-top:1.3rem">${very.length === V.q.length ? HELP : ''}${very.length + some.length ? `<div class="card rest"><h2>What you can do</h2>${very.concat(some).map(one).join('')}${fine.length ? `<p class="same">You feel safe about: ${fine.map(i => V.q[i].n.toLowerCase()).join(', ')}.</p>` : ''}</div>` : ''}
+   <div class="card step"><div data-read><h2>${t}<i hidden>. </i></h2><p>${p}</p></div><div style="margin:0 0 1.1rem">${boat({ dark: true })}</div><a class="btn wide" href="#/${c ? 'result' : 'five'}">${c ? b2 : b1}</a></div>
+   <a class="btn line wide" href="#/today">Go to my page</a><button class="text" id="svn">Answer the survey again</button></div>
+  <p class="muted" style="margin-top:1rem;font-size:.93rem">${V.stay}</p></div></div>`;
+  $('#svn').onclick = () => { S.survey = { a: [] }; keep(); go('#/today'); };
+}
+
 /* ---------- the public page ---------- */
 function home() {
   if (S.member) return go('#/today');
   const start = '<a class="btn" href="#/five">Start the ten questions</a>';
   root.innerHTML = `
 <header class="hero dark"><div class="wrap">${topbar('<button data-go="#/login">Log in</button>')}
- <div class="grid"><div><h1>We <nobr>future-proof</nobr> our phones. <span>Who is<br class="p"> <nobr>future-proofing</nobr><br> our lives?</span></h1>
-  <p class="lead">Ten simple questions show you which part of your own life needs you first. Then you mend it, one small step a day.</p>
-  <div class="row">${start}${C.film ? '<a class="btn line" href="#/film">Watch the film</a>' : ''}</div>
-  <p class="small">Two minutes. Free. No login needed.</p></div>
-  <div>${boat({ dark: true, w: 1 })}</div></div></div>${water}</header>
+ <div class="grid"><div><h1>${F.what.t}</h1>
+  <div class="lead" data-read>${F.what.p.map(p => `<p>${p}</p>`).join('')}</div></div>
+  <div>${filmBox()}</div></div></div>${water}</header>
+
+<section class="svs"><div class="wrap narrow"><div data-read><h2>${V.t}<i hidden> </i></h2><p class="muted">${V.p}</p></div>
+ <div class="card svy" id="sv"></div><p class="muted" style="margin-top:.8rem;font-size:.95rem">${V.stay}</p></div></section>
 
 <section class="story"><div class="wrap narrow"><h2>The bridge nobody talked about</h2>
  <div data-read><p>A family once lived beside a wide river. They built boats, as their grandfathers had. Everybody needed them, so they felt like kings.</p>
@@ -781,6 +931,7 @@ function home() {
  <p class="turn">Feeling safe and being safe are two different things.</p></div></section>
 
 <section style="padding-top:0"><div class="wrap"><h2>Five things worth protecting</h2><p class="muted" style="max-width:38rem">Think of your life as a boat with five planks. If one is weak, the other four cannot keep you dry.</p>
+ <div class="boat1">${boat({ w: 1 })}</div><div class="row">${start}${C.film ? '<a class="text" href="#/film">Watch the longer film</a>' : ''}</div><p class="muted" style="margin-top:.6rem">Two minutes. Free. No login needed.</p>
  <div class="five">${T.map(t => `<div class="plank" data-read><h3>${t.name}<i hidden>. </i></h3><p class="feel">“${t.feel}”</p><dl><div><dt>What you build here<i hidden>: </i></dt><dd>${t.build}</dd></div><div><dt>What it gives to others<i hidden>: </i></dt><dd>${t.others}</dd></div></dl></div>`).join('')}</div></div></section>
 
 <section class="dark"><div class="wrap"><h2>We do not ask you to subscribe. We ask you to volunteer.</h2>
@@ -796,7 +947,7 @@ function home() {
 <section style="padding-top:0"><div class="wrap narrow founder"><img src="${C.founder}" alt="Omjai Venkat" width="118" height="118" onerror="this.remove()"><div data-read><blockquote>“I’m not a guru, and I won’t pretend to be. I learned these things the hard way, and I’d give anything to have known them sooner. That’s why this is free.”</blockquote><p>Omjai Venkat, founder of Future Proofing Lifestyle</p></div></div></section>
 
 <section class="dark close"><div class="wrap narrow"><div data-read><h2>Start with yourself. Then help one more family.</h2><p style="color:#D5DEE8;margin:0 auto 1.4rem;max-width:30rem">Answer the ten questions honestly. Tonight, ask someone you love the same ten.</p></div>${start}</div></section>
-${foot()}`;
+${foot()}`; wireFilm(); survey();
 }
 const foot = () => `<footer><div class="wrap"><p style="margin-bottom:.7rem">${F.line}</p><a href="${C.privacy}" target="_blank" rel="noopener">Privacy</a><a href="${C.site}/terms.html" target="_blank" rel="noopener">Terms</a><a href="${C.site}/contact.html" target="_blank" rel="noopener">Contact</a><a href="#/delete">Delete my account</a></div></footer>`;
 
@@ -818,7 +969,7 @@ function five(n) {
   });
 }
 const low = c => c.q ? c.q[0] === 1 && c.q[8] === 1 : c.a[0] === 1 && c.a[4] === 1;      // not happy, and the day feels empty: a kind word instead of a list of weak planks
-const careCard = c => low(c) ? `<div class="card care"><h2>Please do not carry it alone</h2><p>If life feels too heavy at the moment, talk to someone you trust today. In India you can call Tele-MANAS on 14416, free, day or night. In other countries, findahelpline.com will show you a number.</p></div>` : '';
+const HELP = `<div class="card care"><h2>Please do not carry it alone</h2><p>If life feels too heavy at the moment, talk to someone you trust today. In India you can call Tele-MANAS on 14416, free, day or night. In other countries, findahelpline.com will show you a number.</p></div>`, careCard = c => low(c) ? HELP : '';
 function result() {
   const c = lastCheck(); if (!c) return go('#/five');
   const w = first(c), all = strong(c), own = c.w >= 0, m = mark(c.a[w]), old = S.checks[S.checks.length - 2], day = c.from > today() ? c.from : today(), s = stepOf(day);
@@ -862,9 +1013,9 @@ function login() {
   const page = html => { root.innerHTML = `<div class="full"><div class="door in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}${html}</div></div>`; };
   if (v === 'id') {
     comeNear();
-    const it = phone ? 'phone' : 'computer', [title, lead] = { again: ['Please log in once more', `We send a code to your email, once. Everything you did on this ${it} is still here.`],
+    const it = phone ? 'phone' : 'computer', [title, lead] = { again: ['Please log in once more', `We send you a code, once. Everything you did on this ${it} is still here.`],
       gone: ['One more step', `This ${it} is empty now. But your login had ended, so your account may still be in our register. Log in once more, and then choose Delete. If we find no account, it is deleted already.`],
-      del: ['Log in once more', 'Then we know it is you. We send a code to your email, and after that we ask whether you really want to delete your account.'] }[L.why] || ['Your email or mobile number', `New or not, everyone uses this one box. We ask once on this ${it}, and then we remember you.`];
+      del: ['Log in once more', 'Then we know it is you. We send you a code, and after that we ask whether you really want to delete your account.'] }[L.why] || [ready() && !sv().seen ? 'Log in to see your result' : 'Your email or mobile number', `New or not, everyone uses this one box. We ask once on this ${it}, and then we remember you.`];
     page(`<h1 tabindex="-1">${title}</h1><p class="lead">${lead}</p>
      <form id="f" novalidate><label for="id" class="hp">Email or mobile number</label><input type="text" id="id" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Email or mobile number" value="${esc(L.id)}">${bad}<button class="btn wide">Continue</button></form>`);
     act(async () => {
@@ -873,15 +1024,34 @@ function login() {
       if (L.then && (!r || r.at === 'new')) throw r ? 'We have no account with this. It is deleted already, or you joined with another email.' : net;      // somebody who wants to delete is never asked to join
       if (r && r.at) { Object.assign(L, r); return login(); } if (r && r.err !== net) throw r.err; if (navigator.onLine === false) throw net;
       Object.assign(L, { at: 'new', rush: 1 }); login();       // the register is too busy to look: a new person does not wait for it
-      quiet(q.then(a => { if (a.at === 'code' && L.rush && L.at === 'new' && L.id === id && !S.wait && !S.member) { Object.assign(L, a, { rush: 0 }); login(); } }));
+      quiet(q.then(a => { if (/code|sms|wa/.test(a.at) && L.rush && L.at === 'new' && L.id === id && !S.wait && !S.member) { Object.assign(L, a, { rush: 0 }); login(); } }));
     });
   }
+  if (v === 'wa') {                                         // WhatsApp is possible. It writes only to people who agreed, so the person presses the button first
+    page(`<h1 tabindex="-1">Welcome back</h1><p class="lead">We can send your code by WhatsApp to <b class="num">${esc(L.to)}</b>.</p>
+     <form id="f" novalidate>${bad}<button class="btn wide">Send it by WhatsApp</button></form>
+     <div class="row" style="justify-content:space-between;margin-top:.6rem">${L.mail ? '<button class="text" id="bymail">By email instead</button>' : ''}<button class="text" id="chg">Another number</button></div>
+     <p class="muted" style="margin-top:.9rem;font-size:.93rem">You get only this code. Zoho and WhatsApp carry it for us, and they get your number for this. <a href="${C.privacy}" target="_blank" rel="noopener">Privacy</a></p>`);
+    const go = async by => { const r = await open(L.id, by); if (r.err) throw r.err; Object.assign(L, r); login(); };
+    $('#chg').onclick = () => { L.at = 'id'; login(); }; if ($('#bymail')) $('#bymail').onclick = async e => { e.target.disabled = true; try { await go('mail'); } catch (x) { L.err = typeof x === 'string' ? x : net; login(); } };
+    act(() => go('wa'));
+  }
+  if (v === 'sms') {                                        // an SMS is possible. Google sends it, so the person says yes first
+    page(`<h1 tabindex="-1">Welcome back</h1><p class="lead">We can send your code by SMS to <b class="num">${esc(L.to)}</b>.</p>
+     <form id="f" novalidate>${bad}<button class="btn wide">Send me the SMS</button></form>
+     <div class="row" style="justify-content:space-between;margin-top:.6rem">${L.mail ? '<button class="text" id="bymail">By email instead</button>' : ''}<button class="text" id="chg">Another number</button></div>
+     <p class="muted" style="margin-top:.9rem;font-size:.93rem">Google sends this SMS for us, after a short check that you are not a robot. It gets your number for this, and may keep it to stop misuse. The normal rates of your phone plan apply; receiving an SMS is usually free. <a href="${C.privacy}" target="_blank" rel="noopener">Privacy</a></p>`);
+    const go = async by => { const r = await open(L.id, by); if (r.err) throw r.err; Object.assign(L, r); login(); };
+    $('#chg').onclick = () => { L.at = 'id'; login(); }; if ($('#bymail')) $('#bymail').onclick = async e => { e.target.disabled = true; try { await go('mail'); } catch (x) { L.err = typeof x === 'string' ? x : net; login(); } };
+    act(async () => { const proof = await human(L.site); if (proof !== null) await go(proof || 'mail'); });          // the check does not work here? Then the email
+  }
   if (v === 'code') {
-    page(`<h1 tabindex="-1">Welcome back</h1><p class="lead">We sent a six-digit code to <b>${esc(L.to)}</b>. If you do not see it, look in the spam folder too.</p>
+    const wa = L.by === 'wa', sms = wa || L.by === 'sms', why = { first: 'This first time your code comes by email, so that we know this number is yours. Next time it can come to your phone. ', often: 'You had three codes by WhatsApp today, so this one comes by email. ', full: 'We cannot send more codes to phones today, so yours comes by email. ', twice: 'You had two SMS today, so this code comes by email. ' }[L.why] || '';
+    page(`<h1 tabindex="-1">Welcome back</h1><p class="lead">${sms ? `We sent a six-digit code by ${wa ? 'WhatsApp' : 'SMS'} to <b class="num">${esc(L.to)}</b>. It can take a minute.` : `${why}We sent a six-digit code to ${isMail(L.id) ? '' : 'your email, '}<b>${esc(L.to)}</b>${isMail(L.id) || why ? '' : ', not by SMS'}. If you do not see it, look in the spam folder too.`}</p>
      <form id="f" novalidate><label for="code">Your code</label><input type="text" class="code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7">${bad}<button class="btn wide">Open my page</button></form>
-     <div class="row" style="justify-content:space-between;margin-top:.6rem"><button class="text" id="again" disabled>Send it again</button><button class="text" id="chg">Use another email or number</button></div>`);
-    let left = L.wait || 45; const ag = $('#again'), tick = () => { if (!ag.isConnected) return; ag.disabled = left > 0; ag.textContent = left > 0 ? `Send it again in ${left}` : 'Send it again'; if (left-- > 0) setTimeout(tick, 1000); }; tick();
-    ag.onclick = async () => { ag.disabled = true; try { const r = await open(L.id); if (r.at) { Object.assign(L, r); toast('A new code is on its way.'); } else L.err = r.err; } catch (e) { L.err = net; } login(); };
+     <div class="row" style="justify-content:space-between;margin-top:.6rem">${sms ? L.mail ? '<button class="text" id="bymail">By email instead</button>' : '' : '<button class="text" id="again" disabled>Send it again</button>'}<button class="text" id="chg">${sms ? 'Another number' : 'Use another email or number'}</button></div>`);
+    const more = async b => { b.disabled = true; try { const r = await open(L.id, 'mail'); if (r.at) { Object.assign(L, r); toast(wa ? 'A new code comes by email. The one from WhatsApp does not count any more.' : 'A new code is on its way.'); } else L.err = r.err; } catch (e) { L.err = net; } login(); }; if ($('#bymail')) $('#bymail').onclick = e => more(e.target);
+    if (!sms) { let left = L.wait || 45; const ag = $('#again'), tick = () => { if (!ag.isConnected) return; ag.disabled = left > 0; ag.textContent = left > 0 ? `Send it again in ${left}` : 'Send it again'; if (left-- > 0) setTimeout(tick, 1000); }; tick(); ag.onclick = () => more(ag); }
     $('#chg').onclick = () => { L.at = 'id'; login(); };
     $('#code').oninput = e => { if (e.target.value.replace(/\D/g, '').length === 6) $('#f').requestSubmit(); };
     act(async () => {
@@ -918,33 +1088,59 @@ function login() {
   }
 }
 const net = 'We could not reach our register. Please check your internet, and try again.';
-function enter(member, token, to) { const then = L.then; letIn(member, token); L = { at: 'id', id: '' }; location.replace(then || to); }
+function enter(member, token, to) { const then = L.then; letIn(member, token); L = { at: 'id', id: '' }; location.replace(then || (to === '#/today' && ready() && !sv().seen ? '#/safe' : to)); }
 function act(fn) { $('#f').onsubmit = async e => { e.preventDefault(); const b = $('#f button.btn'), t = b.textContent; if (b.disabled) return; b.disabled = true; b.textContent = 'One moment…'; write($('#err'), ''); try { await fn(); } catch (x) { const m = $('#err'); if (m) write(m, typeof x === 'string' ? x : net); } if (b.isConnected) { b.disabled = false; b.textContent = t; } }; }
-async function open(id) {
-  const r = await send({ action: 'start', id });
-  if (r.result === 'code') return { at: 'code', to: r.to, wait: r.wait }; if (r.result === 'new') return { at: 'new' };
+/* a code by SMS is possible for an Indian mobile number: written with +91, or typed on a phone that stands in India. The register decides. It has ten free SMS a day, and only for people it knows */
+const smsHere = id => !isMail(id) && (/^\s*(\+|00)\s*91/.test(id) || !/^\s*(\+|00)/.test(id) && /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone));
+async function open(id, by) {                                // by: 'mail' = not by SMS. A long word = the proof of the robot check
+  const r = await send({ action: 'start', id, ...(by === 'mail' || !smsHere(id) ? {} : by === 'wa' ? { wa: 2 } : by ? { sms: 1, human: by } : { sms: 1, wa: 1 }) }), as = { to: r.to, wait: r.wait, by: r.by || '', why: r.why || '', mail: r.mail || '' };
+  if (r.result === 'offer') return { ...as, at: 'wa' }; if (r.result === 'human') return { ...as, at: 'sms', site: r.site }; if (r.result === 'code') return { ...as, at: 'code' }; if (r.result === 'new') return { at: 'new' };
   return { err: { invalid: 'Please check it. We need an email, or a mobile number.', many: 'More than one member uses this number. Please type your email.', later: 'You have asked for many codes. Please wait an hour, and try again.', busy: 'We have sent all of today’s emails. Please try again tomorrow morning.', nomail: 'We have no email for this number. Please type your email.' }[r.result] || net };
 }
 
+/* Google's robot check stands on a page of our website (person.html), and opens in a frame over the whole window. So Google's program never runs inside the app, and the check works in the Android app too, because Google accepts it only from our website.
+   Back comes the proof; '' when the check does not work here, then the code goes by email; null when the person steps back */
+const human = site => window.FPL_TRY ? window.FPL_TRY.human() : new Promise(done => {
+  let proof = null; const d = sheet(`<iframe title="Robot check" src="${android ? C.site + '/app/' : ''}person.html#k=${encodeURIComponent(site)}"></iframe><button class="btn line" id="nochk">${L.mail ? 'By email instead' : 'Go back'}</button>`), f = $('iframe', d);
+  const end = v => { proof = v; d.close(); }, t = setTimeout(() => end(''), 15000), hear = e => { const m = e.source === f.contentWindow && [location.origin, C.site].includes(e.origin) && e.data; if (!m || m.fpl !== 'person') return; clearTimeout(t); if (m.proof) end(String(m.proof)); else if (m.failed) end(''); else if (m.back) d.close(); };      // not one word in fifteen seconds: it is blocked here
+  d.className = 'check'; addEventListener('message', hear); d.addEventListener('close', () => { clearTimeout(t); removeEventListener('message', hear); done(proof); }); $('#nochk', d).onclick = () => L.mail ? end('') : d.close();
+});
+
 /* ---------- on the home screen ---------- */
-const draws = { share: '<path d="M12 15.200V3.200M8.200 6.900 12 3.100l3.800 3.800M8.200 10H5.400v11h13.200V10h-2.800"/>', dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.600"/>', menu: '<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.600"/>', install: '<path d="M12.500 4.500H3V17h18v-3.500M8.500 20.500h7M17.500 3v7.500M14.300 7.500l3.200 3.200 3.200-3.200"/>', bell: '<path d="M6 10.500a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4s2-1.500 2-6.500zM10 20.300a2.200 2.200 0 0 0 4 0"/>' };
+const draws = { share: '<path d="M12 15.200V3.200M8.200 6.900 12 3.100l3.800 3.800M8.200 10H5.400v11h13.200V10h-2.800"/>', dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.600"/>', menu: '<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.600"/>', star: '<path d="M12 3.600l2.600 5.300 5.800.850-4.200 4.100 1 5.800L12 16.900l-5.200 2.750 1-5.800-4.200-4.100 5.800-.850z"/>', install: '<path d="M12.500 4.500H3V17h18v-3.500M8.500 20.500h7M17.500 3v7.500M14.300 7.500l3.200 3.200 3.200-3.200"/>', bell: '<path d="M6 10.500a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4s2-1.500 2-6.500zM10 20.300a2.200 2.200 0 0 0 4 0"/>' };
 const sign = k => `<svg class="sign" viewBox="0 0 24 24" aria-hidden="true">${draws[k]}</svg>`, list = l => `<ol class="steps">${l.map(t => `<li>${t.replace(/ \[(\w+)\]/g, (x, k) => '&nbsp;' + sign(k))}</li>`).join('')}</ol>`;
 const alone = () => android || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;      // opened from the home screen already
 let install = null;                                         // Chrome and its relatives hand over their own window: one touch instead of three
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; homeCard(); });
-window.addEventListener('appinstalled', () => atHome());
+let asking = false; window.addEventListener('appinstalled', () => { if (!asking) atHome(); });      // installed from the menu of the browser
 const atHome = () => { S.home = { n: 9 }; keep(); homeCard(); };
 /* The card on Today. "Not now" gives two weeks of peace, a second "Not now" is for good. The button under Me always stays. */
 function homeCard() {
-  const e = $('#home'); if (!e) return; const h = S.home || { n: 0, t: 0 }, show = lastCheck() && !alone() && (phone || install || window.FPL_TRY) && h.n < 2 && !(h.t > Date.now()), [t, p, b] = F.home[phone ? 'phone' : 'computer'];
+  const e = $('#home'); if (!e) return; const h = S.home || { n: 0, t: 0 }, show = !alone() && (phone || install || window.FPL_TRY) && h.n < 2 && !(h.t > Date.now()), [t, p, b] = F.home[phone ? 'phone' : 'computer'];
   e.hidden = !show; if (!show) return e.replaceChildren(); if (e.firstChild) return;
   e.innerHTML = `<div class="card keep"><img src="${EMBLEM}" alt=""><div data-read><h2>${t}<i hidden>. </i></h2><p class="muted">${p}</p></div><div class="row"><button class="btn navy" id="put">${b}</button><button class="text" id="nohome">Not now</button></div></div>`;
   $('#put').onclick = toHome; $('#nohome').onclick = () => { S.home = { n: h.n + 1, t: Date.now() + 14 * 864e5 }; keep(); homeCard(); };
 }
-function toHome() {
-  if (install) { const i = install; install = null; quiet(Promise.resolve(i.prompt())); return quiet(i.userChoice.then(r => { if (r.outcome === 'accepted') atHome(); })); }
+/* A quick finger can be faster than Chrome: then wait a moment for its window. */
+const offer = () => new Promise(r => { const t = setTimeout(r, 1500); window.addEventListener('beforeinstallprompt', () => { clearTimeout(t); r(); }, { once: true }); });
+async function toHome(ev) {
+  const b = ev && ev.currentTarget, t = b && b.textContent;
+  if (!install && device === 'android' && !inside) { if (b) { b.disabled = true; b.textContent = 'One moment…'; } await offer(); if (b) { b.disabled = false; b.textContent = t; } }
+  if (!install) return steps(); const i = install; install = null; asking = true; quiet(Promise.resolve(i.prompt()));
+  quiet(i.userChoice.then(r => { if (r.outcome === 'accepted' && phone) return almost(); asking = false; if (r.outcome === 'accepted') atHome(); }));
+}
+/* On a phone, "Install" is often not the end: Android asks a second time, and some phones put a new app only into the list of all apps. So the card stays until the person says that it is there, or opens it from there (seen on the virtual phone, 28 Dec 2026). */
+function almost() {
+  const w = F.home.after; sheet(`<div data-read><h2>${w.t}<i hidden>. </i></h2>${list(w.l)}</div><button class="btn wide" id="yes">${F.home.yes}</button><button class="btn line wide" id="no">${w.no}</button>`, d => { $('#yes', d).onclick = () => { asking = false; d.close(); atHome(); toast(F.home.done); }; $('#no', d).onclick = () => { asking = false; d.close(); steps(); }; });
+}
+function steps() {
   const w = F.home[inside ? 'inside' : device];
-  sheet(`<div data-read><h2>${w.t}<i hidden>. </i></h2>${w.p ? `<p>${w.p}</p>` : list(w.l)}${w.n ? `<p class="muted">${w.n}</p>` : ''}</div>${inside ? '' : `<button class="btn wide" id="yes">${F.home.yes}</button>`}<button class="btn line wide" data-x>Close</button>`, d => { const y = $('#yes', d); if (y) y.onclick = () => { d.close(); atHome(); toast(F.home.done); }; });
+  sheet(`<div data-read><h2>${w.t}<i hidden>. </i></h2>${w.p ? `<p>${w.p}</p>` : list(w.l)}${w.n ? `<p class="muted">${w.n}</p>` : ''}</div>${inside ? '' : `<button class="btn wide" id="yes">${F.home.yes}</button>`}<button class="btn line wide" ${w.no ? 'id="no"' : 'data-x'}>${w.no || 'Close'}</button>`, d => { const y = $('#yes', d), n = $('#no', d); if (y) y.onclick = () => { d.close(); atHome(); toast(F.home.done); }; if (n) n.onclick = () => { d.close(); light(); }; });
+}
+/* Light phones (Android Go): their home screen takes no icon from a browser. Then Chrome offers nothing, and the line is missing in its menu too (Omjai's Lava; seen on the virtual phone with such a home screen, 28 Dec 2026). So say it openly, show what works there, and do not ask again. */
+function light() {
+  const w = F.home.light; S.home = { n: 9 }; keep(); homeCard();
+  sheet(`<div data-read><h2>${w.t}<i hidden>. </i></h2><p>${w.p}</p>${list(w.l)}</div>${S.remind ? '' : `<button class="btn wide" id="rm">${F.remind.ask}</button>`}<button class="btn line wide" data-x>Close</button>`, d => { const r = $('#rm', d); if (r) r.onclick = () => { d.close(); remind(); }; });
 }
 
 /* ---------- the daily reminder ----------
@@ -977,11 +1173,11 @@ function remind() {
 }
 
 /* ---------- the member's pages ---------- */
-const tabs = on => `<nav class="tabs" aria-label="Pages">${[['today', 'Today'], ['learn', 'Learn'], ['share', 'Share'], ['me', 'Me']].map(([k, n]) => `<a href="#/${k}" class="${k === on ? 'on' : ''}"${k === on ? ' aria-current="page"' : ''}>${icon[k]}${n}</a>`).join('')}</nav>`;
+const tabs = on => `<nav class="tabs" aria-label="Pages">${[['today', 'Today'], ['learn', 'Learn'], ['mine', 'Solutions'], ['share', 'Share'], ['me', 'Me']].map(([k, n]) => `<a href="#/${k}" class="${k === on ? 'on' : ''}"${k === on ? ' aria-current="page"' : ''}>${icon[k]}${n}</a>`).join('')}</nav>`;
 const member = (tab, head, body) => { root.innerHTML = `<div class="mem">${tabs(tab)}<div class="hello ${tab === 'today' ? '' : 'short'}"><div class="wrap">${topbar()}${head}</div></div><div class="wrap ${tab === 'today' ? 'up' : ''}" style="${tab === 'today' ? '' : 'padding-top:18px'}">${body}</div></div>`; };
 function hello() {
   root.innerHTML = `<div class="full"><div class="wrap narrow res in">${topbar().replace('class="top"', 'class="top" style="color:var(--navy)"')}<h1 tabindex="-1">You are in, ${esc(S.member.name.split(' ')[0])}.</h1>${known() || `<p style="font-size:1.1rem;margin-bottom:1.2rem">${S.member.id ? `Your number is ${esc(S.member.id)}. It is yours for life. It also comes to your email.` : 'Many people are joining at this moment. Your number is on its way, and it appears here by itself. You can already begin.'}</p>`}<div id="idc"></div>
-  <div class="stack" style="margin-top:1.3rem"><a class="btn wide" href="#/${lastCheck() ? 'today' : 'five'}">${lastCheck() ? 'Take my first small step' : 'Start with the ten questions'}</a></div></div></div>`; card('#idc'); wireKnown();
+  <div class="stack" style="margin-top:1.3rem">${ready() && !sv().seen ? `<a class="btn wide" href="#/safe">${V.mine[2]}</a>` : `<a class="btn wide" href="#/${lastCheck() ? 'today' : 'five'}">${lastCheck() ? 'Take my first small step' : 'Start with the ten questions'}</a>`}</div></div></div>`; card('#idc'); wireKnown();
 }
 function week() {
   const n = new Date(), m = new Date(n); m.setDate(n.getDate() - (n.getDay() + 6) % 7); let done = 0;
@@ -992,16 +1188,17 @@ const cheer = ['Good. One plank is a little stronger.', 'Done. Nobody saw it, an
 function todayPage() {
   const m = S.member, lv = F.levels[m.level] || F.levels.volunteer, c = lastCheck(), nl = F.lessons.findIndex((_, i) => !S.lessons.includes(i)), d = today();
   const due = c && (Date.now() - new Date(c.d + 'T12:00').getTime()) / 864e5 >= 28;
-  let step = `<div class="card step"><h2>Start with the ten questions</h2><p>They take two minutes. Then we know which small step to give you first.</p><a class="btn" href="#/five">Start</a></div>`;
+  let step = `<div class="card step"><h2>Start with the ten questions</h2><p>They take two minutes. Then you get your first small step, and a daily reminder if you like.</p><a class="btn" href="#/five">Start</a></div>`;
   if (c) { const s = stepOf(d), ok = S.done[d]; step = `<div class="card step"><div data-read><span class="tag">Today’s small step, for ${s.name.toLowerCase()}<i hidden>. </i></span><h2>${s.text}</h2><p>${s.why}</p></div>${ok ? `<p class="did" style="margin:0;color:var(--gold)">${cheer[Object.keys(S.done).length % cheer.length]}</p>` : `<div class="row"><button class="btn" id="did">I did it</button><button class="text" id="oth">Show me another</button></div>`}${week()}${bell()}</div>`; }
   const nx = lv.next && F.next[lv.next], showNext = nx && !(S.later && S.later[lv.next] > Date.now());
-  member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>${S.wait ? '<p class="soon">Your number is on its way.</p>' : ''}`, `<div class="cols"><div class="stack">${known()}${step}<div id="home" hidden></div>
+  member('today', `<h1 tabindex="-1">${lv.hello}</h1><p class="who">${esc(m.name)}</p>${S.wait ? '<p class="soon">Your number is on its way.</p>' : ''}`, `<div class="cols"><div class="stack">${known()}${surveyCard()}${step}<div id="home" hidden></div>${S.mine && S.mine.ok ? '' : `<div class="card" data-read><h2>${M.card[0]}<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">${M.card[1]}</p><a class="btn navy" href="#/mine">${M.card[2]}</a></div>`}
    ${nl >= 0 ? `<div class="card" data-read><span class="tag">Lesson ${nl + 1} of 9, one minute<i hidden>. </i></span><h2>${F.lessons[nl].t}<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">${F.lessons[nl].s}</p><a class="btn navy" href="#/learn/${nl + 1}">Open the lesson</a></div>` : `<div class="card" data-read><h2>You have finished all nine lessons<i hidden>. </i></h2><p>${m.level === 'volunteer' ? 'You are welcome to try the Friends and Family membership for free.' + (C.community && !android ? '' : ' Write to us, and we will send you the link.') : 'Come to the next Tuesday session, and bring one question.'}</p>${C.community && !android && m.level === 'volunteer' ? `<a class="btn navy" style="margin-top:1rem" href="${C.community}" target="_blank" rel="noopener">Try it for free</a>` : ''}</div>`}
   </div><div class="stack">
    ${c ? `<div class="card"><h2>${due ? 'It is time to look again' : 'My five planks'}</h2>${due ? '<p class="muted">Four weeks have passed. See what has changed.</p>' : ''}<div style="margin:.6rem 0">${boat({ a: c.a, w: strong(c) && !(c.w >= 0) ? -1 : first(c) })}</div><div class="row"><a class="${due ? 'btn navy' : 'text'}" href="#/five">Answer the questions again</a><a class="text" href="#/result">See my result</a></div></div>${careCard(c)}` : ''}
    <div class="card" data-read><h2>Ask one person you love<i hidden>. </i></h2><p class="muted" style="margin-bottom:1rem">The same ten questions, at dinner or in a message. That is how one safe home becomes two.</p><a class="btn navy" href="#/share">Choose what to send</a></div>
    ${showNext ? `<div class="card next"><div data-read><span class="tag">If you wish to go further<i hidden>. </i></span><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p></div><div class="row"><button class="btn line" id="more">Tell me more</button><button class="text" id="later">Not now</button></div></div>` : ''}
   </div></div>`);
+  survey(); if ($('#svl')) $('#svl').onclick = () => { const n = new Date(); n.setHours(24, 0, 0, 0); S.survey = Object.assign(sv(), { later: +n }); keep(); draw(); };
   wireKnown(); homeCard(); if ($('#rem')) $('#rem').onclick = remind; if ($('#did')) $('#did').onclick = () => { S.done[d] = 1; keep(); draw(); }; if ($('#oth')) $('#oth').onclick = otherStep;
   if ($('#later')) $('#later').onclick = () => { S.later = S.later || {}; S.later[lv.next] = Date.now() + 30 * 864e5; keep(); draw(); };
   if ($('#more')) $('#more').onclick = () => sheet(`<div data-read><h2>${nx.t}<i hidden>. </i></h2><p>${nx.s}</p><ul>${nx.l.map(x => `<li>${x}<i hidden>. </i></li>`).join('')}</ul>${lv.next === 'ff' ? '<p>As a volunteer, you are welcome to try it for free. No one will push you to go further.</p>' : `<p class="muted">This is a paid membership, and it is optional. Your place as a ${lv.name} stays as it is.</p>`}</div>${lv.next === 'ff' && C.community && !android ? `<a class="btn wide" href="${C.community}" target="_blank" rel="noopener">Try it for free</a>` : '<button class="btn wide" id="int">Email me the details</button>'}<button class="btn line wide" data-x>Close</button>`, dl => {
@@ -1011,8 +1208,27 @@ function todayPage() {
 function learn() {
   const there = new Date(Date.UTC(2027, 0, 5, 13, 30)), local = there.getTimezoneOffset() === -330 ? '' : ` That is ${there.toLocaleDateString('en-GB', { weekday: 'long' })} at ${there.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} where you are.`;
   member('learn', '<h1 tabindex="-1">Learn</h1>', `<div class="cols"><div class="stack">${F.groups.map(([g, a, b]) => `<div class="card"><h2>${g}</h2><ul class="list">${F.lessons.slice(a, b).map((l, i) => `<li><a href="#/learn/${a + i + 1}"><span class="n ${S.lessons.includes(a + i) ? 'ok' : ''}" aria-label="${S.lessons.includes(a + i) ? 'Finished' : 'Lesson ' + (a + i + 1)}">${S.lessons.includes(a + i) ? '✓' : a + i + 1}</span><span><b>${l.t}</b><span>${l.s}</span></span></a></li>`).join('')}</ul></div>`).join('')}</div>
-  <div class="stack"><div class="card" data-read><h2>The live session<i hidden>. </i></h2><p>Rise Again meets every Tuesday at seven in the evening, Indian time.${local} We email you the joining link.</p></div>
+  <div class="stack"><div class="card"><div data-read><h2>What is future proofing?<i hidden> </i></h2>${F.what.p.map(p => `<p>${p}</p>`).join('')}</div>${filmBox()}</div><div class="card" data-read><h2>The live session<i hidden>. </i></h2><p>Rise Again meets every Tuesday at seven in the evening, Indian time.${local} We email you the joining link.</p><div id="rise"></div></div>
   <div class="card" data-read><h2>Our books<i hidden>. </i></h2><p style="margin-bottom:1rem">Free to read or hear. Begin with the first chapter of Hu-Kno-Mi. More chapters are being added.</p><a class="btn navy" href="${C.chapter}" target="_blank" rel="noopener">Open the free chapter</a></div></div></div>`);
+  wireFilm(); riseByWa();
+}
+/* the reminder for Rise Again by WhatsApp. The button appears only when the register can send it. The person shows with a code that the number is theirs, so nobody can sign up a stranger */
+async function riseByWa() {
+  if (!S.token) return; let r; try { r = await send({ action: 'remind', token: S.token }); } catch (e) { return; } const box = $('#rise'); if (!box || r.result !== 'ok') return;
+  box.style.marginTop = '1rem'; box.innerHTML = r.on ? '<p class="did" style="color:var(--navy);font-weight:700">You get a WhatsApp reminder every Tuesday.</p><button class="text" id="rw">Stop the reminder</button>' : '<button class="btn navy" id="rw">Remind me by WhatsApp</button>'; if (window.fplRead) window.fplRead();
+  const fail = 'That did not go through. Please try again.', ask = async (d, b) => { b.disabled = true; try { return await send({ action: 'remind', token: S.token, ...d }); } catch (e) { return {}; } finally { b.disabled = false; } };
+  $('#rw').onclick = async e => {
+    if (r.on) { const a = await ask({ on: false }, e.target); toast(a.result === 'ok' ? 'The reminder is off.' : fail); return a.result === 'ok' && riseByWa(); }
+    sheet('<div data-read><h2>A reminder every Tuesday<i hidden>. </i></h2><p>Before Rise Again you get one WhatsApp message with the joining link. First we send a code to your number, so that we know it is yours. You can stop it here at any time. Zoho and WhatsApp carry it for us.</p></div><button class="btn wide" id="yes">Yes, send me the code</button><button class="btn line wide" data-x>Not now</button>', d => {
+      $('#yes', d).onclick = async e => {
+        const a = await ask({ on: true }, e.target); if (a.result === 'ok') { d.close(); return riseByWa(); }
+        if (a.result !== 'code') { d.close(); return toast({ nomobile: 'We have no Indian mobile number from you.', later: 'We cannot send a code now. Please try again later.' }[a.result] || fail); }
+        d.innerHTML = `<div data-read><h2>Your code<i hidden>. </i></h2><p>We sent a six-digit code by WhatsApp to <b class="num">${esc(a.to)}</b>. It can take a minute.</p></div><form id="rf" novalidate><label for="rc">Your code</label><input type="text" class="code" id="rc" inputmode="numeric" autocomplete="one-time-code" maxlength="7"><div class="err" id="re" role="alert"></div><button class="btn wide">Switch it on</button></form><button class="text" data-x>Close</button>`; $('#rc', d).focus();
+        $('#rf', d).onsubmit = async v => { v.preventDefault(); const code = $('#rc', d).value.replace(/\D/g, ''); if (code.length !== 6) return write($('#re', d), 'The code has six digits.'); const c = await ask({ code }, $('#rf button', d));
+          if (c.result === 'ok') { d.close(); toast('Done. See you on Tuesday.'); return riseByWa(); } write($('#re', d), c.result === 'bad' ? 'This is not the right code. Please check it.' : c.result ? 'This code has ended. Please close this, and ask for a new one.' : fail); };
+      };
+    });
+  };
 }
 function lesson(n) {
   n = Math.max(1, Math.min(9, +n || 1)); const l = F.lessons[n - 1], sec = Math.round((l.s + l.p.join(' ') + l.d).split(/\s+/).length / 145 * 60);
@@ -1043,13 +1259,75 @@ async function idCanvas() {
   g.fillStyle = '#E8B63F'; g.font = '800 58px Manrope, sans-serif'; g.fillText(m.id, 64, 434); g.fillStyle = '#D5DEE8'; g.font = '600 31px "DM Sans", sans-serif'; g.fillText('Happiness, health, wealth, legacy and bliss.', 64, 502); g.fillText('My own life first. Then one more family.', 64, 546); return c;
 }
 async function card(sel) { if (!S.member.id) return; const c = await idCanvas(), e = $(sel); if (e) { const i = new Image(); i.className = 'idc'; i.alt = 'Volunteer card of ' + S.member.name + ', number ' + S.member.id; i.src = c.toDataURL('image/png'); e.replaceChildren(i); } return c; }
+/* ---------- personal solutions ----------
+   S.mine = { a: the touched answers, ask, wish: own words, hurt: 1 to 5, soon, ok: agreed and finished, sent: the register has it, del: the register still has to delete it }.
+   It goes to the register only after a clear yes. No internet: it goes the next time the app is open. */
+const M = F.mine; let sending = null;
+const mineOf = p => ({ a: p.a || {}, ask: p.ask || '', wish: p.wish || '', hurt: p.hurt || 0, soon: p.soon || '', ok: true, sent: true });
+function sendMine() {
+  const m = S.mine; if (!m || !S.token || sending || !(m.del || m.ok && !m.sent)) return sending || Promise.resolve();
+  const was = JSON.stringify(m), token = S.token;
+  return sending = send(m.del ? { action: 'profile', token, clear: true } : { action: 'profile', token, yes: true, a: m.a, ask: m.ask, wish: m.wish, hurt: m.hurt, soon: m.soon }, true).catch(() => null).then(r => {
+    sending = null; if (!r || r.result !== 'ok' || !S.mine || S.token !== token) return; if (JSON.stringify(S.mine) !== was) return sendMine();       // changed in the meantime: once more
+    if (m.del) delete S.mine; else m.sent = true; keep(); if (location.hash === '#/mine' && !$('#mf')) draw(); });
+}
+let asked = '';                                             // on a new phone: does the register know my answers already?
+async function mineBefore() { if (!S.token || S.mine || asked === S.token) return; asked = S.token; let r; try { r = await send({ action: 'profile', token: S.token }); } catch (e) { asked = ''; return; } if (r.result === 'ok' && r.profile && !S.mine) { delete S.asking; S.mine = mineOf(r.profile); keep(); if (/^#\/(mine|today)?$/.test(location.hash)) draw(); } }
+/* One question after the other. The list of questions is made new after every answer, so a question that does not fit never appears (content.js says when). */
+const topicName = (t, a) => t.other && t.other[0](a) ? t.other[1] : t.n, offers = (list, a) => list.filter(x => !x[2] || x[2](a));
+const flow = d => [...M.ask.filter(q => !q.when || q.when(d.a)).map(q => q.k), 'topics', 'own', ...((d.a.topics || d.ask) ? ['hurt', 'soon'] : []), 'wish', 'ok'];
+function fits(d) {                                          // an earlier answer was changed: what no longer fits goes, and what depended on it too
+  for (const q of M.ask) { if (q.when && !q.when(d.a)) { delete d.a[q.k]; continue; } const may = offers(q.a, d.a).map(x => x[0]), v = d.a[q.k]; if (Array.isArray(v)) { d.a[q.k] = v.filter(x => may.includes(x)); if (!d.a[q.k].length) delete d.a[q.k]; } else if (v && !may.includes(v)) delete d.a[q.k]; }
+  if (d.a.topics) { d.a.topics = d.a.topics.filter(c => { const t = M.topics.find(t => t.c === c); return t && (!t.when || t.when(d.a)); }); if (!d.a.topics.length) delete d.a.topics; }
+  if (!d.a.topics && !d.ask) { d.hurt = 0; d.soon = ''; } return d;
+}
+let mineBack = null;                                        // the phone's back button: one question back
+function mine(how) {
+  mineBack = null; const m = S.mine && !S.mine.del ? S.mine : null; if (m && m.ok && how !== 'change') return mineDone(m); if (!m) mineBefore();
+  const w = S.asking = S.asking || { at: 'age', d: fits(JSON.parse(JSON.stringify({ a: {}, ask: '', wish: '', hurt: 0, soon: '', ...(m || {}), ok: undefined, sent: undefined }))) }, d = w.d;
+  member('mine', `<h1 tabindex="-1">${M.t}</h1><p class="soon" style="margin-top:.5rem">${M.p}</p>`, '<form id="mf" class="card narrow" style="margin:0 auto" novalidate></form>');
+  const f = $('#mf'), step = (n, turned) => { const l = flow(d), i = l.indexOf(w.at) + n; if (i < 0) return; w.at = l[Math.min(i, l.length - 1)]; keep(); show(turned !== 0); };
+  function show(turned) {
+    const l = flow(d); if (!l.includes(w.at)) w.at = l[0]; const k = w.at, i = l.indexOf(k), q = M.ask.find(q => q.k === k), own = k === 'own' ? 'ask' : k === 'wish' ? 'wish' : '', many = k === 'topics' || !!(q && q.many);
+    const list = q ? offers(q.a, d.a) : k === 'topics' ? M.topics.filter(t => !t.when || t.when(d.a)).map(t => [t.c, topicName(t, d.a)]) : k === 'hurt' ? M.hurt.map((t, i) => [String(i + 1), t]) : k === 'soon' ? M.soon : null;
+    const title = q ? q.q : { topics: M.topicsQ, own: M.ownAsk, hurt: M.hurtAsk, soon: M.soonAsk, wish: M.wishAsk, ok: M.last }[k], now = () => own ? d[own] : k === 'hurt' ? d.hurt && String(d.hurt) : k === 'soon' ? d.soon : d.a[k];
+    f.innerHTML = `<div class="far" role="img" aria-label="Question ${i + 1} of ${l.length}"><i style="width:${(i + 1) / l.length * 100}%"></i></div><h2 tabindex="-1" data-at="${k}">${title}</h2>
+     ${k === 'topics' ? `<p class="muted">${M.topicsAsk}</p>` : ''}${list ? `<div class="chips one" role="group" data-k="${k}">${list.map(([c, t]) => `<button type="button" data-c="${c}">${t}</button>`).join('')}</div>` : ''}
+     ${own ? `<textarea id="own" rows="5" maxlength="600" aria-label="${title}" placeholder="${k === 'own' ? M.ownHint : M.wishHint}">${esc(d[own])}</textarea><p class="muted" style="margin-top:.6rem;font-size:.93rem">${M.note}</p>` : ''}
+     ${k === 'ok' ? `<label class="tick yes"><input type="checkbox" id="myes"><span data-read>${M.ok}</span></label><p class="err" id="err" role="alert"></p><button class="btn wide">${M.send}</button>` : '<button class="btn wide" id="nx"></button>'}
+     <div class="foot2">${i ? `<button type="button" class="text" id="bk">${M.back}</button>` : '<span></span>'}<button type="button" class="text" id="no" hidden>${M.skip}</button></div>`;
+    const paint = () => { const v = [].concat(now() || []); f.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', v.includes(b.dataset.c))); const n = $('#nx'); if (n) { n.textContent = v.length ? M.next : M.skip; n.classList.toggle('line', !v.length); $('#no', f).hidden = !v.length; } }; paint();
+    const put = c => { if (k === 'hurt') d.hurt = +c || 0; else if (k === 'soon') d.soon = c || ''; else if (own) d[own] = ''; else if (c) d.a[k] = c; else delete d.a[k]; };
+    $('#no', f).onclick = () => { put(); fits(d); keep(); step(1); };
+    mineBack = i ? () => step(-1) : null; if ($('#bk')) $('#bk').onclick = mineBack; let busy = false;
+    f.onclick = e => { const b = e.target.closest('[data-c]'); if (!b || busy) return; const c = b.dataset.c;
+      if (many) { const l = d.a[k] || [], n = l.includes(c) ? l.filter(x => x !== c) : l.concat(c); if (k === 'topics' && n.length > M.most) return toast('Three at most. Touch one again to take it away.'); if (n.length) d.a[k] = n; else delete d.a[k]; }
+      else { put(c); busy = true; setTimeout(() => { if (f.isConnected && w.at === k) step(1); }, 220); }
+      fits(d); keep(); paint(); };
+    if (own) $('#own').oninput = e => { d[own] = e.target.value; fits(d); keep(); paint(); };
+    if (turned) { try { speechSynthesis.cancel(); } catch (e) {} const h = $('h2', f); h.focus({ preventScroll: true }); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' }); }
+  }
+  f.onsubmit = e => { e.preventDefault(); if (w.at !== 'ok') return step(1);
+    d.ask = d.ask.trim(); d.wish = d.wish.trim(); fits(d); if (!d.a.topics && !d.ask) { w.at = 'topics'; keep(); show(true); return toast(M.need); } if (!$('#myes').checked) return write($('#err'), M.tick);
+    S.mine = { a: d.a, ask: d.ask, wish: d.wish, hurt: d.hurt, soon: d.soon, ok: true, sent: false }; delete S.asking; keep(); sendMine(); mine(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); };
+  show(false);
+}
+function mineDone(m) {
+  const of = M.topics.filter(t => (m.a.topics || []).includes(t.c)), step = t => { const [k, l, n] = t.alt || [], hit = t.alt && [].concat(m.a[k] || []).some(v => l.includes(v)); return F.steps[T[t.w].id][hit ? n : t.do]; };
+  member('mine', `<h1 tabindex="-1">${of.length ? M.done : M.t}</h1><p class="soon" style="margin-top:.5rem">${of.length ? M.doneP : ''}</p>`, `<div class="stack narrow" style="margin:0 auto">${m.hurt === 5 ? HELP : ''}
+   ${of.map(t => { const s = step(t); return `<div class="card" data-read><span class="tag">${topicName(t, m.a)}<i hidden>. </i></span><h2>${s[0]}</h2><p class="muted">${s[1]}</p><p class="pl">Your plank: ${T[t.w].name}</p></div>`; }).join('')}
+   ${m.ask || m.wish ? `<div class="card" data-read><h2>What you wrote<i hidden>. </i></h2>${[m.ask, m.wish].filter(Boolean).map(x => `<p style="margin-bottom:.6rem">“${esc(x)}”</p>`).join('')}<p class="muted">${M.words}</p></div>` : ''}
+   ${m.sent ? '' : `<p class="muted">${M.wait}</p>`}<button class="btn navy wide" id="mc">${M.change}</button><button class="text" id="md">${M.del}</button></div>`);
+  $('#mc').onclick = () => { delete S.asking; mine('change'); scrollTo(0, 0); };
+  $('#md').onclick = () => sheet(`<div data-read><h2>${M.delAsk[0]}</h2><p>${M.delAsk[1]}</p></div><button class="btn navy wide" data-x>${M.delAsk[3]}</button><button class="btn line wide danger" id="yes">${M.delAsk[2]}</button>`, x => { $('#yes', x).onclick = async e => { const b = e.target; b.disabled = true; S.mine = { del: true }; keep(); await sendMine(); x.close(); draw(); toast(S.mine ? 'Deleted here. Our register follows when the internet is back.' : M.gone); }; });
+}
 function me() {
   const m = S.member, lv = F.levels[m.level] || F.levels.volunteer, days = Object.keys(S.done).length;
   member('me', '<h1 tabindex="-1">Me</h1>', `<div class="cols"><div class="stack">${m.id ? '<div id="idc" style="min-height:120px"></div><button class="btn navy wide" id="sc">Share or save my card</button>' : known() || '<div class="card" data-read><h2>My card<i hidden>. </i></h2><p>Your number is on its way. Your card appears here by itself, as soon as it arrives.</p></div>'}
    <div class="card"><h2>So far</h2><p>${days || S.lessons.length ? `${days} small ${days === 1 ? 'step' : 'steps'} taken. ${S.lessons.length} of 9 lessons finished.` : 'Your first small step is waiting on the Today page.'}</p></div></div>
    <div class="card"><h2>My account</h2><div class="set"><span>Membership</span><b>${lv.name}</b></div><div class="set"><span>Email</span><b>${esc(m.mail || '')}</b></div>
    <div class="set"><span>Larger letters</span><button id="big" aria-pressed="${!!S.big}">${S.big ? 'Switch off' : 'Switch on'}</button></div><div class="set"><span>My pledge</span><button id="pl">Read</button></div>
-   <div class="set"><span>Daily reminder${S.remind ? ', ' + hour(S.remind) : ''}</span><button id="rem">${S.remind ? 'Change' : 'Set'}</button></div>${alone() ? '' : '<div class="set"><span>On my home screen</span><button id="ins">Add</button></div>'}
+   <div class="set"><span>Daily reminder${S.remind ? ', ' + hour(S.remind) : ''}</span><button id="rem">${S.remind ? 'Change' : 'Set'}</button></div>${ready() ? '<div class="set"><span>How safe I feel</span><a class="mini" href="#/safe">Open</a></div>' : ''}${alone() ? '' : '<div class="set"><span>On my home screen</span><button id="ins">Add</button></div>'}
    <div class="set"><span>Privacy</span><a class="mini" href="${C.privacy}" target="_blank" rel="noopener">Open</a></div><div class="set"><span>Log out of this device</span><button id="out">Log out</button></div><div class="set"><span class="danger">Delete my account</span><button class="danger" id="del">Delete</button></div></div></div>`);
   card('#idc'); wireKnown(); if ($('#sc')) $('#sc').onclick = async () => sharePicture(await idCanvas(), m.id + '.png', 'I have joined Future Proofing Lifestyle as a volunteer. My own life first, then one more family. ' + link());
   $('#big').onclick = () => { S.big = !S.big; keep(); document.documentElement.classList.toggle('big', S.big); me(); }; $('#del').onclick = del;
@@ -1071,7 +1349,7 @@ function deletePage() { if (S.member) { me(); return del(); } root.innerHTML = `
 function film() { if (!C.film) return go('#/'); root.innerHTML = `<div class="full dark"><div class="wrap" style="max-width:900px">${topbar(`<button data-go="${S.member ? '#/today' : '#/'}">Back</button>`)}<h1 tabindex="-1" style="font-size:1.6rem;margin:.6rem 0 1rem">The bridge nobody talked about</h1><video class="film" src="${android ? C.site + '/app/' : ''}${C.film}" poster="film.jpg" controls playsinline preload="metadata"></video><div class="row" style="margin:1.4rem 0 2rem"><a class="btn" href="#/five">Start the ten questions</a></div></div></div>`; }
 
 /* ---------- which page ---------- */
-const EMBLEM_BIG = window.FPL_EMBLEM || EMBLEM, MEMBERS = { today: todayPage, learn: n => n ? lesson(n) : learn(), share, me, hello };
+const EMBLEM_BIG = window.FPL_EMBLEM || EMBLEM, MEMBERS = { today: todayPage, learn: n => n ? lesson(n) : learn(), share, me, hello, safe: safe_, mine };
 function draw() {
   const [, p, n] = location.hash.split('/'); try { speechSynthesis.cancel(); } catch (e) {}
   if (L.then && p !== 'login' && p !== 'delete') L = { at: 'id', id: '' };      // went somewhere else instead of deleting
@@ -1085,15 +1363,29 @@ window.addEventListener('hashchange', turn);
 window.fplBack = () => {
   const d = $('dialog[open]'); if (d) { d.close(); return true; }
   const [, p, n] = location.hash.split('/'), first = S.member ? '#/today' : '#/';
+  if (p === 'mine' && $('#mf') && mineBack) { mineBack(); return true; }
   if (!p || '#/' + p === first) return false;
   go(p === 'learn' && n ? '#/learn' : p === 'five' && +n > 1 ? '#/five/' + (n - 1) : p === 'login' && lastCheck() ? '#/result' : first); return true;
 };
+/* A newer version online? The app looks when it opens and when somebody comes back to it, and then takes it by itself: once for each new version, never in the middle of the ten questions, a login or an open window.
+   Without this, a phone could show an old page for a while (28 Dec 2026). The Android app gets its updates from Google Play instead. */
+let looked = 0;
+async function newer() {
+  if (android || !/^[0-9a-f]{10}$/.test(C.version) || Date.now() - looked < 6e4) return; looked = Date.now();
+  try {
+    const r = await inTime(fetch('version.txt', { cache: 'no-store' }), 8), v = r.ok ? (await r.text()).trim() : '', p = location.hash.split('/')[1] || '';
+    if (!/^[0-9a-f]{10}$/.test(v) || v === C.version || sessionStorage.getItem('fpl.new') === v || $('dialog[open]') || !/^(today|learn|share|me)?$/.test(p) || S.wait) return;
+    sessionStorage.setItem('fpl.new', v); location.reload();
+  } catch (e) { /* no internet: this version works on */ }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newer(); });
 if (Q.get('start') === 'five' && !location.hash) history.replaceState(null, '', location.pathname + location.search + '#/five');
 function begin() {
   if (/^FPL-V-\d{6}$/.test(Q.get('ref') || '')) S.ref = Q.get('ref');
   if (Q.get('from')) S.from = Q.get('from').slice(0, 40);
   if (S.wait && !S.member) S.member = waiting(S.wait.form);                      // the page was closed in the very moment of joining: still let in
-  document.documentElement.classList.toggle('big', !!S.big); keep(); turn(); refresh();
+  if (!android && alone()) S.home = { n: 9 };                                      // opened from the home screen: so it is there
+  document.documentElement.classList.toggle('big', !!S.big); keep(); turn(); refresh(); newer();
   /* Android app: the opening logo stays until these first words, in their own letters, are drawn. */
   if (android) Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => native('ready').catch(() => {}))));
 }
